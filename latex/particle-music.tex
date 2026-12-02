@@ -1841,7 +1841,7 @@ las siete escalas base con sus tritonos.
 
 	\end{subfigure}
 	\hfill
-	\caption{Las siete escalas base y sus tritonos}\label{fig:the-six-scales-and-tritones}
+	\caption{Las siete escalas base y sus tritonos}\label{fig:the-seven-scales-and-tritones}
 \end{figure}
 
 
@@ -1870,7 +1870,7 @@ La técnica de colapsar no produce una sola escala ni una única categoría:
 produce una colección de \emph{vistas}. Llamaremos \emph{vista
 compacta} o \emph{vista colapsada} a cada resultado de ocultar una de las dos
 notas de cada semitono que toca un tritono. La operación conserva el centro
-tonal y la key del padre y reindexa los grados visibles de 1 a $n$, pero no crea
+tonal y la tonalidad del padre y reindexa los grados visibles de 1 a $n$, pero no crea
 una escala padre nueva: es una proyección de la escala padre.
 
 Para nombrarlas usaremos dos letras: \texttt{U} de \emph{up} (subir) y
@@ -2019,7 +2019,7 @@ se nombra con el padre y sus letras: \texttt{WHITE UU}, \texttt{WHITE DD},
 	letras de \textsf{GREEN} y \textsf{PINK}. El grado 1 está abajo, centro; las
 	líneas rojas unen los tritonos que se conservan. \textsf{TONES} es la
 	identidad.}
-	\label{tab:collapse-views}
+	\label{fig:collapse-views}
 \end{figure}
 
 La figura muestra que las vistas de un mismo padre no son equivalentes. En
@@ -2317,12 +2317,12 @@ Algunas escalas tienen en alguno de sus grados una tercera ambigua, es decir, qu
 
 	\end{subfigure}
 	\hfill
-	\caption{Las siete escalas base y terceras ambiguas}\label{fig:the-six-scales-and-ambiguous-thirds}
+	\caption{Las siete escalas base y terceras ambiguas}\label{fig:the-seven-scales-and-ambiguous-thirds}
 \end{figure}
 
 
 
-En este esquema observamos (marcados en tono oscuro) los grados que forman una tercera que puede ser mayor y también menor.
+En este esquema observamos (marcados en rojo) los grados que forman una tercera que puede ser mayor y también menor.
 
 \begin{itemize}   \tightlist
 	\item  \texttt{WHITE} es perfectamente inequívoca, pues todas sus terceras         son mayores o menores.
@@ -2755,7 +2755,7 @@ Este argumento se refiere a \textsf{WHITE}, \textsf{BLUE}, \textsf{RED}, \textsf
 
 \subsection{Orden de tríadas por distancias a los tritonos}
 
-En estas dos escalas \texttt{WHITE} y \texttt{BLUE} se aprecian los tritonos sombreados. La primera tiene uno: \texttt{B-F}, y la segunda tiene dos: \texttt{A-e} y \texttt{B-F}. Para modular entre una y otra basta con cambiar la nota \texttt{E} por \texttt{e} (\texttt{Mi} por \texttt{Mi\ bemol}). El centro era la nota \texttt{D} en \texttt{WHITE} y ahora pasa a ser \texttt{G} en \texttt{BLUE}.
+En estas dos escalas \texttt{WHITE} y \texttt{BLUE} se aprecian los tritonos sombreados. La primera tiene uno, \texttt{B-F} (sin orden; más adelante lo escribiremos \texttt{F-B}), y la segunda tiene dos: \texttt{A-e} y \texttt{B-F}. Para modular entre una y otra basta con cambiar la nota \texttt{E} por \texttt{e} (\texttt{Mi} por \texttt{Mi\ bemol}). El centro era la nota \texttt{D} en \texttt{WHITE} y ahora pasa a ser \texttt{G} en \texttt{BLUE}.
 
 Veamos todas las tríadas de la escala y la distancia que guardan con el siguiente tritono, es decir, la cantidad de terceras que habría que agregarle para que contuviese un tritono. Anotaremos también si la tríada incluye ya alguna nota perteneciente a algún tritono. La distancia que percibe el oyente es la que decide si la tríada se puede considerar el objetivo seguro de una resolución.
 
@@ -2932,7 +2932,7 @@ Para designar la escala bastaría con la inicial de su nombre (salvo \textsf{BLA
 	\caption{Tabla de escalas y sus claves abreviadas}\label{tab:scales-and-keys}
 \end{table}
 
-Para el modo bastaría especificar un número, siendo el 0 el modo correspondiente al centro tritonal y números negativos o positivos indicando los modos que quedan por encima o por debajo del central.
+Para el modo bastaría especificar un número, siendo el 0 el modo correspondiente al centro tonal y números negativos o positivos indicando los modos que quedan por encima o por debajo del central.
 
 La densidad indicaría la cantidad de notas del acorde. Podría ser que 0 indicase una tríada básica y 1 un acorde de cuatro notas, 2 uno de cinco, etc.
 
@@ -3374,8 +3374,8 @@ En más resumen todavía: resulta que cambiando \texttt{E} por \texttt{e}, estam
 Otro ejemplo de modulación muy utilizado, entre \texttt{WHITE} de \texttt{D} y \texttt{RED} de \texttt{E}. Simplemente agregamos un tritono pero la orientación sigue manteniéndose. Aquí las dos tríada más lejanas a un tritono pasan a ser \texttt{EaB} y \texttt{FAC}, puesto que \texttt{CEG} pasa a ser \texttt{CEa} (dos terceras mayores apiladas).
 
 \emph{Nota sobre la escala.} \texttt{RED} de \texttt{E} es la doble armónica
-mayor (E F G\# A B C D\#). El frigio dominante flamenco (E F G\# A B C D) es el
-quinto modo de la menor armónica de \texttt{A} (A B C D E F G\#). La diferencia
+mayor (E F a A B C e). El frigio dominante flamenco (E F a A B C D) es el
+quinto modo de la menor armónica de \texttt{A} (A B C D E F a). La diferencia
 es la séptima; el ejemplo y sus acordes se mantienen, pero la identificación de
 la escala queda pendiente de revisión.
 
@@ -3749,11 +3749,11 @@ se ha invertido.
 
 Llamaremos \emph{inversión} a ese cambio de orientación. No añade ni quita
 centros tritonales: fija las dos notas del tritono y mueve el resto de la
-escala. La operación concreta es un desplazamiento de seis semitonos de la key,
+escala. La operación concreta es un desplazamiento de seis semitonos de la tonalidad,
 manteniendo la escala y la vista. Por ejemplo, \texttt{WHITE} de \texttt{D}
-pasa a \texttt{WHITE} de \texttt{G\#}; el par \texttt{F-B} se convierte en
+pasa a \texttt{WHITE} de \texttt{a}; el par \texttt{F-B} se convierte en
 \texttt{B-F}. Lo mismo ocurre al pasar de \texttt{BLUE} de \texttt{G} a
-\texttt{BLUE} de \texttt{C\#}: los dos tritonos conservan sus pares de notas y
+\texttt{BLUE} de \texttt{d}: los dos tritonos conservan sus pares de notas y
 cambian de orientación.
 
 \subsubsection*{Modulación por conteo}
@@ -3761,9 +3761,9 @@ cambian de orientación.
 La inversión permite separar dos cosas que antes aparecían mezcladas: cambiar
 el número de tritonos y cambiar su orientación. Para la primera tenemos un
 criterio que no necesita nombrar la escala destino. Partimos de la escala y la
-key actuales, elegimos cuántos tritonos queremos añadir o quitar y en qué
+tonalidad actuales, elegimos cuántos tritonos queremos añadir o quitar y en qué
 posición debe quedar el tritono conservado. Después buscamos, entre las escalas
-padre y sus keys, la que:
+padre y sus tonalidades, la que:
 
 \begin{enumerate}
 	\item tiene exactamente el número de tritonos pedido;
@@ -3788,7 +3788,7 @@ casos mínimos son:
 			\midrule
 			Añadir, conservar el primero & \texttt{RED} de \texttt{E} & \texttt{F-B} primero & 2 notas \\
 			Añadir, conservar el segundo & \texttt{RED} de \texttt{C} & \texttt{F-B} segundo & 2 notas \\
-			Invertir & \texttt{WHITE} de \texttt{G\#} & \texttt{B-F} & key $+6$ \\
+			Invertir & \texttt{WHITE} de \texttt{a} & \texttt{B-F} & tonalidad $+6$ \\
 			Quitar & --- & --- & es una vista: \texttt{WHITE DU} \\
 			\bottomrule
 		\end{tabular}%
@@ -4363,7 +4363,7 @@ Cinco de las escalas base (\textsf{WHITE}, \textsf{BLUE}, \textsf{RED}, \textsf{
 		\node at (-2,-1) {\texttt{BLACK}};
 		\node at (4,-1) {\texttt{TONES}};
 	\end{tikzpicture}
-	\caption{Sensaciones de las escalas padre y de la vista \texttt{WHITE DU}}\label{tab:scale-sensation}
+	\caption{Sensaciones de las escalas padre y de la vista \texttt{WHITE DU}}\label{fig:scale-sensation}
 \end{figure}
 
 En resumen: las nuevas tríadas de nuestro vocabulario no tienen un significado específico, simplemente sirven como señales que indican en qué escala estamos (sea cierto o no) con lo que se creará una sensación claridad, oscuridad o desorientación.
