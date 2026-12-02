@@ -1763,7 +1763,7 @@ see the representation of the seven base scales with their tritones.
 
 	\end{subfigure}
 	\hfill
-	\caption{The seven base scales and their tritones}\label{fig:the-six-scales-and-tritones}
+	\caption{The seven base scales and their tritones}\label{fig:the-seven-scales-and-tritones}
 \end{figure}
 As you can see, the \texttt{WHITE} scale (diatonic major scale, the most used in classical music) only has one tritone.
 The \texttt{BLUE} scale (remember, in standard terminology, \emph{melodic minor}) is, by far, the most used in jazz. It has two tritones and this allows for greater capacity for deception and surprise, varying almost imperceptibly between major/minor and minor/major sensations.
@@ -1931,7 +1931,7 @@ UD}, etc.
 	\textsf{RED} and \textsf{BLACK}. Below, the eight three-letter views of
 	\textsf{GREEN} and \textsf{PINK}. Degree 1 is bottom centre; red lines join
 	the tritones that survive. \textsf{TONES} is the identity.}
-	\label{tab:collapse-views-en}
+	\label{fig:collapse-views-en}
 \end{figure}
 
 The figure shows that the views of a single parent are not equivalent. In
@@ -2219,9 +2219,9 @@ Some scales have an ambiguous third on one of their degrees, that is, it could b
 
 	\end{subfigure}
 	\hfill
-	\caption{The seven base scales and ambiguous thirds}\label{fig:the-six-scales-and-ambiguous-thirds}
+	\caption{The seven base scales and ambiguous thirds}\label{fig:the-seven-scales-and-ambiguous-thirds}
 \end{figure}
-In this scheme we observe (marked in dark) the degrees that form a third that can be major and also minor.
+In this scheme we observe (marked in red) the degrees that form a third that can be major and also minor.
 \begin{itemize} \tightlist
 \item \texttt{WHITE} is perfectly unambiguous, because all its thirds are major or minor.
 \item \texttt{BLUE} has one ambiguity, on its third degree
@@ -2631,7 +2631,7 @@ X5 & 0 & 6 & 3 \\
 This argument refers to \textsf{WHITE}, \textsf{BLUE}, \textsf{RED}, \textsf{TONES} and \textsf{BLACK}.
 
 \subsection{Order of triads by distances to the tritones}
-In these two scales \texttt{WHITE} and \texttt{BLUE} the shaded tritones are appreciated. The first has one: \texttt{B-F}, and the second has two: \texttt{A-e} and \texttt{B-F}. To modulate between one and the other, simply change the note \texttt{E} for \texttt{e} (\texttt{Mi} for \texttt{Mi flat}). The centre was the note \texttt{D} in \texttt{WHITE} and now it becomes \texttt{G} in \texttt{BLUE}.
+In these two scales \texttt{WHITE} and \texttt{BLUE} the shaded tritones are appreciated. The first has one, \texttt{B-F} (unordered; later we will write it \texttt{F-B}), and the second has two: \texttt{A-e} and \texttt{B-F}. To modulate between one and the other, simply change the note \texttt{E} for \texttt{e} (\texttt{Mi} for \texttt{Mi flat}). The centre was the note \texttt{D} in \texttt{WHITE} and now it becomes \texttt{G} in \texttt{BLUE}.
 Let's look at all the triads of the scale and the distance they keep with the next tritone, that is, the number of thirds that would have to be added to it so that it contains a tritone. We will also note if the triad already includes any note belonging to some tritone. The distance that the listener perceives is what decides whether the triad can be considered the safe target of a resolution.
 For the moment, we do not have a mathematical formula that allows us to calculate this force, but it seems clear that the triads considered as ``rest'' in which the melody must ``resolve'' are the ones that are farthest from containing a tritone. In the case of \textsf{WHITE}, the triads \textsf{ACE} and \textsf{CEG}, also called ``tonics'', one minor and the other major. Only \textsf{DFA} is at the same distance, but it already contains a note from the tritone ( \textsf{F} ) which makes it less ``safe''.
 \begin{figure}[H]
@@ -2799,7 +2799,7 @@ SCALE & Key \\
 \end{tabular}
 \caption{Table of scales and their abbreviated keys}\label{tab:scales-and-keys}
 \end{table}
-For the mode, it would be enough to specify a number, 0 being the mode corresponding to the tritone center and negative or positive numbers indicating the modes that are above or below the central one.
+For the mode, it would be enough to specify a number, 0 being the mode corresponding to the tonal center and negative or positive numbers indicating the modes that are above or below the central one.
 The density would indicate the number of notes in the chord. It could be that 0 indicates a basic triad and 1 a four-note chord, 2 a five-note chord, etc.
 We will show the lists of all chords with the different densities for these scales, as well as their equivalent name in classical notation.
 \subsection*{Chords of WHITE}
@@ -3203,8 +3203,8 @@ In even more summary: it turns out that by changing \texttt{E} for \texttt{e}, w
 Another example of modulation that is very used, between \texttt{WHITE} of \texttt{D} and \texttt{RED} of \texttt{E}. We simply add a tritone but the orientation remains the same. Here the two triads farthest from a tritone become \texttt{EaB} and \texttt{FAC}, since \texttt{CEG} becomes \texttt{CEa} (two stacked major thirds).
 
 \emph{Note on the scale.} \texttt{RED} of \texttt{E} is double harmonic major
-(E F G\# A B C D\#). The flamenco Phrygian dominant (E F G\# A B C D) is the
-fifth mode of A harmonic minor (A B C D E F G\#). The difference is the
+(E F a A B C e). The flamenco Phrygian dominant (E F a A B C D) is the
+fifth mode of A harmonic minor (A B C D E F a). The difference is the
 seventh; the example and its chords remain, but the identification of the scale
 is still pending review.
 
@@ -3579,9 +3579,9 @@ We will call this change of orientation an \emph{inversion}. It neither adds
 nor removes tritonal centres: it fixes the two notes of the tritone and moves
 the rest of the scale. The concrete operation is a six-semitone shift of the
 key, keeping the scale and the view. For example, \texttt{WHITE} in \texttt{D}
-becomes \texttt{WHITE} in \texttt{G\#}; the pair \texttt{F-B} becomes
+becomes \texttt{WHITE} in \texttt{a}; the pair \texttt{F-B} becomes
 \texttt{B-F}. The same happens from \texttt{BLUE} in \texttt{G} to
-\texttt{BLUE} in \texttt{C\#}: both tritones keep their note pairs and change
+\texttt{BLUE} in \texttt{d}: both tritones keep their note pairs and change
 orientation.
 
 \subsubsection*{Tritone-count modulation}
@@ -3616,7 +3616,7 @@ minimal cases are:
 			\midrule
 			Add, keep the first & \texttt{RED} in \texttt{E} & \texttt{F-B} first & 2 notes \\
 			Add, keep the second & \texttt{RED} in \texttt{C} & \texttt{F-B} second & 2 notes \\
-			Invert & \texttt{WHITE} in \texttt{G\#} & \texttt{B-F} & key $+6$ \\
+			Invert & \texttt{WHITE} in \texttt{a} & \texttt{B-F} & key $+6$ \\
 			Remove & --- & --- & it is a view: \texttt{WHITE DU} \\
 			\bottomrule
 		\end{tabular}%
@@ -4130,7 +4130,7 @@ Five of the base scales (\textsf{WHITE}, \textsf{BLUE}, \textsf{RED}, \textsf{TO
 \node at (4,-1) {\texttt{TONES}};
 
 \end{tikzpicture}
-\caption{Sensations of the parent scales and the \texttt{WHITE DU} view}\label{tab:scale-sensation}
+\caption{Sensations of the parent scales and the \texttt{WHITE DU} view}\label{fig:scale-sensation}
 \end{figure}
 In summary: the new triads in our vocabulary do not have a specific meaning, they simply serve as signals that indicate what scale we are in (whether it is true or not) so a feeling of clarity, darkness or disorientation will be created.
 This is our vocabulary, for now:
