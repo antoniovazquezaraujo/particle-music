@@ -1565,7 +1565,7 @@ It would be better if we stopped talking about colors.
 \subsection{Representation of tritones}
 When representing the tritones, it is observed that they also occupy a regular
 place in the scheme. They will be represented by a line connecting them. Let's
-see the representation of the first five scales with their tritones.
+see the representation of the seven base scales with their tritones.
 \begin{figure}[H]
 	\centering
 	\hfill
@@ -1793,11 +1793,11 @@ lower ones, \texttt{WHITE DU} the lower note of the first and the upper note of
 the second, and \texttt{WHITE UD} the upper note of the first and the lower note
 of the second.
 
-In the first five scales two letters are enough because the two semitones
-around the same tritone are equivalent and are collapsed together. In \textsf{GREEN} and
-\textsf{PINK} the two semitones of the same tritone are not equivalent, so they
-use one letter per semitone; their eight views are studied at the end of this
-section.
+In \textsf{WHITE}, \textsf{BLUE}, \textsf{RED} and \textsf{BLACK} two letters are
+enough because the two semitones around the same tritone are equivalent and are
+collapsed together. In \textsf{GREEN} and \textsf{PINK} the two semitones of the
+same tritone are not equivalent, so they use one letter per semitone; their eight
+views are studied at the end of this section.
 
 There is no need to name a view after its note count. Views can have 3, 4 or 5
 notes; some keep semitones, others do not; some keep one or two tritones, others
@@ -1936,7 +1936,7 @@ UD}, etc.
 
 The figure shows that the views of a single parent are not equivalent. In
 \texttt{WHITE}, \texttt{UU}, \texttt{DD} and \texttt{DU} have five notes and no
-tritone; \texttt{UD} keeps the \texttt{e-A} tritone. In \texttt{BLUE},
+tritone; \texttt{UD} keeps the \texttt{F-B} tritone. In \texttt{BLUE},
 \texttt{UU} and \texttt{DD} keep one tritone, \texttt{DU} keeps both and
 \texttt{UD} has none; \texttt{BLUE UD} coincides in notes with \texttt{WHITE
 DU}, although the parent and centre are different: the same note set with two
@@ -1979,13 +1979,12 @@ view has no destination parent scale; it only inherits the parent's centre and
 tritones. To go from one tritone to zero, change the view; to change the
 parent, use modulation.
 
-\textsf{GREEN} and \textsf{PINK} have three semitones. In the
-first five scales, the two semitones that touch the same tritone are equivalent
-and are collapsed together: that is
-why two letters are enough, one per group. In \textsf{GREEN} and \textsf{PINK}
-the two semitones of the same tritone are not equivalent, so each semitone is
-chosen separately, with one letter per semitone in order of appearance from
-degree 1:
+\textsf{GREEN} and \textsf{PINK} have three semitones. In \textsf{WHITE},
+\textsf{BLUE}, \textsf{RED} and \textsf{BLACK}, the two semitones that touch the
+same tritone are equivalent and are collapsed together: that is why two letters
+are enough, one per group. In \textsf{GREEN} and \textsf{PINK} the two semitones
+of the same tritone are not equivalent, so each semitone is chosen separately,
+with one letter per semitone in order of appearance from degree 1:
 
 \begin{itemize}
 	\item \textsf{GREEN} of \texttt{F}: \texttt{G-Ab}, \texttt{B-C},
@@ -2489,7 +2488,7 @@ Looking for more is an interesting exercise. It would be fantastic to find some,
 \item That the orientation is unique
 \item That the notes are distributed without being grouped into blocks
 \end{itemize}
-Any combination that is found will simply be a different ordering of one of the five first scales presented or one of their projections (which would be a mode, remember). If you rotate it in the scheme you will get to it. The argument refers to those five scales; \textsf{GREEN} and \textsf{PINK} are studied below. Let's try a few:
+Any combination that is found will simply be a different ordering of one of the five scales whose semitones form equivalent pairs (\textsf{WHITE}, \textsf{BLUE}, \textsf{RED}, \textsf{TONES} and \textsf{BLACK}), or one of their modes. If you rotate it in the scheme you will get to it. The argument of this section refers to those five scales. Let's try a few:
 \begin{figure}[H]
 	\begin{subfigure}{0.15\textwidth}
 		\centering
@@ -2628,6 +2627,9 @@ X5 & 0 & 6 & 3 \\
 \end{tabular}
 \caption{Characteristics of different musical scales}\label{tab:escalas}
 \end{table}
+
+This argument refers to \textsf{WHITE}, \textsf{BLUE}, \textsf{RED}, \textsf{TONES} and \textsf{BLACK}.
+
 \subsection{Order of triads by distances to the tritones}
 In these two scales \texttt{WHITE} and \texttt{BLUE} the shaded tritones are appreciated. The first has one: \texttt{B-F}, and the second has two: \texttt{A-e} and \texttt{B-F}. To modulate between one and the other, simply change the note \texttt{E} for \texttt{e} (\texttt{Mi} for \texttt{Mi flat}). The centre was the note \texttt{D} in \texttt{WHITE} and now it becomes \texttt{G} in \texttt{BLUE}.
 Let's look at all the triads of the scale and the distance they keep with the next tritone, that is, the number of thirds that would have to be added to it so that it contains a tritone. We will also note if the triad already includes any note belonging to some tritone. The distance that the listener perceives is what decides whether the triad can be considered the safe target of a resolution.
@@ -2771,7 +2773,7 @@ FAC & 2 & 1 \\
 \caption{Table of triads and their characteristics}\label{tab:triadas}
 \end{table}
 \subsection{Chords of each scale}
-The chords that are formed from each of the five first scales and the \textsf{WHITE DU} view are the same ones that are normally used, but it would be necessary to refer to them without having to use the inconsistent classical names.
+The chords that are formed from \textsf{WHITE}, \textsf{BLUE} and \textsf{RED}, and from the \textsf{WHITE DU} view, are the same ones that are normally used, but it would be necessary to refer to them without having to use the inconsistent classical names.
 A possible notation for naming chords could consist of specifying only three elements:
 \begin{itemize}
 \item The scale
@@ -2789,15 +2791,17 @@ SCALE & Key \\
 \textsf{WHITE} & W \\
 \textsf{BLUE} & B \\
 \textsf{RED} & R \\
-\textsf{BLACK} & K \\
+\textsf{GREEN} & G \\
+\textsf{PINK} & P \\
 \textsf{TONES} & T \\
+\textsf{BLACK} & K \\
 \bottomrule
 \end{tabular}
 \caption{Table of scales and their abbreviated keys}\label{tab:scales-and-keys}
 \end{table}
 For the mode, it would be enough to specify a number, 0 being the mode corresponding to the tritone center and negative or positive numbers indicating the modes that are above or below the central one.
 The density would indicate the number of notes in the chord. It could be that 0 indicates a basic triad and 1 a four-note chord, 2 a five-note chord, etc.
-We will show the lists of all chords with the different densities for each scale, as well as their equivalent name in classical notation.
+We will show the lists of all chords with the different densities for these scales, as well as their equivalent name in classical notation.
 \subsection*{Chords of WHITE}
 \subsubsection*{3 notes}
 \begin{table}[H]
@@ -4111,7 +4115,7 @@ Let's create the table
 New particles! We have found a new interval of 2 semitones, so two new triads appear: \texttt{24} and \texttt{42}. We have represented them with a black background. The regularity remains perfect. What will be the meaning of these triads?
 Well, we have to consider the intrinsic difficulty of each scale as part of the problem. Let's say that the listener will feel better in a scale with few tritones and few ambiguous degrees. If each scale has a certain sound that characterizes it, the fact of presenting the listener with that sound will make them believe that we are in that scale. Remember that the \texttt{44} triad appeared in \texttt{BLUE} and not in \texttt{WHITE}, so it acts as a kind of unmistakable aroma.
 On the other hand, the stacks \texttt{24} and \texttt{42} make their appearance in \texttt{RED}. They don't seem to have a special meaning either, other than representing their scale.
-The five first scales form a simple scheme where three basic concepts are expressed: \emph{clarity, darkness and disorientation}. When analyzing each one, we saw that there were differences in the number of tritones, the ability to orient, the number of ambiguous stacks, etc. We consider the \texttt{WHITE} scale the central scale, the most balanced and complete. From it, the \texttt{WHITE DU} view is obtained by collapsing the semitones that touch the tritone; by adding tritones we can reach \texttt{BLUE}, which is a little disconcerting but not as much as \texttt{TONES}, or else to \texttt{RED}, which is a little darker, but not as much as \texttt{BLACK}. \texttt{WHITE DU} appears on the map for its character, but not as a parent scale: it is a view of \texttt{WHITE}; from \texttt{BLUE} it is called \texttt{BLUE UD}. \texttt{GREEN} and \texttt{PINK} complete the catalogue.
+Five of the base scales (\textsf{WHITE}, \textsf{BLUE}, \textsf{RED}, \textsf{TONES} and \textsf{BLACK}) form a simple scheme where three basic concepts are expressed: \emph{clarity, darkness and disorientation}. When analyzing each one, we saw that there were differences in the number of tritones, the ability to orient, the number of ambiguous stacks, etc. We consider the \texttt{WHITE} scale the central scale, the most balanced and complete. From it, the \texttt{WHITE DU} view is obtained by collapsing the semitones that touch the tritone; by adding tritones we can reach \texttt{BLUE}, which is a little disconcerting but not as much as \texttt{TONES}, or else to \texttt{RED}, which is a little darker, but not as much as \texttt{BLACK}. \texttt{WHITE DU} appears on the map for its character, but not as a parent scale: it is a view of \texttt{WHITE}; from \texttt{BLUE} it is called \texttt{BLUE UD}. \texttt{GREEN} and \texttt{PINK} complete the catalogue.
 \begin{figure}[H]
 \begin{tikzpicture}
 % Dibuja los círculos para los conjuntos A y B
@@ -4174,8 +4178,7 @@ Now we should ask ourselves the following:
 If a block 4 over a 3 means ``injustice'', why doesn't the same happen with a block 4 over a 2?
 The answer to this fundamental question is simple. In the \texttt{34} block, no traces of any other scale appear, we are in \texttt{WHITE} and no threat is detected, the path is clear, the points on the map are perfectly distinguishable and there is a slope down which things fall away from the \emph{tritone-mountain}.
 With a \texttt{24} block, the feeling of justice or injustice disappears immediately due to the danger signal that its structure represents. It is a flashing alarm, a door to the unknown, an unforeseen event on the path that will make us review our situation and prepare ourselves to encounter problems: the path it announces is either darker and more dangerous, or more surprising and ambiguous. Whatever it is, it doesn't matter its shape, but what it indicates: problems.
-Let's continue with \texttt{BLACK} and \texttt{TONES}
-.Tritones in BLACK and in TONES image::tritones-in-black-and-tones.png
+Let's continue with \texttt{BLACK} and \texttt{TONES}.
 There is a slight drawback: one has 8 notes and the other 6. If we stack them in alternate notes we will only reach half of them. Two different subsets are created. Besides that, each note is part of a tritone. It is clear that they are not very useful scales for harmonizing, they are a kind of bottomless pit or dead end. We will return to them later.
 Let's recap. Some stacks of notes announce the character of a scale, that is, its clarity, darkness or disorientation. However, some announce it in a more exclusive, more definitive way, than others. Why?
 Some combinations of notes can be obtained in several scales, simply by changing the way the notes are stacked. When we accustom the listener to the stacks of alternate notes, and they hear the stack \texttt{FAB} (a ´42´ stack), they may think that we have changed the way we stack and now we stack two notes in a row (\texttt{A} and \texttt{B}), or they may think that we are in a scale where there is one more note between \texttt{A} and \texttt{B}, so we continue stacking them alternately. The only scale that has 3 notes in a row is \texttt{RED}. So that stack announces the darkness in a way, let's say \emph{probable}.
