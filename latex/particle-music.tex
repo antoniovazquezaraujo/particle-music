@@ -4343,25 +4343,6 @@ Bien, hemos de considerar la dificultad intrínseca de cada escala como parte de
 
 Por contra, las pilas \texttt{24} y \texttt{42} hacen su aparición en \texttt{RED}. Tampoco parecen tener un significado especial, más que representar a su escala.
 
-Cinco de las escalas base (\textsf{WHITE}, \textsf{BLUE}, \textsf{RED}, \textsf{TONES} y \textsf{BLACK}) forman un simple esquema donde se expresan tres conceptos básicos: \emph{claridad, oscuridad y desorientación}. Al analizar cada una, vimos que había diferencias en la cantidad de tritonos, la capacidad de orientación, la cantidad de pilas equívocas, etc. Consideramos la escala \texttt{WHITE} la escala central, la más equilibrada y completa. A partir de ella, la vista \texttt{WHITE DU} se obtiene colapsando los semitonos que tocan el tritono; agregando tritonos podemos llegar a \texttt{BLUE}, que es un poco desconcertante pero no tanto como \texttt{TONES}, o bién a \texttt{RED}, que es un poco más oscura, pero no tanto como \texttt{BLACK}. \texttt{WHITE DU} aparece en el mapa por su carácter, pero no como escala padre: es una vista de \texttt{WHITE}; desde \texttt{BLUE} se llama \texttt{BLUE UD}. \texttt{GREEN} y \texttt{PINK} completan el catálogo.
-
-\begin{figure}[H]
-	\begin{tikzpicture}
-		% Dibuja los círculos para los conjuntos A y B
-		\node[circle,draw,color=red,minimum size=6cm,label=200:Oscuridad] (A) at (0,0) {};
-		\node[circle,draw,color=blue,minimum size=6cm,label=340:Desorientación] (B) at (2,0) {};
-		\node[circle,draw,color=green,minimum size=6cm,label=90:Claridad] (B) at (1,2) {};
-
-		\node at (1,4) {\texttt{WHITE DU}};
-		\node at (1,1) {\texttt{WHITE}};
-		\node at (-1,2) {\texttt{RED}};
-		\node at (3,2) {\texttt{BLUE}};
-		\node at (-2,-1) {\texttt{BLACK}};
-		\node at (4,-1) {\texttt{TONES}};
-	\end{tikzpicture}
-	\caption{Sensaciones de las escalas padre y de la vista \texttt{WHITE DU}}\label{fig:scale-sensation}
-\end{figure}
-
 En resumen: las nuevas tríadas de nuestro vocabulario no tienen un significado específico, simplemente sirven como señales que indican en qué escala estamos (sea cierto o no) con lo que se creará una sensación claridad, oscuridad o desorientación.
 
 Este es nuestro vocabulario, de momento:
