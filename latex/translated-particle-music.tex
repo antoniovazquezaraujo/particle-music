@@ -2475,6 +2475,148 @@ It is not a very comfortable scale, for this reason: when we reach a degree it g
 	\end{subfigure}
 	\caption{Scale \textsf{BLUE} with its triads}\label{fig:blue-scale-with-its-triads}
 \end{figure}
+\subsection{Order of triads by distances to the tritones}
+In these two scales \texttt{WHITE} and \texttt{BLUE} the shaded tritones are appreciated. The first has one, \texttt{B-F} (unordered; later we will write it \texttt{F-B}), and the second has two: \texttt{A-e} and \texttt{B-F}. To modulate between one and the other, simply change the note \texttt{E} for \texttt{e} (\texttt{Mi} for \texttt{Mi flat}). The centre was the note \texttt{D} in \texttt{WHITE} and now it becomes \texttt{G} in \texttt{BLUE}.
+Let's look at all the triads of the scale and the distance they keep with the next tritone, that is, the number of thirds that would have to be added to it so that it contains a tritone. We will also note if the triad already includes any note belonging to some tritone. The distance that the listener perceives is what decides whether the triad can be considered the safe target of a resolution.
+For the moment, we do not have a mathematical formula that allows us to calculate this force, but it seems clear that the triads considered as ``rest'' in which the melody must ``resolve'' are the ones that are farthest from containing a tritone. In the case of \textsf{WHITE}, the triads \textsf{ACE} and \textsf{CEG}, also called ``tonics'', one minor and the other major. Only \textsf{DFA} is at the same distance, but it already contains a note from the tritone ( \textsf{F} ) which makes it less ``safe''.
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{1\textwidth}
+		\centering
+		\resizebox{\textwidth}{!}{
+			\begin{tikzpicture}
+				[st/.style={
+							rectangle,
+							minimum size=.4cm,
+							node distance=0cm,
+							inner sep = 0cm,
+							draw=black,thick,fill=#1!50,
+							font=\sffamily
+						},
+					st/.default=white]
+
+				\node (1)  [st=gray]         {F};
+				\node (2)  [st, right=of 1]  { };
+				\node (3)  [st, right=of 2]  { };
+				\node (4)  [st, right=of 3]  { };
+				\node (5)  [st, right=of 4]  {A};
+				\node (6)  [st, right=of 5]  { };
+				\node (7)  [st, right=of 6]  { };
+				\node (8)  [st, right=of 7]  {C};
+				\node (9)  [st, right=of 8]  { };
+				\node (10) [st, right=of 9]  { };
+				\node (11) [st, right=of 10] { };
+				\node (12) [st, right=of 11] {E};
+				\node (13) [st, right=of 12] { };
+				\node (14) [st, right=of 13] { };
+				\node (15) [st, right=of 14] {G};
+				\node (16) [st, right=of 15] { };
+				\node (17) [st, right=of 16] { };
+				\node (18) [st, right=of 17] { };
+				\node (19) [st=gray, right=of 18] {B};
+				\node (20) [st=gray, right=of 19] { };
+				\node (21) [st=gray, right=of 20] { };
+				\node (22) [st=gray, right=of 21] {D};
+				\node (23) [st=gray, right=of 22] { };
+				\node (24) [st=gray, right=of 23] { };
+				\node (25) [st=gray, right=of 24] {F};
+				\node (26) [st, right=of 25] { };
+				\node (27) [st, right=of 26] { };
+				\node (28) [st, right=of 27] { };
+				\node (29) [st, right=of 28] {A};
+
+			\end{tikzpicture}
+		}
+
+	\end{subfigure}
+	\caption{Scale \textsf{WHITE} }\label{fig:white-scale-distances}
+\end{figure}
+\begin{table}[H]
+\centering
+\begin{tabular}{lcc}
+\toprule
+TRIAD & Distance to a tritone & Contains \\
+\midrule
+GBD & 1 & 1 \\
+BDF & 0 & 2 \\
+DFA & 4 & 1 \\
+FAC & 3 & 1 \\
+ACE & 4 & 0 \\
+CEG & 3 & 0 \\
+EGB & 2 & 1 \\
+\bottomrule
+\end{tabular}
+\caption{Table of triads and their characteristics}\label{tab:white-triads}
+\end{table}
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{1\textwidth}
+		\centering
+		\resizebox{\textwidth}{!}{
+			\begin{tikzpicture}
+				[st/.style={
+							rectangle,
+							minimum size=.4cm,
+							node distance=0cm,
+							inner sep = 0cm,
+							draw=black,thick,fill=#1!50,
+							font=\sffamily
+						},
+					st/.default=white]
+
+				\node (1)  [st=gray]         {F};
+				\node (2)  [st, right=of 1]  { };
+				\node (3)  [st, right=of 2]  { };
+				\node (4)  [st, right=of 3]  { };
+				\node (5)  [st=gray, right=of 4]  {A};
+				\node (6)  [st=gray, right=of 5]  { };
+				\node (7)  [st=gray, right=of 6]  { };
+				\node (8)  [st=gray, right=of 7]  {C};
+				\node (9)  [st=gray, right=of 8]  { };
+				\node (10) [st=gray, right=of 9]  { };
+				\node (11) [st=gray, right=of 10] {e};
+				\node (12) [st, right=of 11] { };
+				\node (13) [st, right=of 12] { };
+				\node (14) [st, right=of 13] { };
+				\node (15) [st, right=of 14] {G};
+				\node (16) [st, right=of 15] { };
+				\node (17) [st, right=of 16] { };
+				\node (18) [st, right=of 17] { };
+				\node (19) [st=gray, right=of 18] {B};
+				\node (20) [st=gray, right=of 19] { };
+				\node (21) [st=gray, right=of 20] { };
+				\node (22) [st=gray, right=of 21] {D};
+				\node (23) [st=gray, right=of 22] { };
+				\node (24) [st=gray, right=of 23] { };
+				\node (25) [st=gray, right=of 24] {F};
+				\node (26) [st, right=of 25] { };
+				\node (27) [st, right=of 26] { };
+				\node (28) [st, right=of 27] { };
+				\node (29) [st=gray, right=of 28] {A};
+
+			\end{tikzpicture}
+		}
+
+	\end{subfigure}
+	\caption{Scale \textsf{BLUE} }\label{fig:blue-scale-distances}
+\end{figure}
+\begin{table}[H]
+\centering
+\begin{tabular}{lcc}
+\toprule
+TRIAD & Distance to a tritone & Contains \\
+\midrule
+ACe & 0 & 2 \\
+CeG & 3 & 1 \\
+eGB & 2 & 2 \\
+GBD & 1 & 1 \\
+BDF & 0 & 2 \\
+DFA & 2 & 2 \\
+FAC & 2 & 1 \\
+\bottomrule
+\end{tabular}
+\caption{Table of triads and their characteristics}\label{tab:triadas}
+\end{table}
 \subsection{Are there no more scales?}
 Looking for more is an interesting exercise. It would be fantastic to find some, but the properties we have seen so far restrict the possibilities.
 \begin{itemize} \tightlist
@@ -2627,148 +2769,6 @@ X5 & 0 & 6 & 3 \\
 
 This argument refers to \textsf{WHITE}, \textsf{BLUE}, \textsf{RED}, \textsf{TONES} and \textsf{BLACK}.
 
-\subsection{Order of triads by distances to the tritones}
-In these two scales \texttt{WHITE} and \texttt{BLUE} the shaded tritones are appreciated. The first has one, \texttt{B-F} (unordered; later we will write it \texttt{F-B}), and the second has two: \texttt{A-e} and \texttt{B-F}. To modulate between one and the other, simply change the note \texttt{E} for \texttt{e} (\texttt{Mi} for \texttt{Mi flat}). The centre was the note \texttt{D} in \texttt{WHITE} and now it becomes \texttt{G} in \texttt{BLUE}.
-Let's look at all the triads of the scale and the distance they keep with the next tritone, that is, the number of thirds that would have to be added to it so that it contains a tritone. We will also note if the triad already includes any note belonging to some tritone. The distance that the listener perceives is what decides whether the triad can be considered the safe target of a resolution.
-For the moment, we do not have a mathematical formula that allows us to calculate this force, but it seems clear that the triads considered as ``rest'' in which the melody must ``resolve'' are the ones that are farthest from containing a tritone. In the case of \textsf{WHITE}, the triads \textsf{ACE} and \textsf{CEG}, also called ``tonics'', one minor and the other major. Only \textsf{DFA} is at the same distance, but it already contains a note from the tritone ( \textsf{F} ) which makes it less ``safe''.
-\begin{figure}[H]
-	\centering
-	\begin{subfigure}{1\textwidth}
-		\centering
-		\resizebox{\textwidth}{!}{
-			\begin{tikzpicture}
-				[st/.style={
-							rectangle,
-							minimum size=.4cm,
-							node distance=0cm,
-							inner sep = 0cm,
-							draw=black,thick,fill=#1!50,
-							font=\sffamily
-						},
-					st/.default=white]
-
-				\node (1)  [st=gray]         {F};
-				\node (2)  [st, right=of 1]  { };
-				\node (3)  [st, right=of 2]  { };
-				\node (4)  [st, right=of 3]  { };
-				\node (5)  [st, right=of 4]  {A};
-				\node (6)  [st, right=of 5]  { };
-				\node (7)  [st, right=of 6]  { };
-				\node (8)  [st, right=of 7]  {C};
-				\node (9)  [st, right=of 8]  { };
-				\node (10) [st, right=of 9]  { };
-				\node (11) [st, right=of 10] { };
-				\node (12) [st, right=of 11] {E};
-				\node (13) [st, right=of 12] { };
-				\node (14) [st, right=of 13] { };
-				\node (15) [st, right=of 14] {G};
-				\node (16) [st, right=of 15] { };
-				\node (17) [st, right=of 16] { };
-				\node (18) [st, right=of 17] { };
-				\node (19) [st=gray, right=of 18] {B};
-				\node (20) [st=gray, right=of 19] { };
-				\node (21) [st=gray, right=of 20] { };
-				\node (22) [st=gray, right=of 21] {D};
-				\node (23) [st=gray, right=of 22] { };
-				\node (24) [st=gray, right=of 23] { };
-				\node (25) [st=gray, right=of 24] {F};
-				\node (26) [st, right=of 25] { };
-				\node (27) [st, right=of 26] { };
-				\node (28) [st, right=of 27] { };
-				\node (29) [st, right=of 28] {A};
-
-			\end{tikzpicture}
-		}
-
-	\end{subfigure}
-	\caption{Scale \textsf{WHITE} }\label{fig:white-scale-distances}
-\end{figure}
-\begin{table}[H]
-\centering
-\begin{tabular}{lcc}
-\toprule
-TRIAD & Distance to a tritone & Contains \\
-\midrule
-GBD & 1 & 1 \\
-BDF & 0 & 2 \\
-DFA & 4 & 1 \\
-FAC & 3 & 1 \\
-ACE & 4 & 0 \\
-CEG & 3 & 0 \\
-EGB & 2 & 1 \\
-\bottomrule
-\end{tabular}
-\caption{Table of triads and their characteristics}\label{tab:white-triads}
-\end{table}
-\begin{figure}[H]
-	\centering
-	\begin{subfigure}{1\textwidth}
-		\centering
-		\resizebox{\textwidth}{!}{
-			\begin{tikzpicture}
-				[st/.style={
-							rectangle,
-							minimum size=.4cm,
-							node distance=0cm,
-							inner sep = 0cm,
-							draw=black,thick,fill=#1!50,
-							font=\sffamily
-						},
-					st/.default=white]
-
-				\node (1)  [st=gray]         {F};
-				\node (2)  [st, right=of 1]  { };
-				\node (3)  [st, right=of 2]  { };
-				\node (4)  [st, right=of 3]  { };
-				\node (5)  [st=gray, right=of 4]  {A};
-				\node (6)  [st=gray, right=of 5]  { };
-				\node (7)  [st=gray, right=of 6]  { };
-				\node (8)  [st=gray, right=of 7]  {C};
-				\node (9)  [st=gray, right=of 8]  { };
-				\node (10) [st=gray, right=of 9]  { };
-				\node (11) [st=gray, right=of 10] {e};
-				\node (12) [st, right=of 11] { };
-				\node (13) [st, right=of 12] { };
-				\node (14) [st, right=of 13] { };
-				\node (15) [st, right=of 14] {G};
-				\node (16) [st, right=of 15] { };
-				\node (17) [st, right=of 16] { };
-				\node (18) [st, right=of 17] { };
-				\node (19) [st=gray, right=of 18] {B};
-				\node (20) [st=gray, right=of 19] { };
-				\node (21) [st=gray, right=of 20] { };
-				\node (22) [st=gray, right=of 21] {D};
-				\node (23) [st=gray, right=of 22] { };
-				\node (24) [st=gray, right=of 23] { };
-				\node (25) [st=gray, right=of 24] {F};
-				\node (26) [st, right=of 25] { };
-				\node (27) [st, right=of 26] { };
-				\node (28) [st, right=of 27] { };
-				\node (29) [st=gray, right=of 28] {A};
-
-			\end{tikzpicture}
-		}
-
-	\end{subfigure}
-	\caption{Scale \textsf{BLUE} }\label{fig:blue-scale-distances}
-\end{figure}
-\begin{table}[H]
-\centering
-\begin{tabular}{lcc}
-\toprule
-TRIAD & Distance to a tritone & Contains \\
-\midrule
-ACe & 0 & 2 \\
-CeG & 3 & 1 \\
-eGB & 2 & 2 \\
-GBD & 1 & 1 \\
-BDF & 0 & 2 \\
-DFA & 2 & 2 \\
-FAC & 2 & 1 \\
-\bottomrule
-\end{tabular}
-\caption{Table of triads and their characteristics}\label{tab:triadas}
-\end{table}
 \subsection{Chords of each scale}
 The chords that are formed from \textsf{WHITE}, \textsf{BLUE} and \textsf{RED}, and from the \textsf{WHITE DU} view, are the same ones that are normally used, but it would be necessary to refer to them without having to use the inconsistent classical names.
 A possible notation for naming chords could consist of specifying only three elements:

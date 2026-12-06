@@ -2593,6 +2593,154 @@ No es una escala muy cómoda, por esta razón: cuando llegamos a un grado da la 
 \end{figure}
 
 
+\subsection{Orden de tríadas por distancias a los tritonos}
+
+En estas dos escalas \texttt{WHITE} y \texttt{BLUE} se aprecian los tritonos sombreados. La primera tiene uno, \texttt{B-F} (sin orden; más adelante lo escribiremos \texttt{F-B}), y la segunda tiene dos: \texttt{A-e} y \texttt{B-F}. Para modular entre una y otra basta con cambiar la nota \texttt{E} por \texttt{e} (\texttt{Mi} por \texttt{Mi\ bemol}). El centro era la nota \texttt{D} en \texttt{WHITE} y ahora pasa a ser \texttt{G} en \texttt{BLUE}.
+
+Veamos todas las tríadas de la escala y la distancia que guardan con el siguiente tritono, es decir, la cantidad de terceras que habría que agregarle para que contuviese un tritono. Anotaremos también si la tríada incluye ya alguna nota perteneciente a algún tritono. La distancia que percibe el oyente es la que decide si la tríada se puede considerar el objetivo seguro de una resolución.
+
+Por el momento, no disponemos de una fórmula matemática que nos permita calcular esta fuerza, pero parece claro que las tríadas consideradas como ``descanso'' en las que la melodía ha de ``resolver'' son las que están más lejos de contener un tritono. En el caso de \textsf{WHITE} las tríadas \textsf{ACE} y \textsf{CEG}, también llamadas ``tónicas'', una menor y la otra mayor. Solo \textsf{DFA} está a su misma distancia, pero ya contiene una nota del tritono ( \textsf{F} ) lo que la hace menos ``segura''.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{1\textwidth}
+		\centering
+		\resizebox{\textwidth}{!}{
+			\begin{tikzpicture}
+				[st/.style={
+							rectangle,
+							minimum size=.4cm,
+							node distance=0cm,
+							inner sep = 0cm,
+							draw=black,thick,fill=#1!50,
+							font=\sffamily
+						},
+					st/.default=white]
+
+				\node (1)  [st=gray]         {F};
+				\node (2)  [st, right=of 1]  { };
+				\node (3)  [st, right=of 2]  { };
+				\node (4)  [st, right=of 3]  { };
+				\node (5)  [st, right=of 4]  {A};
+				\node (6)  [st, right=of 5]  { };
+				\node (7)  [st, right=of 6]  { };
+				\node (8)  [st, right=of 7]  {C};
+				\node (9)  [st, right=of 8]  { };
+				\node (10) [st, right=of 9]  { };
+				\node (11) [st, right=of 10] { };
+				\node (12) [st, right=of 11] {E};
+				\node (13) [st, right=of 12] { };
+				\node (14) [st, right=of 13] { };
+				\node (15) [st, right=of 14] {G};
+				\node (16) [st, right=of 15] { };
+				\node (17) [st, right=of 16] { };
+				\node (18) [st, right=of 17] { };
+				\node (19) [st=gray, right=of 18] {B};
+				\node (20) [st=gray, right=of 19] { };
+				\node (21) [st=gray, right=of 20] { };
+				\node (22) [st=gray, right=of 21] {D};
+				\node (23) [st=gray, right=of 22] { };
+				\node (24) [st=gray, right=of 23] { };
+				\node (25) [st=gray, right=of 24] {F};
+				\node (26) [st, right=of 25] { };
+				\node (27) [st, right=of 26] { };
+				\node (28) [st, right=of 27] { };
+				\node (29) [st, right=of 28] {A};
+
+			\end{tikzpicture}
+		}
+
+	\end{subfigure}
+	\caption{Escala \textsf{WHITE} }\label{fig:white-scale-distances}
+\end{figure}
+\begin{table}[H]
+	\centering
+	\begin{tabular}{l c c}
+		\toprule
+		TRÍADA & Distancia a un tritono & Contiene \\
+		\midrule
+		GBD    & 1                      & 1        \\
+		BDF    & 0                      & 2        \\
+		DFA    & 4                      & 1        \\
+		FAC    & 3                      & 1        \\
+		ACE    & 4                      & 0        \\
+		CEG    & 3                      & 0        \\
+		EGB    & 2                      & 1        \\
+		\bottomrule
+	\end{tabular}
+	\caption{Tabla de tríadas y sus características}\label{tab:white-triads}
+\end{table}
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{1\textwidth}
+		\centering
+		\resizebox{\textwidth}{!}{
+			\begin{tikzpicture}
+				[st/.style={
+							rectangle,
+							minimum size=.4cm,
+							node distance=0cm,
+							inner sep = 0cm,
+							draw=black,thick,fill=#1!50,
+							font=\sffamily
+						},
+					st/.default=white]
+
+				\node (1)  [st=gray]         {F};
+				\node (2)  [st, right=of 1]  { };
+				\node (3)  [st, right=of 2]  { };
+				\node (4)  [st, right=of 3]  { };
+				\node (5)  [st=gray, right=of 4]  {A};
+				\node (6)  [st=gray, right=of 5]  { };
+				\node (7)  [st=gray, right=of 6]  { };
+				\node (8)  [st=gray, right=of 7]  {C};
+				\node (9)  [st=gray, right=of 8]  { };
+				\node (10) [st=gray, right=of 9]  { };
+				\node (11) [st=gray, right=of 10] {e};
+				\node (12) [st, right=of 11] { };
+				\node (13) [st, right=of 12] { };
+				\node (14) [st, right=of 13] { };
+				\node (15) [st, right=of 14] {G};
+				\node (16) [st, right=of 15] { };
+				\node (17) [st, right=of 16] { };
+				\node (18) [st, right=of 17] { };
+				\node (19) [st=gray, right=of 18] {B};
+				\node (20) [st=gray, right=of 19] { };
+				\node (21) [st=gray, right=of 20] { };
+				\node (22) [st=gray, right=of 21] {D};
+				\node (23) [st=gray, right=of 22] { };
+				\node (24) [st=gray, right=of 23] { };
+				\node (25) [st=gray, right=of 24] {F};
+				\node (26) [st, right=of 25] { };
+				\node (27) [st, right=of 26] { };
+				\node (28) [st, right=of 27] { };
+				\node (29) [st=gray, right=of 28] {A};
+
+			\end{tikzpicture}
+		}
+
+	\end{subfigure}
+	\caption{Escala \textsf{BLUE} }\label{fig:blue-scale-distances}
+\end{figure}
+\begin{table}[H]
+	\centering
+	\begin{tabular}{l c c}
+		\toprule
+		TRÍADA & Distancia a un tritono & Contiene \\
+		\midrule
+		ACe    & 0                      & 2        \\
+		CeG    & 3                      & 1        \\
+		eGB    & 2                      & 2        \\
+		GBD    & 1                      & 1        \\
+		BDF    & 0                      & 2        \\
+		DFA    & 2                      & 2        \\
+		FAC    & 2                      & 1        \\
+		\bottomrule
+	\end{tabular}
+	\caption{Tabla de tríadas y sus características}\label{tab:triadas}
+\end{table}
+
 \subsection{No hay más escalas?}
 
 Buscar más es un interesante ejercicio. Sería fantástico encontrar alguna, pero las propiedades que hemos visto hasta ahora restringen las posibilidades.
@@ -2749,154 +2897,6 @@ Cualquier combinación que se encuentre será simplemente una ordenación difere
 \end{table}
 
 Este argumento se refiere a \textsf{WHITE}, \textsf{BLUE}, \textsf{RED}, \textsf{TONES} y \textsf{BLACK}.
-
-\subsection{Orden de tríadas por distancias a los tritonos}
-
-En estas dos escalas \texttt{WHITE} y \texttt{BLUE} se aprecian los tritonos sombreados. La primera tiene uno, \texttt{B-F} (sin orden; más adelante lo escribiremos \texttt{F-B}), y la segunda tiene dos: \texttt{A-e} y \texttt{B-F}. Para modular entre una y otra basta con cambiar la nota \texttt{E} por \texttt{e} (\texttt{Mi} por \texttt{Mi\ bemol}). El centro era la nota \texttt{D} en \texttt{WHITE} y ahora pasa a ser \texttt{G} en \texttt{BLUE}.
-
-Veamos todas las tríadas de la escala y la distancia que guardan con el siguiente tritono, es decir, la cantidad de terceras que habría que agregarle para que contuviese un tritono. Anotaremos también si la tríada incluye ya alguna nota perteneciente a algún tritono. La distancia que percibe el oyente es la que decide si la tríada se puede considerar el objetivo seguro de una resolución.
-
-Por el momento, no disponemos de una fórmula matemática que nos permita calcular esta fuerza, pero parece claro que las tríadas consideradas como ``descanso'' en las que la melodía ha de ``resolver'' son las que están más lejos de contener un tritono. En el caso de \textsf{WHITE} las tríadas \textsf{ACE} y \textsf{CEG}, también llamadas ``tónicas'', una menor y la otra mayor. Solo \textsf{DFA} está a su misma distancia, pero ya contiene una nota del tritono ( \textsf{F} ) lo que la hace menos ``segura''.
-
-\begin{figure}[H]
-	\centering
-	\begin{subfigure}{1\textwidth}
-		\centering
-		\resizebox{\textwidth}{!}{
-			\begin{tikzpicture}
-				[st/.style={
-							rectangle,
-							minimum size=.4cm,
-							node distance=0cm,
-							inner sep = 0cm,
-							draw=black,thick,fill=#1!50,
-							font=\sffamily
-						},
-					st/.default=white]
-
-				\node (1)  [st=gray]         {F};
-				\node (2)  [st, right=of 1]  { };
-				\node (3)  [st, right=of 2]  { };
-				\node (4)  [st, right=of 3]  { };
-				\node (5)  [st, right=of 4]  {A};
-				\node (6)  [st, right=of 5]  { };
-				\node (7)  [st, right=of 6]  { };
-				\node (8)  [st, right=of 7]  {C};
-				\node (9)  [st, right=of 8]  { };
-				\node (10) [st, right=of 9]  { };
-				\node (11) [st, right=of 10] { };
-				\node (12) [st, right=of 11] {E};
-				\node (13) [st, right=of 12] { };
-				\node (14) [st, right=of 13] { };
-				\node (15) [st, right=of 14] {G};
-				\node (16) [st, right=of 15] { };
-				\node (17) [st, right=of 16] { };
-				\node (18) [st, right=of 17] { };
-				\node (19) [st=gray, right=of 18] {B};
-				\node (20) [st=gray, right=of 19] { };
-				\node (21) [st=gray, right=of 20] { };
-				\node (22) [st=gray, right=of 21] {D};
-				\node (23) [st=gray, right=of 22] { };
-				\node (24) [st=gray, right=of 23] { };
-				\node (25) [st=gray, right=of 24] {F};
-				\node (26) [st, right=of 25] { };
-				\node (27) [st, right=of 26] { };
-				\node (28) [st, right=of 27] { };
-				\node (29) [st, right=of 28] {A};
-
-			\end{tikzpicture}
-		}
-
-	\end{subfigure}
-	\caption{Escala \textsf{WHITE} }\label{fig:white-scale-distances}
-\end{figure}
-\begin{table}[H]
-	\centering
-	\begin{tabular}{l c c}
-		\toprule
-		TRÍADA & Distancia a un tritono & Contiene \\
-		\midrule
-		GBD    & 1                      & 1        \\
-		BDF    & 0                      & 2        \\
-		DFA    & 4                      & 1        \\
-		FAC    & 3                      & 1        \\
-		ACE    & 4                      & 0        \\
-		CEG    & 3                      & 0        \\
-		EGB    & 2                      & 1        \\
-		\bottomrule
-	\end{tabular}
-	\caption{Tabla de tríadas y sus características}\label{tab:white-triads}
-\end{table}
-
-\begin{figure}[H]
-	\centering
-	\begin{subfigure}{1\textwidth}
-		\centering
-		\resizebox{\textwidth}{!}{
-			\begin{tikzpicture}
-				[st/.style={
-							rectangle,
-							minimum size=.4cm,
-							node distance=0cm,
-							inner sep = 0cm,
-							draw=black,thick,fill=#1!50,
-							font=\sffamily
-						},
-					st/.default=white]
-
-				\node (1)  [st=gray]         {F};
-				\node (2)  [st, right=of 1]  { };
-				\node (3)  [st, right=of 2]  { };
-				\node (4)  [st, right=of 3]  { };
-				\node (5)  [st=gray, right=of 4]  {A};
-				\node (6)  [st=gray, right=of 5]  { };
-				\node (7)  [st=gray, right=of 6]  { };
-				\node (8)  [st=gray, right=of 7]  {C};
-				\node (9)  [st=gray, right=of 8]  { };
-				\node (10) [st=gray, right=of 9]  { };
-				\node (11) [st=gray, right=of 10] {e};
-				\node (12) [st, right=of 11] { };
-				\node (13) [st, right=of 12] { };
-				\node (14) [st, right=of 13] { };
-				\node (15) [st, right=of 14] {G};
-				\node (16) [st, right=of 15] { };
-				\node (17) [st, right=of 16] { };
-				\node (18) [st, right=of 17] { };
-				\node (19) [st=gray, right=of 18] {B};
-				\node (20) [st=gray, right=of 19] { };
-				\node (21) [st=gray, right=of 20] { };
-				\node (22) [st=gray, right=of 21] {D};
-				\node (23) [st=gray, right=of 22] { };
-				\node (24) [st=gray, right=of 23] { };
-				\node (25) [st=gray, right=of 24] {F};
-				\node (26) [st, right=of 25] { };
-				\node (27) [st, right=of 26] { };
-				\node (28) [st, right=of 27] { };
-				\node (29) [st=gray, right=of 28] {A};
-
-			\end{tikzpicture}
-		}
-
-	\end{subfigure}
-	\caption{Escala \textsf{BLUE} }\label{fig:blue-scale-distances}
-\end{figure}
-\begin{table}[H]
-	\centering
-	\begin{tabular}{l c c}
-		\toprule
-		TRÍADA & Distancia a un tritono & Contiene \\
-		\midrule
-		ACe    & 0                      & 2        \\
-		CeG    & 3                      & 1        \\
-		eGB    & 2                      & 2        \\
-		GBD    & 1                      & 1        \\
-		BDF    & 0                      & 2        \\
-		DFA    & 2                      & 2        \\
-		FAC    & 2                      & 1        \\
-		\bottomrule
-	\end{tabular}
-	\caption{Tabla de tríadas y sus características}\label{tab:triadas}
-\end{table}
 
 \subsection{Acordes de cada escala}
 
