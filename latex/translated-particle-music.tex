@@ -3365,6 +3365,138 @@ It is worth noting that much of flamenco music is based on only two chords, \tex
 	\end{subfigure}
 	\caption{Basic flamenco modulation}\label{fig:flamento-modulation}
 \end{figure}
+
+The same modulation with the \textsf{GREEN} scale is shown in Figure~\ref{fig:flamenco-modulation-green}.
+
+\begin{figure}[H]
+	\begin{subfigure}{.31\textwidth}
+		\centering
+		\begin{tikzpicture}
+			[
+				every label/.style={green},
+				radius=1.25cm
+			]
+			\graph [
+				simple necklace layout,
+				node sep=0pt,
+				grow=up,
+				nodes={
+						draw,
+						circle,
+						as =  ,
+						minimum size=20pt,
+						font=\sffamily
+					}
+			]
+			{
+				1  [as = D]
+				-- 2  [draw=none]
+				-- 3  [as = E]
+				-- 4  [as = F]
+				-- 5  [draw=none]
+				-- 6  [as = G]
+				-- 7  [draw=none]
+				-- 8  [as = A]
+				-- 9  [draw=none]
+				-- 10 [as = B]
+				-- 11 [as = C]
+				-- 12 [draw=none]
+			};
+			\draw [] (current bounding box.center) circle [radius=28pt];
+			\draw[ultra thick, color=red] (4) -- (10);
+		\end{tikzpicture}
+		\caption{\textsf{WHITE} with its tritone center in red}
+		\captionsetup{width=\textwidth}
+
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.36\textwidth}
+		\centering
+		\begin{tikzpicture}
+			[
+				every label/.style={green},
+				radius=1.25cm
+			]
+			\graph [
+				simple necklace layout,
+				node sep=0pt,
+				grow=up,
+				nodes={
+						draw,
+						circle,
+						as =  ,
+						minimum size=20pt,
+						font=\sffamily
+					}
+			]
+			{
+				1  [as = D]
+				-- 2  [draw=none]
+				-- 3  [as = E]
+				-- 4  [as = F]
+				-- 5  [draw=none]
+				-- 6  [draw=none]
+				-- 7  [as = a]
+				-- 8  [as = A]
+				-- 9  [draw=none]
+				-- 10 [as = B]
+				-- 11 [as = C]
+				-- 12 [draw=none]
+			};
+			\draw [] (current bounding box.center) circle [radius=28pt];
+			\draw[ultra thick, color=red] (4) -- (10);
+			\draw[ultra thick, color=red] (1) -- (7);
+			\draw[<-] (2cm,0mm) arc [start angle=-40, end angle=60, radius=2cm];
+		\end{tikzpicture}
+		\captionsetup{justification=raggedright,singlelinecheck=false,width=\textwidth}
+		\caption{We add a tritone. Now we are in \textsf{GREEN}}
+	\end{subfigure}
+	\hfill
+	\hfill
+	\begin{subfigure}{0.31\textwidth}
+		\centering
+		\begin{tikzpicture}
+			[
+				every label/.style={green},
+				radius=1.25cm
+			]
+			\graph [
+				simple necklace layout,
+				node sep=0pt,
+				grow=up,
+				nodes={
+						draw,
+						circle,
+						as =  ,
+						minimum size=20pt,
+						font=\sffamily
+					}
+			]
+			{
+				1  [as = E]
+				-- 2  [as = F]
+				-- 3  [draw=none]
+				-- 4  [draw=none]
+				-- 5  [as = a]
+				-- 6  [as = A]
+				-- 7  [draw=none]
+				-- 8  [as = B]
+				-- 9  [as = C]
+				-- 10 [draw=none]
+				-- 11 [as = D]
+				-- 12 [draw=none]
+			};
+			\draw [] (current bounding box.center) circle [radius=28pt];
+			\draw[ultra thick, color=red] (2) -- (8);
+			\draw[ultra thick, color=red] (5) -- (11);
+		\end{tikzpicture}
+		\captionsetup{width=\textwidth}
+		\caption{\parbox{0.85\linewidth}{\textsf{GREEN} reoriented by the listener to assimilate the new tonal center in \textsf{E}}}
+		\captionsetup{width=\textwidth}
+
+	\end{subfigure}
+	\caption{Basic flamenco modulation with the \textsf{GREEN} scale}\label{fig:flamenco-modulation-green}
+\end{figure}
 \subsection{Tritonal substitution}
 One of the most used concepts in jazz is that of tritone substitution, which consists of directly substituting the scale used to improvise on a dominant chord for that of a chord that is a tritone away. This would be the mechanism behind it.
 \begin{figure}[H]
