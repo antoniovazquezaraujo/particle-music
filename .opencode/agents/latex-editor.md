@@ -12,7 +12,7 @@ Edita y mantiene el documento principal `latex/particle-music.tex`.
 - Mantener la estructura del documento (report class)
 - Resolver problemas de compilación (overfull hbox, tablas anchas, etc.)
 - Asegurar consistencia en referencias cruzadas y etiquetas
-- Integrar contenido desde `Ideas.adoc`
+- Integrar contenido pendiente según las prioridades del proyecto
 
 ## Convenciones
 - Idioma: español académico pero accesible
@@ -30,5 +30,4 @@ Edita y mantiene el documento principal `latex/particle-music.tex`.
 
 ## Archivos clave
 - `latex/particle-music.tex` - documento principal
-- `Ideas.adoc` - ideas pendientes a integrar
 - `AGENTS.md` - guía del proyecto

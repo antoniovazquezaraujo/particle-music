@@ -1,21 +1,21 @@
 ---
 name: integrate-idea
-description: Process for integrating pending ideas from Ideas.adoc into the main LaTeX document
+description: Process for integrating pending ideas and project priorities into the main LaTeX document
 ---
 
 ## What I do
-- Identify pending ideas in `Ideas.adoc`
+- Identify pending ideas from the project priorities and the user's request
 - Plan where they fit in the current document structure
 - Draft new content following the project's tone and style
 - Compile and verify the integration
 
 ## When to use me
-Use this when working on a pending idea from `Ideas.adoc`, advancing project priorities, or planning new content integration.
+Use this when working on a pending idea, advancing project priorities, or planning new content integration.
 
 ## Process
 
 ### 1. Identify the idea
-Read `Ideas.adoc` and find the idea to integrate. Identify:
+Clarify the idea to integrate from the user's request and the priorities in `AGENTS.md`. Identify:
 - What new content is needed
 - Where it fits in the current structure
 - If new figures/tables are required
@@ -37,24 +37,21 @@ Read `latex/particle-music.tex` to find:
 - Compile with `lualatex`
 - Verify no errors
 
-### 5. Update Ideas.adoc
-- Mark idea as integrated or in progress
-- Move to "Completed" section if applicable
+### 5. Verify and report
+- Explain in the PR what was integrated and what remains pending
 
 ## Current priorities
 
 ### High
-1. Compact views section (4 variants per parent, UU/DD/DU/UD)
-2. Blue note analysis as symmetric additional note
-3. Quartal harmony structures
-4. Main ideas outline/map
+1. Blue note analysis as symmetric additional note
+2. Quartal harmony structures
 
 ### Medium
-5. Full introduction (what is this, who am I, why)
-6. Musical examples per section
-7. Comparison tables: traditional vs particle
+3. Full introduction (what is this, who am I, why)
+4. Musical examples per section
+5. Comparison tables: traditional vs particle
 
 ### Low
-8. TikZ code optimization
-9. Visual concept map
-10. Exercises section
+6. TikZ code optimization
+7. Visual concept map
+8. Exercises section
