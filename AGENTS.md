@@ -12,7 +12,6 @@
 | `latex/particle-music.tex` | Main LaTeX manuscript (~4,150 lines) |
 | `latex/translated-particle-music.tex` | English translation (synced with the Spanish manuscript) |
 | `latex/build/particle-music.pdf` | Compiled PDF (generated, not versioned) |
-| `Ideas.adoc` | Pending ideas, notes, and outline |
 | `README.md` | Brief project description |
 | `AGENTS.md` | This file - project instructions |
 
@@ -64,20 +63,19 @@ Tritones are **oriented by their first appearance in the scale**: `F-B` and `B-F
 ## 📋 Current Priorities
 
 ### High
-1. Integrate `Ideas.adoc` content into main document
-2. ~~Add compact views section~~ (done: 4 variants for WHITE/BLUE/RED/BLACK, 8 for GREEN/PINK)
-3. Blue note integration analysis
-4. Quartal harmony structures
+1. ~~Add compact views section~~ (done: 4 variants for WHITE/BLUE/RED/BLACK, 8 for GREEN/PINK)
+2. Blue note integration analysis
+3. Quartal harmony structures
 
 ### Medium
-5. Write full introduction chapter (qué es, quién soy, por qué lo hago)
-6. Add musical examples to each theory section
-7. Comparison tables: Traditional vs Particle notation
+4. Write full introduction chapter (qué es, quién soy, por qué lo hago)
+5. Add musical examples to each theory section
+6. Comparison tables: Traditional vs Particle notation
 
 ### Low
-8. Optimize TikZ code for faster compilation
-9. Create concept map/visual outline
-10. Add exercises/practice section
+7. Optimize TikZ code for faster compilation
+8. Create concept map/visual outline
+9. Add exercises/practice section
 
 ## 🛠️ Common Tasks
 
@@ -85,9 +83,6 @@ Tritones are **oriented by their first appearance in the scale**: `F-B` and `B-F
 ```bash
 # Read current state
 read latex/particle-music.tex
-
-# Check pending ideas
-read Ideas.adoc
 
 # After changes: compile
 lualatex latex/particle-music.tex
@@ -110,8 +105,7 @@ git status
 
 1. Read this file (AGENTS.md)
 2. Read `latex/particle-music.tex` to see current state
-3. Check `Ideas.adoc` for pending topics
-4. Ask user which priority to tackle
+3. Ask user which priority to tackle
 
 ## 📝 Writing Guidelines
 
@@ -143,7 +137,7 @@ Agents are specialized configurations for different types of work. Located in `.
 |-------|------|---------|
 | LaTeX Editor | `latex-editor.md` | Edits and maintains the main document |
 | TikZ Artist | `tikz-artist.md` | Creates scale diagrams and particle visualizations |
-| Content Integrator | `content-integrator.md` | Integrates pending ideas from Ideas.adoc |
+| Content Integrator | `content-integrator.md` | Integrates pending ideas into the manuscript |
 | Theory Reviewer | `theory-reviewer.md` | Reviews theoretical coherence and terminology |
 | Miles (Jazz Harmony Expert) | `miles.md` | Provides and verifies jazz practice (repertoire, substitutions, modal interchange) without inventing framework theory |
 
@@ -156,7 +150,7 @@ Skills are reusable workflows for common tasks. Located in `.opencode/skills/`:
 | Compile LaTeX | `.opencode/skills/compile-latex/SKILL.md` | Compile with lualatex and diagnose errors |
 | TikZ Scale Diagram | `.opencode/skills/tikz-scale-diagram/SKILL.md` | Generate 3×5 grid scale diagrams |
 | Music Particle | `.opencode/skills/music-particle/SKILL.md` | Create particle visualizations (0/1/2/3 stacks) |
-| Integrate Idea | `.opencode/skills/integrate-idea/SKILL.md` | Process for integrating Ideas.adoc content |
+| Integrate Idea | `.opencode/skills/integrate-idea/SKILL.md` | Process for integrating pending ideas into the manuscript |
 
 ## 🎯 Project Goals
 
