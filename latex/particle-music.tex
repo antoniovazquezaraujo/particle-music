@@ -3540,7 +3540,8 @@ Conviene destacar que gran parte de la música flamenca se basa en solo dos acor
 La misma modulación con la escala \textsf{GREEN} se muestra en la figura~\ref{fig:flamenco-modulation-green}.
 
 \begin{figure}[H]
-	\begin{subfigure}{.31\textwidth}
+	\hfill
+	\begin{subfigure}{.38\textwidth}
 		\centering
 		\begin{tikzpicture}
 			[
@@ -3581,7 +3582,7 @@ La misma modulación con la escala \textsf{GREEN} se muestra en la figura~\ref{f
 
 	\end{subfigure}
 	\hfill
-	\begin{subfigure}{0.36\textwidth}
+	\begin{subfigure}{.44\textwidth}
 		\centering
 		\begin{tikzpicture}
 			[
@@ -3617,55 +3618,11 @@ La misma modulación con la escala \textsf{GREEN} se muestra en la figura~\ref{f
 			\draw [] (current bounding box.center) circle [radius=28pt];
 			\draw[ultra thick, color=red] (4) -- (10);
 			\draw[ultra thick, color=red] (1) -- (7);
-			\draw[-{Stealth}] (2cm,0mm) arc [start angle=-40, end angle=60, radius=2cm];
 		\end{tikzpicture}
 		\captionsetup{justification=raggedright,singlelinecheck=false,width=\textwidth}
 		\caption{Agregamos un tritono. Ahora estamos en \textsf{GREEN}}
 	\end{subfigure}
 	\hfill
-	\hfill
-	\begin{subfigure}{0.31\textwidth}
-		\centering
-		\begin{tikzpicture}
-			[
-				every label/.style={green},
-				radius=1.25cm
-			]
-			\graph [
-				simple necklace layout,
-				node sep=0pt,
-				grow'=up,
-				nodes={
-						draw,
-						circle,
-						as =  ,
-						minimum size=20pt,
-						font=\sffamily
-					}
-			]
-			{
-				1  [as = E]
-				-- 2  [as = F]
-				-- 3  [draw=none]
-				-- 4  [draw=none]
-				-- 5  [as = a]
-				-- 6  [as = A]
-				-- 7  [draw=none]
-				-- 8  [as = B]
-				-- 9  [as = C]
-				-- 10 [draw=none]
-				-- 11 [as = D]
-				-- 12 [draw=none]
-			};
-			\draw [] (current bounding box.center) circle [radius=28pt];
-			\draw[ultra thick, color=red] (2) -- (8);
-			\draw[ultra thick, color=red] (5) -- (11);
-		\end{tikzpicture}
-		\captionsetup{width=\textwidth}
-		\caption{\parbox{0.85\linewidth}{\textsf{GREEN} reorientada por el oyente para asimilar el nuevo centro tonal en \textsf{E}}}
-		\captionsetup{width=\textwidth}
-
-	\end{subfigure}
 	\caption{Modulación base del flamenco con la escala \textsf{GREEN}}\label{fig:flamenco-modulation-green}
 \end{figure}
 \subsection{Substitución tritonal}
