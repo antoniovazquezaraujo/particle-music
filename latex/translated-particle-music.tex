@@ -2504,8 +2504,99 @@ It is not a comfortable scale for this reason: on reaching a degree it gives the
 	\end{subfigure}
 	\caption{Scale \textsf{BLUE} with its triads}\label{fig:blue-scale-with-its-triads}
 \end{figure}
+The \textsf{RED} scale of \texttt{E} (\texttt{E F a A B C e}) has two tritones, \texttt{F-B} and \texttt{A-e}. The triads farthest from them are \texttt{ACE}, \texttt{CEa} and \texttt{FAC}, which need to add three notes to contain a tritone; \texttt{CEa} contains no note from the tritones, whereas \texttt{ACE} contains \texttt{A} and \texttt{FAC} contains \texttt{F} and \texttt{A}.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{1\textwidth}
+		\centering
+		\resizebox{\textwidth}{!}{
+			\begin{tikzpicture}
+				[st/.style={
+							rectangle,
+							minimum size=.4cm,
+							node distance=0cm,
+							inner sep = 0cm,
+							draw=black,thick,fill=#1!50,
+							font=\sffamily
+						},
+					st/.default=white]
+				\node (1)  [st]              {e};
+				\node (2) [st, right=of 1]  { };
+				\node (3) [st, right=of 2]  {F};
+				\node (4) [st, right=of 3]  { };
+				\node (5) [st, right=of 4]  { };
+				\node (6) [st, right=of 5]  { };
+				\node (7) [st, right=of 6]  {A};
+				\node (8) [st, right=of 7]  { };
+				\node (9) [st, right=of 8]  { };
+				\node (10) [st, right=of 9]  {C};
+				\node (11) [st, right=of 10]  { };
+				\node (12) [st, right=of 11]  { };
+				\node (13) [st, right=of 12]  { };
+				\node (14) [st, right=of 13]  {E};
+				\node (15) [st, right=of 14]  { };
+				\node (16) [st, right=of 15]  { };
+				\node (17) [st, right=of 16]  { };
+				\node (18) [st, right=of 17]  {a};
+				\node (19) [st, right=of 18]  { };
+				\node (20) [st, right=of 19]  { };
+				\node (21) [st, right=of 20]  {B};
+				\node (22) [st, right=of 21]  { };
+				\node (23) [st, right=of 22]  { };
+				\node (24) [st, right=of 23]  { };
+				\node (25) [st, right=of 24]  {e};
+				\node (26) [st, right=of 25]  { };
+				\node (27) [st, right=of 26]  {F};
+
+				\draw [ultra thick, color=red] (1.north) to [out=45,in=135] (7.north);
+				\draw [ultra thick, color=red] (21.north) to [out=45,in=135] (27.north);
+
+				\node (r1-1) [st, draw=none, below=3pt of 1] { };
+				\node (r1-2) [st, draw=none, below=3pt of 3] {F};
+				\node (r1-3) [st, draw=none, below=3pt of 7] {A};
+				\node (r1-4) [st, draw=none, below=3pt of 10] {C};
+				\node (r1-5) [st, draw=none, below=3pt of 14] { };
+				\node (r1-6) [st, draw=none, below=3pt of 18] {a};
+				\node (r1-7) [st, draw=none, below=3pt of 21] {B};
+				\node (r1-8) [st, draw=none, below=3pt of 25] {e};
+				\node (r1-9) [st, draw=none, below=3pt of 27] { };
+
+				\node (r2-1) [st, draw=none, below=3pt of r1-1] { };
+				\node (r2-2) [st, draw=none, below=3pt of r1-2] { };
+				\node (r2-3) [st, draw=none, below=3pt of r1-3] {A};
+				\node (r2-4) [st, draw=none, below=3pt of r1-4] {C};
+				\node (r2-5) [st, draw=none, below=3pt of r1-5] {E};
+				\node (r2-6) [st, draw=none, below=3pt of r1-6] {a};
+				\node (r2-7) [st, draw=none, below=3pt of r1-7] {B};
+				\node (r2-8) [st, draw=none, below=3pt of r1-8] { };
+				\node (r2-9) [st, draw=none, below=3pt of r1-9] { };
+
+				\node (r3-1) [st, draw=none, below=3pt of r2-1] {e};
+				\node (r3-2) [st, draw=none, below=3pt of r2-2] {F};
+				\node (r3-3) [st, draw=none, below=3pt of r2-3] {A};
+				\node (r3-4) [st, draw=none, below=3pt of r2-4] {C};
+				\node (r3-5) [st, draw=none, below=3pt of r2-5] {E};
+				\node (r3-6) [st, draw=none, below=3pt of r2-6] {a};
+				\node (r3-7) [st, draw=none, below=3pt of r2-7] {B};
+				\node (r3-8) [st, draw=none, below=3pt of r2-8] {e};
+				\node (r3-9) [st, draw=none, below=3pt of r2-9] {F};
+
+				\draw [rounded corners=2mm] (r1-2.north west) rectangle (r1-4.south east);
+				\draw [rounded corners=2mm] (r1-6.north west) rectangle (r1-8.south east);
+				\draw [rounded corners=2mm] (r2-3.north west) rectangle (r2-5.south east);
+				\draw [rounded corners=2mm] (r2-5.north west) rectangle (r2-7.south east);
+				\draw [rounded corners=2mm] (r3-1.north west) rectangle (r3-3.south east);
+				\draw [rounded corners=2mm] (r3-4.north west) rectangle (r3-6.south east);
+				\draw [rounded corners=2mm] (r3-7.north west) rectangle (r3-9.south east);
+			\end{tikzpicture}
+		}
+
+	\end{subfigure}
+	\caption{Scale \textsf{RED} with its triads}\label{fig:red-scale-with-its-triads}
+\end{figure}
 \subsection{Order of triads by distances to the tritones}
-In these two scales \texttt{WHITE} and \texttt{BLUE} the shaded tritones are appreciated. The first has one, \texttt{B-F} (unordered; later we will write it \texttt{F-B}), and the second has two: \texttt{A-e} and \texttt{B-F}. To modulate between the two, it is enough to change the note \texttt{E} for \texttt{e} (\texttt{Mi} for \texttt{Mi flat}). The centre was the note \texttt{D} in \texttt{WHITE} and now it becomes \texttt{G} in \texttt{BLUE}.
+In the \texttt{WHITE} and \texttt{BLUE} scales the shaded tritones are appreciated. The first has one, \texttt{B-F} (unordered; later we will write it \texttt{F-B}), and the second has two: \texttt{A-e} and \texttt{B-F}. To modulate between the two, it is enough to change the note \texttt{E} for \texttt{e} (\texttt{Mi} for \texttt{Mi flat}). The centre was the note \texttt{D} in \texttt{WHITE} and now it becomes \texttt{G} in \texttt{BLUE}.
 Next, all the triads of the scale and their distance from the next tritone are examined, that is, the number of thirds that would have to be added for a tritone to be contained. It will also be noted whether the triad already includes any note belonging to a tritone. The distance perceived by the listener determines whether the triad can be considered a safe target of resolution.
 For the moment, we do not have a mathematical formula that allows us to calculate this force, but it seems clear that the triads considered as ``rest'' in which the melody must ``resolve'' are the ones that are farthest from containing a tritone. In the case of \textsf{WHITE}, the triads \textsf{ACE} and \textsf{CEG}, also called ``tonics'', one minor and the other major. Only \textsf{DFA} is at the same distance, but it already contains a note from the tritone ( \textsf{F} ) which makes it less ``safe''.
 \begin{figure}[H]
@@ -2645,6 +2736,77 @@ FAC & 2 & 1 \\
 \bottomrule
 \end{tabular}
 \caption{Table of triads and their characteristics}\label{tab:triadas}
+\end{table}
+The \textsf{RED} scale of \texttt{E} also has two tritones, \texttt{F-B} and \texttt{A-e}, with tonal centre on \texttt{E}. Figure~\ref{fig:red-scale-distances} shows its chain of alternate notes and the shaded tritones, and Table~\ref{tab:red-triads} lists the distance of each triad to the tritones.
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{1\textwidth}
+		\centering
+		\resizebox{\textwidth}{!}{
+			\begin{tikzpicture}
+				[st/.style={
+							rectangle,
+							minimum size=.4cm,
+							node distance=0cm,
+							inner sep = 0cm,
+							draw=black,thick,fill=#1!50,
+							font=\sffamily
+						},
+					st/.default=white]
+				\node (1)  [st=gray]              {F};
+				\node (2) [st, right=of 1]  { };
+				\node (3) [st, right=of 2]  { };
+				\node (4) [st, right=of 3]  { };
+				\node (5) [st=gray, right=of 4]  {A};
+				\node (6) [st, right=of 5]  { };
+				\node (7) [st, right=of 6]  { };
+				\node (8) [st, right=of 7]  {C};
+				\node (9) [st, right=of 8]  { };
+				\node (10) [st, right=of 9]  { };
+				\node (11) [st, right=of 10]  { };
+				\node (12) [st, right=of 11]  {E};
+				\node (13) [st, right=of 12]  { };
+				\node (14) [st, right=of 13]  { };
+				\node (15) [st, right=of 14]  { };
+				\node (16) [st, right=of 15]  {a};
+				\node (17) [st, right=of 16]  { };
+				\node (18) [st, right=of 17]  { };
+				\node (19) [st=gray, right=of 18]  {B};
+				\node (20) [st=gray, right=of 19]  { };
+				\node (21) [st=gray, right=of 20]  { };
+				\node (22) [st=gray, right=of 21]  { };
+				\node (23) [st=gray, right=of 22]  {e};
+				\node (24) [st=gray, right=of 23]  { };
+				\node (25) [st=gray, right=of 24]  {F};
+				\node (26) [st=gray, right=of 25]  { };
+				\node (27) [st=gray, right=of 26]  { };
+				\node (28) [st=gray, right=of 27]  { };
+				\node (29) [st=gray, right=of 28]  {A};
+
+				\draw [ultra thick, color=red] (19.north) to [out=45,in=135] (25.north);
+				\draw [ultra thick, color=red] (23.north) to [out=45,in=135] (29.north);
+			\end{tikzpicture}
+		}
+
+	\end{subfigure}
+	\caption{Scale \textsf{RED} }\label{fig:red-scale-distances}
+\end{figure}
+\begin{table}[H]
+\centering
+\begin{tabular}{lcc}
+\toprule
+TRIAD & Distance to a tritone & Contains \\
+\midrule
+ACE & 3 & 1 \\
+CEa & 3 & 0 \\
+EaB & 2 & 1 \\
+aBe & 1 & 2 \\
+BeF & 0 & 3 \\
+eFA & 0 & 3 \\
+FAC & 3 & 2 \\
+\bottomrule
+\end{tabular}
+\caption{Table of triads and their characteristics}\label{tab:red-triads}
 \end{table}
 \subsection{Are there no more scales?}
 Looking for more is an interesting exercise. It would be desirable to find some, but the properties seen so far restrict the possibilities.
