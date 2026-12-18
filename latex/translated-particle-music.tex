@@ -2614,42 +2614,38 @@ For the moment, we do not have a mathematical formula that allows us to calculat
 							font=\sffamily
 						},
 					st/.default=white]
+				\node (1)  [st]              {E};
+				\node (2) [st, right=of 1]  { };
+				\node (3) [st, right=of 2]  { };
+				\node (4) [st, right=of 3]  {G};
+				\node (5) [st, right=of 4]  { };
+				\node (6) [st, right=of 5]  { };
+				\node (7) [st, right=of 6]  { };
+				\node (8) [st=gray, right=of 7]  {B};
+				\node (9) [st=gray, right=of 8]  { };
+				\node (10) [st=gray, right=of 9]  { };
+				\node (11) [st=gray, right=of 10]  {D};
+				\node (12) [st=gray, right=of 11]  { };
+				\node (13) [st=gray, right=of 12]  { };
+				\node (14) [st=gray, right=of 13]  {F};
+				\node (15) [st, right=of 14]  { };
+				\node (16) [st, right=of 15]  { };
+				\node (17) [st, right=of 16]  { };
+				\node (18) [st, right=of 17]  {A};
+				\node (19) [st, right=of 18]  { };
+				\node (20) [st, right=of 19]  { };
+				\node (21) [st, right=of 20]  {C};
+				\node (22) [st, right=of 21]  { };
+				\node (23) [st, right=of 22]  { };
+				\node (24) [st, right=of 23]  { };
+				\node (25) [st, right=of 24]  {E};
 
-				\node (1)  [st=gray]         {F};
-				\node (2)  [st, right=of 1]  { };
-				\node (3)  [st, right=of 2]  { };
-				\node (4)  [st, right=of 3]  { };
-				\node (5)  [st, right=of 4]  {A};
-				\node (6)  [st, right=of 5]  { };
-				\node (7)  [st, right=of 6]  { };
-				\node (8)  [st, right=of 7]  {C};
-				\node (9)  [st, right=of 8]  { };
-				\node (10) [st, right=of 9]  { };
-				\node (11) [st, right=of 10] { };
-				\node (12) [st, right=of 11] {E};
-				\node (13) [st, right=of 12] { };
-				\node (14) [st, right=of 13] { };
-				\node (15) [st, right=of 14] {G};
-				\node (16) [st, right=of 15] { };
-				\node (17) [st, right=of 16] { };
-				\node (18) [st, right=of 17] { };
-				\node (19) [st=gray, right=of 18] {B};
-				\node (20) [st=gray, right=of 19] { };
-				\node (21) [st=gray, right=of 20] { };
-				\node (22) [st=gray, right=of 21] {D};
-				\node (23) [st=gray, right=of 22] { };
-				\node (24) [st=gray, right=of 23] { };
-				\node (25) [st=gray, right=of 24] {F};
-				\node (26) [st, right=of 25] { };
-				\node (27) [st, right=of 26] { };
-				\node (28) [st, right=of 27] { };
-				\node (29) [st, right=of 28] {A};
-
+				\draw [ultra thick, color=red] (8.north) to [out=45,in=135] (14.north);
 			\end{tikzpicture}
 		}
 
 	\end{subfigure}
-	\caption{Scale \textsf{WHITE} }\label{fig:white-scale-distances}
+\caption{Scale \textsf{WHITE} }\label{fig:white-scale-distances}
 \end{figure}
 \begin{table}[H]
 \centering
@@ -2683,42 +2679,35 @@ EGB & 2 & 1 \\
 							font=\sffamily
 						},
 					st/.default=white]
+				\node (1)  [st=gray]              {A};
+				\node (2) [st=gray, right=of 1]  { };
+				\node (3) [st=gray, right=of 2]  { };
+				\node (4) [st=gray, right=of 3]  {C};
+				\node (5) [st=gray, right=of 4]  { };
+				\node (6) [st=gray, right=of 5]  { };
+				\node (7) [st=gray, right=of 6]  {e};
+				\node (8) [st, right=of 7]  { };
+				\node (9) [st, right=of 8]  { };
+				\node (10) [st, right=of 9]  { };
+				\node (11) [st, right=of 10]  {G};
+				\node (12) [st, right=of 11]  { };
+				\node (13) [st, right=of 12]  { };
+				\node (14) [st, right=of 13]  { };
+				\node (15) [st=gray, right=of 14]  {B};
+				\node (16) [st=gray, right=of 15]  { };
+				\node (17) [st=gray, right=of 16]  { };
+				\node (18) [st=gray, right=of 17]  {D};
+				\node (19) [st=gray, right=of 18]  { };
+				\node (20) [st=gray, right=of 19]  { };
+				\node (21) [st=gray, right=of 20]  {F};
 
-				\node (1)  [st=gray]         {F};
-				\node (2)  [st, right=of 1]  { };
-				\node (3)  [st, right=of 2]  { };
-				\node (4)  [st, right=of 3]  { };
-				\node (5)  [st=gray, right=of 4]  {A};
-				\node (6)  [st=gray, right=of 5]  { };
-				\node (7)  [st=gray, right=of 6]  { };
-				\node (8)  [st=gray, right=of 7]  {C};
-				\node (9)  [st=gray, right=of 8]  { };
-				\node (10) [st=gray, right=of 9]  { };
-				\node (11) [st=gray, right=of 10] {e};
-				\node (12) [st, right=of 11] { };
-				\node (13) [st, right=of 12] { };
-				\node (14) [st, right=of 13] { };
-				\node (15) [st, right=of 14] {G};
-				\node (16) [st, right=of 15] { };
-				\node (17) [st, right=of 16] { };
-				\node (18) [st, right=of 17] { };
-				\node (19) [st=gray, right=of 18] {B};
-				\node (20) [st=gray, right=of 19] { };
-				\node (21) [st=gray, right=of 20] { };
-				\node (22) [st=gray, right=of 21] {D};
-				\node (23) [st=gray, right=of 22] { };
-				\node (24) [st=gray, right=of 23] { };
-				\node (25) [st=gray, right=of 24] {F};
-				\node (26) [st, right=of 25] { };
-				\node (27) [st, right=of 26] { };
-				\node (28) [st, right=of 27] { };
-				\node (29) [st=gray, right=of 28] {A};
-
+				\draw [ultra thick, color=red] (1.north) to [out=45,in=135] (7.north);
+				\draw [ultra thick, color=red] (15.north) to [out=45,in=135] (21.north);
 			\end{tikzpicture}
 		}
 
 	\end{subfigure}
-	\caption{Scale \textsf{BLUE} }\label{fig:blue-scale-distances}
+\caption{Scale \textsf{BLUE} }\label{fig:blue-scale-distances}
 \end{figure}
 \begin{table}[H]
 \centering
