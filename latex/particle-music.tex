@@ -2620,10 +2620,101 @@ No es una escala cómoda por esta razón: al llegar a un grado da la impresión 
 	\caption{Escala \textsf{BLUE} con sus tríadas}\label{fig:blue-scale-with-its-triads}
 \end{figure}
 
+En la escala \textsf{RED} de \texttt{E} (\texttt{E F a A B C e}) hay dos tritonos, \texttt{F-B} y \texttt{A-e}. Las tríadas más alejadas de ellos son \texttt{ACE}, \texttt{CEa} y \texttt{FAC}, que necesitan agregar tres notas para contener un tritono; \texttt{CEa} no contiene ninguna nota de los tritonos, mientras que \texttt{ACE} contiene \texttt{A} y \texttt{FAC} contiene \texttt{F} y \texttt{A}.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{1\textwidth}
+		\centering
+		\resizebox{\textwidth}{!}{
+			\begin{tikzpicture}
+				[st/.style={
+							rectangle,
+							minimum size=.4cm,
+							node distance=0cm,
+							inner sep = 0cm,
+							draw=black,thick,fill=#1!50,
+							font=\sffamily
+						},
+					st/.default=white]
+				\node (1)  [st=gray]              {e};
+				\node (2) [st, right=of 1]  { };
+				\node (3) [st=gray, right=of 2]  {F};
+				\node (4) [st, right=of 3]  { };
+				\node (5) [st, right=of 4]  { };
+				\node (6) [st, right=of 5]  { };
+				\node (7) [st=gray, right=of 6]  {A};
+				\node (8) [st, right=of 7]  { };
+				\node (9) [st, right=of 8]  { };
+				\node (10) [st, right=of 9]  {C};
+				\node (11) [st, right=of 10]  { };
+				\node (12) [st, right=of 11]  { };
+				\node (13) [st, right=of 12]  { };
+				\node (14) [st, right=of 13]  {E};
+				\node (15) [st, right=of 14]  { };
+				\node (16) [st, right=of 15]  { };
+				\node (17) [st, right=of 16]  { };
+				\node (18) [st, right=of 17]  {a};
+				\node (19) [st, right=of 18]  { };
+				\node (20) [st, right=of 19]  { };
+				\node (21) [st=gray, right=of 20]  {B};
+				\node (22) [st, right=of 21]  { };
+				\node (23) [st, right=of 22]  { };
+				\node (24) [st, right=of 23]  { };
+				\node (25) [st=gray, right=of 24]  {e};
+				\node (26) [st, right=of 25]  { };
+				\node (27) [st=gray, right=of 26]  {F};
+
+				\draw [ultra thick, color=red] (1.north) to [out=45,in=135] (7.north);
+				\draw [ultra thick, color=red] (21.north) to [out=45,in=135] (27.north);
+
+				\node (r1-1) [st, draw=none, below=3pt of 1] { };
+				\node (r1-2) [st, draw=none, below=3pt of 3] {F};
+				\node (r1-3) [st, draw=none, below=3pt of 7] {A};
+				\node (r1-4) [st, draw=none, below=3pt of 10] {C};
+				\node (r1-5) [st, draw=none, below=3pt of 14] { };
+				\node (r1-6) [st, draw=none, below=3pt of 18] {a};
+				\node (r1-7) [st, draw=none, below=3pt of 21] {B};
+				\node (r1-8) [st, draw=none, below=3pt of 25] {e};
+				\node (r1-9) [st, draw=none, below=3pt of 27] { };
+
+				\node (r2-1) [st, draw=none, below=3pt of r1-1] { };
+				\node (r2-2) [st, draw=none, below=3pt of r1-2] { };
+				\node (r2-3) [st, draw=none, below=3pt of r1-3] {A};
+				\node (r2-4) [st, draw=none, below=3pt of r1-4] {C};
+				\node (r2-5) [st, draw=none, below=3pt of r1-5] {E};
+				\node (r2-6) [st, draw=none, below=3pt of r1-6] {a};
+				\node (r2-7) [st, draw=none, below=3pt of r1-7] {B};
+				\node (r2-8) [st, draw=none, below=3pt of r1-8] { };
+				\node (r2-9) [st, draw=none, below=3pt of r1-9] { };
+
+				\node (r3-1) [st, draw=none, below=3pt of r2-1] {e};
+				\node (r3-2) [st, draw=none, below=3pt of r2-2] {F};
+				\node (r3-3) [st, draw=none, below=3pt of r2-3] {A};
+				\node (r3-4) [st, draw=none, below=3pt of r2-4] {C};
+				\node (r3-5) [st, draw=none, below=3pt of r2-5] {E};
+				\node (r3-6) [st, draw=none, below=3pt of r2-6] {a};
+				\node (r3-7) [st, draw=none, below=3pt of r2-7] {B};
+				\node (r3-8) [st, draw=none, below=3pt of r2-8] {e};
+				\node (r3-9) [st, draw=none, below=3pt of r2-9] {F};
+
+				\draw [rounded corners=2mm] (r1-2.north west) rectangle (r1-4.south east);
+				\draw [rounded corners=2mm] (r1-6.north west) rectangle (r1-8.south east);
+				\draw [rounded corners=2mm] (r2-3.north west) rectangle (r2-5.south east);
+				\draw [rounded corners=2mm] (r2-5.north west) rectangle (r2-7.south east);
+				\draw [rounded corners=2mm] (r3-1.north west) rectangle (r3-3.south east);
+				\draw [rounded corners=2mm] (r3-4.north west) rectangle (r3-6.south east);
+				\draw [rounded corners=2mm] (r3-7.north west) rectangle (r3-9.south east);
+			\end{tikzpicture}
+		}
+
+	\end{subfigure}
+	\caption{Escala \textsf{RED} con sus tríadas}\label{fig:red-scale-with-its-triads}
+\end{figure}
 
 \subsection{Orden de tríadas por distancias a los tritonos}
 
-En estas dos escalas \texttt{WHITE} y \texttt{BLUE} se aprecian los tritonos sombreados. La primera tiene uno, \texttt{B-F} (sin orden; más adelante lo escribiremos \texttt{F-B}), y la segunda tiene dos: \texttt{A-e} y \texttt{B-F}. Para modular entre una y otra basta con cambiar la nota \texttt{E} por \texttt{e} (\texttt{Mi} por \texttt{Mi\ bemol}). El centro era la nota \texttt{D} en \texttt{WHITE} y ahora pasa a ser \texttt{G} en \texttt{BLUE}.
+En las escalas \texttt{WHITE} y \texttt{BLUE} se aprecian los tritonos sombreados. La primera tiene uno, \texttt{B-F} (sin orden; más adelante lo escribiremos \texttt{F-B}), y la segunda tiene dos: \texttt{A-e} y \texttt{B-F}. Para modular entre una y otra basta con cambiar la nota \texttt{E} por \texttt{e} (\texttt{Mi} por \texttt{Mi\ bemol}). El centro era la nota \texttt{D} en \texttt{WHITE} y ahora pasa a ser \texttt{G} en \texttt{BLUE}.
 
 A continuación se examinan todas las tríadas de la escala y la distancia que guardan con el siguiente tritono, es decir, la cantidad de terceras que habría que agregarle para que contuviese un tritono. Se indicará también si la tríada incluye ya alguna nota perteneciente a algún tritono. La distancia que percibe el oyente es la que decide si la tríada se puede considerar el objetivo seguro de una resolución.
 
@@ -2644,42 +2735,34 @@ Por el momento, no disponemos de una fórmula matemática que nos permita calcul
 							font=\sffamily
 						},
 					st/.default=white]
+				\node (1)  [st]              {E};
+				\node (2) [st, right=of 1]  { };
+				\node (3) [st, right=of 2]  { };
+				\node (4) [st, right=of 3]  {G};
+				\node (5) [st, right=of 4]  { };
+				\node (6) [st, right=of 5]  { };
+				\node (7) [st, right=of 6]  { };
+				\node (8) [st=gray, right=of 7]  {B};
+				\node (9) [st=gray, right=of 8]  { };
+				\node (10) [st=gray, right=of 9]  { };
+				\node (11) [st=gray, right=of 10]  {D};
+				\node (12) [st=gray, right=of 11]  { };
+				\node (13) [st=gray, right=of 12]  { };
+				\node (14) [st=gray, right=of 13]  {F};
+				\node (15) [st, right=of 14]  { };
+				\node (16) [st, right=of 15]  { };
+				\node (17) [st, right=of 16]  { };
+				\node (18) [st, right=of 17]  {A};
+				\node (19) [st, right=of 18]  { };
+				\node (20) [st, right=of 19]  { };
+				\node (21) [st, right=of 20]  {C};
 
-				\node (1)  [st=gray]         {F};
-				\node (2)  [st, right=of 1]  { };
-				\node (3)  [st, right=of 2]  { };
-				\node (4)  [st, right=of 3]  { };
-				\node (5)  [st, right=of 4]  {A};
-				\node (6)  [st, right=of 5]  { };
-				\node (7)  [st, right=of 6]  { };
-				\node (8)  [st, right=of 7]  {C};
-				\node (9)  [st, right=of 8]  { };
-				\node (10) [st, right=of 9]  { };
-				\node (11) [st, right=of 10] { };
-				\node (12) [st, right=of 11] {E};
-				\node (13) [st, right=of 12] { };
-				\node (14) [st, right=of 13] { };
-				\node (15) [st, right=of 14] {G};
-				\node (16) [st, right=of 15] { };
-				\node (17) [st, right=of 16] { };
-				\node (18) [st, right=of 17] { };
-				\node (19) [st=gray, right=of 18] {B};
-				\node (20) [st=gray, right=of 19] { };
-				\node (21) [st=gray, right=of 20] { };
-				\node (22) [st=gray, right=of 21] {D};
-				\node (23) [st=gray, right=of 22] { };
-				\node (24) [st=gray, right=of 23] { };
-				\node (25) [st=gray, right=of 24] {F};
-				\node (26) [st, right=of 25] { };
-				\node (27) [st, right=of 26] { };
-				\node (28) [st, right=of 27] { };
-				\node (29) [st, right=of 28] {A};
-
+				\draw [ultra thick, color=red] (8.north) to [out=45,in=135] (14.north);
 			\end{tikzpicture}
 		}
 
 	\end{subfigure}
-	\caption{Escala \textsf{WHITE} }\label{fig:white-scale-distances}
+\caption{Escala \textsf{WHITE} }\label{fig:white-scale-distances}
 \end{figure}
 \begin{table}[H]
 	\centering
@@ -2714,42 +2797,35 @@ Por el momento, no disponemos de una fórmula matemática que nos permita calcul
 							font=\sffamily
 						},
 					st/.default=white]
+				\node (1)  [st=gray]              {A};
+				\node (2) [st=gray, right=of 1]  { };
+				\node (3) [st=gray, right=of 2]  { };
+				\node (4) [st=gray, right=of 3]  {C};
+				\node (5) [st=gray, right=of 4]  { };
+				\node (6) [st=gray, right=of 5]  { };
+				\node (7) [st=gray, right=of 6]  {e};
+				\node (8) [st, right=of 7]  { };
+				\node (9) [st, right=of 8]  { };
+				\node (10) [st, right=of 9]  { };
+				\node (11) [st, right=of 10]  {G};
+				\node (12) [st, right=of 11]  { };
+				\node (13) [st, right=of 12]  { };
+				\node (14) [st, right=of 13]  { };
+				\node (15) [st=gray, right=of 14]  {B};
+				\node (16) [st=gray, right=of 15]  { };
+				\node (17) [st=gray, right=of 16]  { };
+				\node (18) [st=gray, right=of 17]  {D};
+				\node (19) [st=gray, right=of 18]  { };
+				\node (20) [st=gray, right=of 19]  { };
+				\node (21) [st=gray, right=of 20]  {F};
 
-				\node (1)  [st=gray]         {F};
-				\node (2)  [st, right=of 1]  { };
-				\node (3)  [st, right=of 2]  { };
-				\node (4)  [st, right=of 3]  { };
-				\node (5)  [st=gray, right=of 4]  {A};
-				\node (6)  [st=gray, right=of 5]  { };
-				\node (7)  [st=gray, right=of 6]  { };
-				\node (8)  [st=gray, right=of 7]  {C};
-				\node (9)  [st=gray, right=of 8]  { };
-				\node (10) [st=gray, right=of 9]  { };
-				\node (11) [st=gray, right=of 10] {e};
-				\node (12) [st, right=of 11] { };
-				\node (13) [st, right=of 12] { };
-				\node (14) [st, right=of 13] { };
-				\node (15) [st, right=of 14] {G};
-				\node (16) [st, right=of 15] { };
-				\node (17) [st, right=of 16] { };
-				\node (18) [st, right=of 17] { };
-				\node (19) [st=gray, right=of 18] {B};
-				\node (20) [st=gray, right=of 19] { };
-				\node (21) [st=gray, right=of 20] { };
-				\node (22) [st=gray, right=of 21] {D};
-				\node (23) [st=gray, right=of 22] { };
-				\node (24) [st=gray, right=of 23] { };
-				\node (25) [st=gray, right=of 24] {F};
-				\node (26) [st, right=of 25] { };
-				\node (27) [st, right=of 26] { };
-				\node (28) [st, right=of 27] { };
-				\node (29) [st=gray, right=of 28] {A};
-
+				\draw [ultra thick, color=red] (1.north) to [out=45,in=135] (7.north);
+				\draw [ultra thick, color=red] (15.north) to [out=45,in=135] (21.north);
 			\end{tikzpicture}
 		}
 
 	\end{subfigure}
-	\caption{Escala \textsf{BLUE} }\label{fig:blue-scale-distances}
+\caption{Escala \textsf{BLUE} }\label{fig:blue-scale-distances}
 \end{figure}
 \begin{table}[H]
 	\centering
@@ -2767,6 +2843,75 @@ Por el momento, no disponemos de una fórmula matemática que nos permita calcul
 		\bottomrule
 	\end{tabular}
 	\caption{Tabla de tríadas y sus características}\label{tab:triadas}
+\end{table}
+
+La escala \textsf{RED} de \texttt{E} tiene también dos tritonos, \texttt{F-B} y \texttt{A-e}, con centro tonal en \texttt{E}. La figura~\ref{fig:red-scale-distances} muestra su cadena de notas alternas y los tritonos sombreados, y la tabla~\ref{tab:red-triads} recoge la distancia de cada tríada a los tritonos.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{1\textwidth}
+		\centering
+		\resizebox{\textwidth}{!}{
+			\begin{tikzpicture}
+				[st/.style={
+							rectangle,
+							minimum size=.4cm,
+							node distance=0cm,
+							inner sep = 0cm,
+							draw=black,thick,fill=#1!50,
+							font=\sffamily
+						},
+					st/.default=white]
+				\node (1)  [st]              {E};
+				\node (2) [st, right=of 1]  { };
+				\node (3) [st, right=of 2]  { };
+				\node (4) [st, right=of 3]  { };
+				\node (5) [st, right=of 4]  {a};
+				\node (6) [st, right=of 5]  { };
+				\node (7) [st, right=of 6]  { };
+				\node (8) [st=gray, right=of 7]  {B};
+				\node (9) [st=gray, right=of 8]  { };
+				\node (10) [st=gray, right=of 9]  { };
+				\node (11) [st=gray, right=of 10]  { };
+				\node (12) [st=gray, right=of 11]  {e};
+				\node (13) [st=gray, right=of 12]  { };
+				\node (14) [st=gray, right=of 13]  {F};
+				\node (15) [st=gray, right=of 14]  { };
+				\node (16) [st=gray, right=of 15]  { };
+				\node (17) [st=gray, right=of 16]  { };
+				\node (18) [st=gray, right=of 17]  {A};
+				\node (19) [st, right=of 18]  { };
+				\node (20) [st, right=of 19]  { };
+				\node (21) [st, right=of 20]  {C};
+				\node (22) [st, right=of 21]  { };
+				\node (23) [st, right=of 22]  { };
+				\node (24) [st, right=of 23]  { };
+				\node (25) [st, right=of 24]  {E};
+
+				\draw [ultra thick, color=red] (8.north) to [out=45,in=135] (14.north);
+				\draw [ultra thick, color=red] (12.north) to [out=45,in=135] (18.north);
+			\end{tikzpicture}
+		}
+
+	\end{subfigure}
+\caption{Escala \textsf{RED} }\label{fig:red-scale-distances}
+\end{figure}
+\begin{table}[H]
+	\centering
+	\begin{tabular}{l c c}
+		\toprule
+		TRÍADA & Distancia a un tritono & Contiene \\
+		\midrule
+		ACE    & 3                      & 1        \\
+		CEa    & 3                      & 0        \\
+		EaB    & 2                      & 1        \\
+		aBe    & 1                      & 2        \\
+		BeF    & 0                      & 3        \\
+		eFA    & 0                      & 3        \\
+		FAC    & 3                      & 2        \\
+		\bottomrule
+	\end{tabular}
+	\caption{Tabla de tríadas y sus características}\label{tab:red-triads}
 \end{table}
 
 \subsection{¿No hay más escalas?}
@@ -3171,7 +3316,7 @@ El mecanismo consiste en cambiar el centro tonal sin desplazar el centro tritona
 			\graph [
 				simple necklace layout,
 				node sep=0pt,
-				grow=up,
+				grow'=up,
 				node distance=0pt,
 				nodes={
 						draw,
@@ -3214,7 +3359,7 @@ El mecanismo consiste en cambiar el centro tonal sin desplazar el centro tritona
 			\graph [
 				simple necklace layout,
 				node sep=0pt,
-				grow=up,
+				grow'=up,
 				node distance=0pt,
 				nodes={
 						draw,
@@ -3258,7 +3403,7 @@ El mecanismo consiste en cambiar el centro tonal sin desplazar el centro tritona
 			\graph [
 				simple necklace layout,
 				node sep=0pt,
-				grow=up,
+				grow'=up,
 				node distance=0pt,
 				nodes={
 						draw,
@@ -3318,7 +3463,7 @@ precisaremos la diferencia.
 			\graph [
 				simple necklace layout,
 				node sep=0pt,
-				grow=up,
+				grow'=up,
 				nodes={
 						draw,
 						circle,
@@ -3358,7 +3503,7 @@ precisaremos la diferencia.
 			\graph [
 				simple necklace layout,
 				node sep=0pt,
-				grow=up,
+				grow'=up,
 				nodes={
 						draw,
 						circle,
@@ -3417,7 +3562,7 @@ Conviene destacar que gran parte de la música flamenca se basa en solo dos acor
 			\graph [
 				simple necklace layout,
 				node sep=0pt,
-				grow=up,
+				grow'=up,
 				nodes={
 						draw,
 						circle,
@@ -3458,7 +3603,7 @@ Conviene destacar que gran parte de la música flamenca se basa en solo dos acor
 			\graph [
 				simple necklace layout,
 				node sep=0pt,
-				grow=up,
+				grow'=up,
 				nodes={
 						draw,
 						circle,
@@ -3485,7 +3630,7 @@ Conviene destacar que gran parte de la música flamenca se basa en solo dos acor
 			\draw[ultra thick, color=red] (4) -- (10);
 			\draw[ultra thick, color=red] (2) -- (8);
 			% \draw [-> ] (11.east) to [out=45,in=135] (8.east);
-			\draw[<-] (2cm,0mm) arc [start angle=-40, end angle=60, radius=2cm];
+			\draw[-{Stealth}] (2cm,0mm) arc [start angle=-40, end angle=60, radius=2cm];
 		\end{tikzpicture}
 		\captionsetup{justification=raggedright,singlelinecheck=false,width=\textwidth}
 		\caption{Agregamos un tritono. Ahora estamos en \textsf{RED}}
@@ -3502,7 +3647,7 @@ Conviene destacar que gran parte de la música flamenca se basa en solo dos acor
 			\graph [
 				simple necklace layout,
 				node sep=0pt,
-				grow=up,
+				grow'=up,
 				nodes={
 						draw,
 						circle,
@@ -3536,6 +3681,113 @@ Conviene destacar que gran parte de la música flamenca se basa en solo dos acor
 	\end{subfigure}
 	\caption{Modulación base del flamenco}\label{fig:flamento-modulation}
 \end{figure}
+
+La misma modulación con la escala \textsf{PINK} se muestra en la figura~\ref{fig:flamenco-modulation-pink}.
+
+\begin{figure}[H]
+	\hfill
+	\begin{subfigure}{.38\textwidth}
+		\centering
+		\begin{tikzpicture}
+			[
+				every label/.style={green},
+				radius=1.25cm
+			]
+			\graph [
+				simple necklace layout,
+				node sep=0pt,
+				grow'=up,
+				nodes={
+						draw,
+						circle,
+						as =  ,
+						minimum size=20pt,
+						font=\sffamily
+					}
+			]
+			{
+				1  [as = D]
+				-- 2  [draw=none]
+				-- 3  [as = E]
+				-- 4  [as = F]
+				-- 5  [draw=none]
+				-- 6  [as = G]
+				-- 7  [draw=none]
+				-- 8  [as = A]
+				-- 9  [draw=none]
+				-- 10 [as = B]
+				-- 11 [as = C]
+				-- 12 [draw=none]
+			};
+			\draw [] (current bounding box.center) circle [radius=28pt];
+			\draw[ultra thick, color=red] (4) -- (10);
+		\end{tikzpicture}
+		\caption{\textsf{WHITE} con su centro tritonal en rojo}
+		\captionsetup{width=\textwidth}
+
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{.44\textwidth}
+		\centering
+		\begin{tikzpicture}
+			[
+				every label/.style={green},
+				radius=1.25cm
+			]
+			\graph [
+				simple necklace layout,
+				node sep=0pt,
+				grow'=up,
+				nodes={
+						draw,
+						circle,
+						as =  ,
+						minimum size=20pt,
+						font=\sffamily
+					}
+			]
+			{
+				1  [as = D]
+				-- 2  [draw=none]
+				-- 3  [as = E]
+				-- 4  [as = F]
+				-- 5  [draw=none]
+				-- 6  [as = G]
+				-- 7  [as = a]
+				-- 8  [draw=none]
+				-- 9  [draw=none]
+				-- 10 [as = B]
+				-- 11 [as = C]
+				-- 12 [draw=none]
+			};
+			\draw [] (current bounding box.center) circle [radius=28pt];
+			\draw[ultra thick, color=red] (4) -- (10);
+			\draw[ultra thick, color=red] (1) -- (7);
+		\end{tikzpicture}
+		\captionsetup{justification=raggedright,singlelinecheck=false,width=\textwidth}
+		\caption{Agregamos un tritono. Ahora estamos en \textsf{PINK}}
+	\end{subfigure}
+	\hfill
+	\caption{Modulación base del flamenco con la escala \textsf{PINK}}\label{fig:flamenco-modulation-pink}
+\end{figure}
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{l c c}
+		\toprule
+		TRÍADA & Distancia a un tritono & Contiene \\
+		\midrule
+		GBD    & 1                      & 2        \\
+		BDF    & 0                      & 3        \\
+		DFa    & 0                      & 3        \\
+		FaC    & 3                      & 2        \\
+		aCE    & 3                      & 1        \\
+		CEG    & 3                      & 0        \\
+		EGB    & 2                      & 1        \\
+		\bottomrule
+	\end{tabular}
+	\caption{Tabla de tríadas y sus características (\textsf{PINK})}\label{tab:pink-triads}
+\end{table}
 \subsection{Substitución tritonal}
 
 Uno de los conceptos más utilizados en el jazz es el de la substitución tritonal, que consiste en sustituir directamente la escala que se usa para improvisar sobre un acorde dominante por la de un acorde que está a un tritono de distancia. Este sería el mecanismo que hay detrás.
@@ -3550,7 +3802,7 @@ Uno de los conceptos más utilizados en el jazz es el de la substitución triton
 			\graph [
 				simple necklace layout,
 				node sep=0pt,
-				grow=up,
+				grow'=up,
 				nodes={
 						draw,
 						circle,
@@ -3591,7 +3843,7 @@ Uno de los conceptos más utilizados en el jazz es el de la substitución triton
 			\graph [
 				simple necklace layout,
 				node sep=0pt,
-				grow=up,
+				grow'=up,
 				nodes={
 						draw,
 						circle,
@@ -3634,7 +3886,7 @@ Uno de los conceptos más utilizados en el jazz es el de la substitución triton
 			\graph [
 				simple necklace layout,
 				node sep=0pt,
-				grow=up,
+				grow'=up,
 				nodes={
 						draw,
 						circle,
@@ -3677,7 +3929,7 @@ Uno de los conceptos más utilizados en el jazz es el de la substitución triton
 			\graph [
 				simple necklace layout,
 				node sep=0pt,
-				grow=up,
+				grow'=up,
 				nodes={
 						draw,
 						circle,
@@ -3719,7 +3971,7 @@ Uno de los conceptos más utilizados en el jazz es el de la substitución triton
 			\graph [
 				simple necklace layout,
 				node sep=0pt,
-				grow=up,
+				grow'=up,
 				nodes={
 						draw,
 						circle,
