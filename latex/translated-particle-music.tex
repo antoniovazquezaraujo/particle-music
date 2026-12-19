@@ -1585,7 +1585,7 @@ The historical names of the modes come from Greek culture: \textsf{Dorian}, \tex
 
 \subsection{24-rectangle frame}
 
-The 12-rectangle frame representing a scale can be extended to 24 rectangles, two octaves, to represent its triads. The degrees of the scale are placed in the order in which they appear when stacking thirds: every three consecutive notes in the frame form a triad. The red arrows mark the six-semitone spans that contain a tritone.
+The 12-rectangle frame representing a scale can be extended to 24 rectangles, two octaves, to represent its triads. The degrees of the scale are placed in the order in which they appear when stacking thirds: every three consecutive notes in the frame form a triad. The red lines mark the six-semitone spans that contain a tritone.
 
 \begin{figure}[H]
 	\begin{subfigure}{.3\textwidth}
@@ -1712,7 +1712,94 @@ The 12-rectangle frame representing a scale can be extended to 24 rectangles, tw
 			\draw[very thick, color=red] (n0.south east) .. controls (0.73,-0.75) and (0.73,-1.77) .. (n18.north east);
 		\end{tikzpicture}
 \end{subfigure}
-	\caption{24-rectangle frames for \textsf{WHITE}, \textsf{RED} and \textsf{BLUE}}\label{fig:24-rectangle-frames}
+	\hfill
+	\\[1.5em]
+	\hfill
+	\begin{subfigure}{.3\textwidth}
+	\centering
+\begin{tikzpicture}
+			[
+				st/.style={
+							rectangle,
+							minimum size=0.42cm,
+							inner sep=0cm,
+							draw=black,thick,fill=#1!50,
+							font=\sffamily
+						},
+				st/.default=gray]
+			\node (n0) at (0.00,0.00) [st] {e};
+			\node (n1) at (0.42,0.00) [st=white] { };
+			\node (n2) at (0.84,0.00) [st=white] { };
+			\node (n3) at (1.26,0.00) [st=white] { };
+			\node (n4) at (1.68,0.00) [st] {G};
+			\node (n5) at (1.68,-0.42) [st=white] { };
+			\node (n6) at (1.68,-0.84) [st=white] { };
+			\node (n7) at (1.68,-1.26) [st=white] { };
+			\node (n8) at (1.68,-1.68) [st] {B};
+			\node (n9) at (1.68,-2.10) [st=white] { };
+			\node (n10) at (1.68,-2.52) [st=white] { };
+			\node (n11) at (1.68,-2.94) [st] {D};
+			\node (n12) at (1.68,-3.36) [st=white] { };
+			\node (n13) at (1.26,-3.36) [st=white] { };
+			\node (n14) at (0.84,-3.36) [st] {F};
+			\node (n15) at (0.42,-3.36) [st=white] { };
+			\node (n16) at (0.00,-3.36) [st=white] { };
+			\node (n17) at (0.00,-2.94) [st] {a};
+			\node (n18) at (0.00,-2.52) [st=white] { };
+			\node (n19) at (0.00,-2.10) [st=white] { };
+			\node (n20) at (0.00,-1.68) [st=white] { };
+			\node (n21) at (0.00,-1.26) [st] {C};
+			\node (n22) at (0.00,-0.84) [st=white] { };
+			\node (n23) at (0.00,-0.42) [st=white] { };
+			\node[font=\sffamily\small\bfseries] at (0.84,-1.68) {\textsf{GREEN}};
+			\draw[very thick, color=red] (n14.north east) -- (n8.south west);
+			\draw[very thick, color=red] (n11.west) -- (n17.east);
+		\end{tikzpicture}
+\end{subfigure}
+	\hfill
+	\begin{subfigure}{.3\textwidth}
+	\centering
+\begin{tikzpicture}
+			[
+				st/.style={
+							rectangle,
+							minimum size=0.42cm,
+							inner sep=0cm,
+							draw=black,thick,fill=#1!50,
+							font=\sffamily
+						},
+				st/.default=gray]
+			\node (n0) at (0.00,0.00) [st] {C};
+			\node (n1) at (0.42,0.00) [st=white] { };
+			\node (n2) at (0.84,0.00) [st=white] { };
+			\node (n3) at (1.26,0.00) [st=white] { };
+			\node (n4) at (1.68,0.00) [st] {E};
+			\node (n5) at (1.68,-0.42) [st=white] { };
+			\node (n6) at (1.68,-0.84) [st=white] { };
+			\node (n7) at (1.68,-1.26) [st] {G};
+			\node (n8) at (1.68,-1.68) [st=white] { };
+			\node (n9) at (1.68,-2.10) [st=white] { };
+			\node (n10) at (1.68,-2.52) [st=white] { };
+			\node (n11) at (1.68,-2.94) [st] {B};
+			\node (n12) at (1.68,-3.36) [st=white] { };
+			\node (n13) at (1.26,-3.36) [st=white] { };
+			\node (n14) at (0.84,-3.36) [st] {D};
+			\node (n15) at (0.42,-3.36) [st=white] { };
+			\node (n16) at (0.00,-3.36) [st=white] { };
+			\node (n17) at (0.00,-2.94) [st] {F};
+			\node (n18) at (0.00,-2.52) [st=white] { };
+			\node (n19) at (0.00,-2.10) [st=white] { };
+			\node (n20) at (0.00,-1.68) [st] {a};
+			\node (n21) at (0.00,-1.26) [st=white] { };
+			\node (n22) at (0.00,-0.84) [st=white] { };
+			\node (n23) at (0.00,-0.42) [st=white] { };
+			\node[font=\sffamily\small\bfseries] at (0.84,-1.68) {\textsf{PINK}};
+			\draw[very thick, color=red] (n14.north west) -- (n20.south east);
+			\draw[very thick, color=red] (n17.east) -- (n11.west);
+		\end{tikzpicture}
+\end{subfigure}
+	\hfill
+	\caption{24-rectangle frames for \textsf{WHITE}, \textsf{RED}, \textsf{BLUE}, \textsf{GREEN} and \textsf{PINK}}\label{fig:24-rectangle-frames}
 \end{figure}
 \subsection{Non-orientative triads}
 A chord can be used to mark the degree or not. Thus, chords can be played above the same degree without disorienting the listener, generally suggesting, for example through rhythm, that the degree is not being changed but that this is simply a melody made of triads. Jazz musicians often improvise using fourths chords (\emph{quartal harmony}) without emphasising them too much, so as not to confuse the listener: they mark the weak beats or create irregular rhythmic patterns, more typical of a melody than of a harmonic basis. Even the bass can proceed in the same way, improvising over a harmonic structure without altering its character and making clear, through the rhythmic scheme, the timbre or other resources, that it does not intend to mark the degree. What matters is that the listener clearly distinguishes what degree of the scale is present at each moment, so that they can analyse and assimilate everything they hear above.
