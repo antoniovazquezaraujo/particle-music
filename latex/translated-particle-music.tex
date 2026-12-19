@@ -1625,8 +1625,7 @@ The 12-rectangle frame representing a scale can be extended to 24 rectangles, tw
 			\node (n22) at (0.00,-0.84) [st=white] { };
 			\node (n23) at (0.00,-0.42) [st=white] { };
 			\node[font=\sffamily\small\bfseries] at (0.84,-1.68) {\textsf{WHITE}};
-			\draw[-{Stealth}, ultra thick, color=red, rounded corners=2pt]
-				(2.01,-2.94) -- (2.01,-3.69) -- (1.26,-3.69) -- (0.84,-3.69) -- (0.42,-3.69) -- (-0.33,-3.69) -- (-0.33,-2.94);
+			\draw[very thick, color=red] (n11.west) -- (n17.east);
 		\end{tikzpicture}
 \end{subfigure}
 	\hfill
@@ -1667,10 +1666,8 @@ The 12-rectangle frame representing a scale can be extended to 24 rectangles, tw
 			\node (n22) at (1.68,-2.52) [st] {C};
 			\node (n23) at (1.68,-2.94) [st=white] { };
 			\node[font=\sffamily\small\bfseries] at (0.84,-1.68) {\textsf{RED}};
-			\draw[-{Stealth}, ultra thick, color=red, rounded corners=2pt]
-				(-0.33,-1.26) -- (-0.33,-0.84) -- (-0.33,-0.42) -- (-0.33,0.33) -- (0.42,0.33) -- (0.84,0.33) -- (1.26,0.33);
-			\draw[-{Stealth}, ultra thick, color=red, rounded corners=2pt]
-				(0.42,0.33) -- (0.84,0.33) -- (1.26,0.33) -- (2.01,0.33) -- (2.01,-0.42) -- (2.01,-0.84) -- (2.01,-1.26);
+			\draw[very thick, color=red] (n15.south) -- (n9.east);
+			\draw[very thick, color=red] (n13.south) -- (n19.west);
 		\end{tikzpicture}
 \end{subfigure}
 	\hfill
@@ -1711,10 +1708,8 @@ The 12-rectangle frame representing a scale can be extended to 24 rectangles, tw
 			\node (n22) at (0.00,-0.84) [st=white] { };
 			\node (n23) at (0.00,-0.42) [st=white] { };
 			\node[font=\sffamily\small\bfseries] at (0.84,-1.68) {\textsf{BLUE}};
-			\draw[-{Stealth}, ultra thick, color=red, rounded corners=2pt]
-				(2.01,0.33) -- (2.01,-0.42) -- (2.01,-0.84) -- (2.01,-1.26) -- (2.01,-1.68) -- (2.01,-2.10) -- (2.01,-2.52);
-			\draw[-{Stealth}, ultra thick, color=red, rounded corners=2pt]
-				(-0.33,-2.52) -- (-0.33,-2.10) -- (-0.33,-1.68) -- (-0.33,-1.26) -- (-0.33,-0.84) -- (-0.33,-0.42) -- (-0.33,0.33) -- (0.00,0.33);
+			\draw[very thick, color=red] (n4.south west) .. controls (0.95,-0.75) and (0.95,-1.77) .. (n10.north west);
+			\draw[very thick, color=red] (n0.south east) .. controls (0.73,-0.75) and (0.73,-1.77) .. (n18.north east);
 		\end{tikzpicture}
 \end{subfigure}
 	\caption{24-rectangle frames for \textsf{WHITE}, \textsf{RED} and \textsf{BLUE}}\label{fig:24-rectangle-frames}
