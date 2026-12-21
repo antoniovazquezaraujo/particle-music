@@ -23,3 +23,23 @@ This document presents a new framework for understanding musical harmony, based 
 **This document is a work in progress and offers a new perspective on musical harmony. It is hoped that this work will serve as a starting point for future research and developments in this field.**
 
 You can download `particle-music.pdf` (Spanish) and `particle-music-en.pdf` (English) from the latest release at https://github.com/antoniovazquezaraujo/particle-music/releases/latest
+
+## Twelve-cell ASCII frames
+
+WHITE DU removes F and B. The last two frames show the same view with note names and occupied cells.
+
+```text
+WHITE     WHITE DU  WHITE DU
+|G|.|A|   |G|.|A|   |x|.|x|
+|.| |.|   |.| |.|   |.| |.|
+|F| |B|   |.| |.|   |.| |.|
+|E| |C|   |E| |C|   |x| |x|
+|.|D|.|   |.|D|.|   |.|x|.|
+```
+
+Start at the bottom middle and move clockwise to the left, one semitone per cell.
+A dot marks an empty cell. The three interior spaces lie outside the cycle.
+Use letters for notes (lowercase for flats), numbers for degrees or `x` for geometry.
+
+Use ASCII for comparisons and short examples. Keep the book's TikZ frames for the first appearance of each scale,
+for major figures and whenever red lines connect tritone pairs.
