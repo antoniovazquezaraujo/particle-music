@@ -94,6 +94,26 @@ git log --oneline -10
 git status
 ```
 
+## Twelve-cell ASCII frames
+
+WHITE DU removes F and B. The last two frames show the same view with note names and occupied cells.
+
+```text
+WHITE     WHITE DU  WHITE DU
+|G|.|A|   |G|.|A|   |x|.|x|
+|.| |.|   |.| |.|   |.| |.|
+|F| |B|   |.| |.|   |.| |.|
+|E| |C|   |E| |C|   |x| |x|
+|.|D|.|   |.|D|.|   |.|x|.|
+```
+
+Start at the bottom middle and move clockwise to the left, one semitone per cell.
+A dot marks an empty cell. The three interior spaces lie outside the cycle.
+Use letters for notes (lowercase for flats), numbers for degrees or `x` for geometry.
+
+Use ASCII for comparisons and short examples. Keep the book's TikZ frames for the first appearance of each scale,
+for major figures and whenever red lines connect tritone pairs.
+
 ## 🎨 TikZ Conventions
 
 - All scale diagrams: 3-column × 5-row grid (positions 11-35)

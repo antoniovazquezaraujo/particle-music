@@ -23,23 +23,3 @@ Este documento presenta un nuevo marco para entender la armonía musical, basado
 **Este documento es un trabajo en progreso y ofrece una nueva perspectiva sobre la armonía musical. Se espera que este trabajo sirva como punto de partida para futuras investigaciones y desarrollos en este campo.** 
 
 Se pueden descargar los ficheros `particle-music.pdf` (español) y `particle-music-en.pdf` (inglés) de la última versión en https://github.com/antoniovazquezaraujo/particle-music/releases/latest
-
-## Marcos ASCII de 12 cuadros
-
-En WHITE DU desaparecen F y B. Los dos últimos marcos muestran la misma vista con notas y con marcas de ocupación.
-
-```text
-WHITE     WHITE DU  WHITE DU
-|G|.|A|   |G|.|A|   |x|.|x|
-|.| |.|   |.| |.|   |.| |.|
-|F| |B|   |.| |.|   |.| |.|
-|E| |C|   |E| |C|   |x| |x|
-|.|D|.|   |.|D|.|   |.|x|.|
-```
-
-Empieza en la casilla inferior central y avanza en sentido horario hacia la izquierda. Cada paso es un semitono.
-El punto indica una casilla vacía. Los tres espacios interiores quedan fuera del recorrido.
-Usa letras para las notas (minúsculas para bemoles), números para los grados o `x` para la geometría.
-
-Usa ASCII para comparaciones y ejemplos breves. Conserva los marcos TikZ del libro para presentar cada escala,
-para las figuras principales y cuando las líneas rojas indiquen los tritonos.
