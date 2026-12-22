@@ -1648,8 +1648,6 @@ Los nombres históricos de los modos proceden de la cultura griega: \textsf{dór
 	\caption{Los tres modos de \textsf{BLACK}}\label{fig:the-black-modes}
 \end{figure}
 
-
-
 \subsection{Tríadas no orientativas}
 
 Un acorde puede usarse para marcar el grado o no. Así, se puede tocar con acordes por encima del mismo grado sin desorientar al oyente, generalmente sugiriendo, por ejemplo con el ritmo, que no se está variando de grado, sino que se trata de una melodía hecha de tríadas. Los músicos de jazz suelen improvisar con acordes por cuartas (\emph{quartal harmony}) sin acentuarlos demasiado, para no confundir al oyente: marcan los tiempos débiles o realizan diseños rítmicos irregulares, más propios de una melodía que de una base armónica. Incluso el bajo puede proceder del mismo modo, improvisando sobre una estructura armónica sin alterar su carácter y dejando claro, mediante el esquema rítmico, el timbre u otros recursos, que no pretende marcar el grado. Se trata de que el oyente diferencie claramente en qué grado está la escala en cada momento, para que pueda analizar y asimilar todo lo que oiga por encima.
@@ -2913,6 +2911,224 @@ La escala \textsf{RED} de \texttt{E} tiene también dos tritonos, \texttt{F-B} y
 	\end{tabular}
 	\caption{Tabla de tríadas y sus características}\label{tab:red-triads}
 \end{table}
+
+\subsection{Marco de 24 rectángulos}
+
+El marco de 12 rectángulos que representa una escala puede ampliarse a 24 rectángulos, dos octavas, para representar sus tríadas. Los grados de la escala se colocan en el orden en que aparecen al apilar terceras: cada tres notas consecutivas del marco forman una tríada. Las líneas rojas señalan los tramos de seis semitonos que contienen un tritono.
+
+\begin{figure}[H]
+	\begin{subfigure}{.3\textwidth}
+	\centering
+\begin{tikzpicture}
+			[
+				st/.style={
+							rectangle,
+							minimum size=0.42cm,
+							inner sep=0cm,
+							draw=black,thick,fill=#1!50,
+							font=\sffamily
+						},
+				st/.default=gray]
+			\node (n0) at (0.00,0.00) [st] {C};
+			\node (n1) at (0.42,0.00) [st=white] { };
+			\node (n2) at (0.84,0.00) [st=white] { };
+			\node (n3) at (1.26,0.00) [st=white] { };
+			\node (n4) at (1.68,0.00) [st] {E};
+			\node (n5) at (1.68,-0.42) [st=white] { };
+			\node (n6) at (1.68,-0.84) [st=white] { };
+			\node (n7) at (1.68,-1.26) [st] {G};
+			\node (n8) at (1.68,-1.68) [st=white] { };
+			\node (n9) at (1.68,-2.10) [st=white] { };
+			\node (n10) at (1.68,-2.52) [st=white] { };
+			\node (n11) at (1.68,-2.94) [st] {B};
+			\node (n12) at (1.68,-3.36) [st=white] { };
+			\node (n13) at (1.26,-3.36) [st=white] { };
+			\node (n14) at (0.84,-3.36) [st] {D};
+			\node (n15) at (0.42,-3.36) [st=white] { };
+			\node (n16) at (0.00,-3.36) [st=white] { };
+			\node (n17) at (0.00,-2.94) [st] {F};
+			\node (n18) at (0.00,-2.52) [st=white] { };
+			\node (n19) at (0.00,-2.10) [st=white] { };
+			\node (n20) at (0.00,-1.68) [st=white] { };
+			\node (n21) at (0.00,-1.26) [st] {A};
+			\node (n22) at (0.00,-0.84) [st=white] { };
+			\node (n23) at (0.00,-0.42) [st=white] { };
+			\node[font=\sffamily\small\bfseries] at (0.84,-1.68) {\textsf{WHITE}};
+			\draw[very thick, color=red] (n11.west) -- (n17.east);
+		\end{tikzpicture}
+\end{subfigure}
+	\hfill
+\begin{subfigure}{.3\textwidth}
+	\centering
+\begin{tikzpicture}
+			[
+				st/.style={
+							rectangle,
+							minimum size=0.42cm,
+							inner sep=0cm,
+							draw=black,thick,fill=#1!50,
+							font=\sffamily
+						},
+				st/.default=gray]
+			\node (n0) at (1.68,-3.36) [st=white] { };
+			\node (n1) at (1.26,-3.36) [st=white] { };
+			\node (n2) at (0.84,-3.36) [st] {E};
+			\node (n3) at (0.42,-3.36) [st=white] { };
+			\node (n4) at (0.00,-3.36) [st=white] { };
+			\node (n5) at (0.00,-2.94) [st=white] { };
+			\node (n6) at (0.00,-2.52) [st] {a};
+			\node (n7) at (0.00,-2.10) [st=white] { };
+			\node (n8) at (0.00,-1.68) [st=white] { };
+			\node (n9) at (0.00,-1.26) [st] {B};
+			\node (n10) at (0.00,-0.84) [st=white] { };
+			\node (n11) at (0.00,-0.42) [st=white] { };
+			\node (n12) at (0.00,0.00) [st=white] { };
+			\node (n13) at (0.42,0.00) [st] {e};
+			\node (n14) at (0.84,0.00) [st=white] { };
+			\node (n15) at (1.26,0.00) [st] {F};
+			\node (n16) at (1.68,0.00) [st=white] { };
+			\node (n17) at (1.68,-0.42) [st=white] { };
+			\node (n18) at (1.68,-0.84) [st=white] { };
+			\node (n19) at (1.68,-1.26) [st] {A};
+			\node (n20) at (1.68,-1.68) [st=white] { };
+			\node (n21) at (1.68,-2.10) [st=white] { };
+			\node (n22) at (1.68,-2.52) [st] {C};
+			\node (n23) at (1.68,-2.94) [st=white] { };
+			\node[font=\sffamily\small\bfseries] at (0.84,-1.68) {\textsf{RED}};
+			\draw[very thick, color=red] (n15.south) -- (n9.east);
+			\draw[very thick, color=red] (n13.south) -- (n19.west);
+		\end{tikzpicture}
+\end{subfigure}
+	\hfill
+\begin{subfigure}{.3\textwidth}
+	\centering
+\begin{tikzpicture}
+			[
+				st/.style={
+							rectangle,
+							minimum size=0.42cm,
+							inner sep=0cm,
+							draw=black,thick,fill=#1!50,
+							font=\sffamily
+						},
+				st/.default=gray]
+			\node (n0) at (0.00,0.00) [st] {F};
+			\node (n1) at (0.42,0.00) [st=white] { };
+			\node (n2) at (0.84,0.00) [st=white] { };
+			\node (n3) at (1.26,0.00) [st=white] { };
+			\node (n4) at (1.68,0.00) [st] {A};
+			\node (n5) at (1.68,-0.42) [st=white] { };
+			\node (n6) at (1.68,-0.84) [st=white] { };
+			\node (n7) at (1.68,-1.26) [st] {C};
+			\node (n8) at (1.68,-1.68) [st=white] { };
+			\node (n9) at (1.68,-2.10) [st=white] { };
+			\node (n10) at (1.68,-2.52) [st] {e};
+			\node (n11) at (1.68,-2.94) [st=white] { };
+			\node (n12) at (1.68,-3.36) [st=white] { };
+			\node (n13) at (1.26,-3.36) [st=white] { };
+			\node (n14) at (0.84,-3.36) [st] {G};
+			\node (n15) at (0.42,-3.36) [st=white] { };
+			\node (n16) at (0.00,-3.36) [st=white] { };
+			\node (n17) at (0.00,-2.94) [st=white] { };
+			\node (n18) at (0.00,-2.52) [st] {B};
+			\node (n19) at (0.00,-2.10) [st=white] { };
+			\node (n20) at (0.00,-1.68) [st=white] { };
+			\node (n21) at (0.00,-1.26) [st] {D};
+			\node (n22) at (0.00,-0.84) [st=white] { };
+			\node (n23) at (0.00,-0.42) [st=white] { };
+			\node[font=\sffamily\small\bfseries] at (0.84,-1.68) {\textsf{BLUE}};
+			\draw[very thick, color=red] (n4.south west) .. controls (0.95,-0.75) and (0.95,-1.77) .. (n10.north west);
+			\draw[very thick, color=red] (n0.south east) .. controls (0.73,-0.75) and (0.73,-1.77) .. (n18.north east);
+		\end{tikzpicture}
+\end{subfigure}
+	\hfill
+	\\[1.5em]
+	\begin{subfigure}{.3\textwidth}
+	\centering
+\begin{tikzpicture}
+			[
+				st/.style={
+							rectangle,
+							minimum size=0.42cm,
+							inner sep=0cm,
+							draw=black,thick,fill=#1!50,
+							font=\sffamily
+						},
+				st/.default=gray]
+			\node (n0) at (0.00,0.00) [st] {F};
+			\node (n1) at (0.42,0.00) [st=white] { };
+			\node (n2) at (0.84,0.00) [st=white] { };
+			\node (n3) at (1.26,0.00) [st=white] { };
+			\node (n4) at (1.68,0.00) [st] {A};
+			\node (n5) at (1.68,-0.42) [st=white] { };
+			\node (n6) at (1.68,-0.84) [st=white] { };
+			\node (n7) at (1.68,-1.26) [st=white] { };
+			\node (n8) at (1.68,-1.68) [st] {d};
+			\node (n9) at (1.68,-2.10) [st=white] { };
+			\node (n10) at (1.68,-2.52) [st=white] { };
+			\node (n11) at (1.68,-2.94) [st] {E};
+			\node (n12) at (1.68,-3.36) [st=white] { };
+			\node (n13) at (1.26,-3.36) [st=white] { };
+			\node (n14) at (0.84,-3.36) [st] {G};
+			\node (n15) at (0.42,-3.36) [st=white] { };
+			\node (n16) at (0.00,-3.36) [st=white] { };
+			\node (n17) at (0.00,-2.94) [st] {b};
+			\node (n18) at (0.00,-2.52) [st=white] { };
+			\node (n19) at (0.00,-2.10) [st=white] { };
+			\node (n20) at (0.00,-1.68) [st=white] { };
+			\node (n21) at (0.00,-1.26) [st] {D};
+			\node (n22) at (0.00,-0.84) [st=white] { };
+			\node (n23) at (0.00,-0.42) [st=white] { };
+			\node[font=\sffamily\small\bfseries] at (0.84,-1.68) {\textsf{GREEN}};
+			\draw[very thick, color=red] (n14.north) -- (n8.west);
+			\draw[very thick, color=red] (n11.west) -- (n17.east);
+		\end{tikzpicture}
+\end{subfigure}%
+	\hspace*{0.05\textwidth}%
+	\begin{subfigure}{.3\textwidth}
+	\centering
+\begin{tikzpicture}
+			[
+				st/.style={
+							rectangle,
+							minimum size=0.42cm,
+							inner sep=0cm,
+							draw=black,thick,fill=#1!50,
+							font=\sffamily
+						},
+				st/.default=gray]
+			\node (n0) at (0.00,0.00) [st] {b};
+			\node (n1) at (0.42,0.00) [st=white] { };
+			\node (n2) at (0.84,0.00) [st=white] { };
+			\node (n3) at (1.26,0.00) [st=white] { };
+			\node (n4) at (1.68,0.00) [st] {D};
+			\node (n5) at (1.68,-0.42) [st=white] { };
+			\node (n6) at (1.68,-0.84) [st=white] { };
+			\node (n7) at (1.68,-1.26) [st] {F};
+			\node (n8) at (1.68,-1.68) [st=white] { };
+			\node (n9) at (1.68,-2.10) [st=white] { };
+			\node (n10) at (1.68,-2.52) [st=white] { };
+			\node (n11) at (1.68,-2.94) [st] {A};
+			\node (n12) at (1.68,-3.36) [st=white] { };
+			\node (n13) at (1.26,-3.36) [st=white] { };
+			\node (n14) at (0.84,-3.36) [st] {C};
+			\node (n15) at (0.42,-3.36) [st=white] { };
+			\node (n16) at (0.00,-3.36) [st=white] { };
+			\node (n17) at (0.00,-2.94) [st] {e};
+			\node (n18) at (0.00,-2.52) [st=white] { };
+			\node (n19) at (0.00,-2.10) [st=white] { };
+			\node (n20) at (0.00,-1.68) [st] {g};
+			\node (n21) at (0.00,-1.26) [st=white] { };
+			\node (n22) at (0.00,-0.84) [st=white] { };
+			\node (n23) at (0.00,-0.42) [st=white] { };
+			\node[font=\sffamily\small\bfseries] at (0.84,-1.68) {\textsf{PINK}};
+			\draw[very thick, color=red] (n14.north) -- (n20.east);
+			\draw[very thick, color=red] (n11.west) -- (n17.east);
+		\end{tikzpicture}
+\end{subfigure}
+	\hfill
+	\caption{Marcos de 24 rectángulos para \textsf{WHITE}, \textsf{RED}, \textsf{BLUE}, \textsf{GREEN} y \textsf{PINK}}\label{fig:24-rectangle-frames}
+\end{figure}
 
 \subsection{¿No hay más escalas?}
 
