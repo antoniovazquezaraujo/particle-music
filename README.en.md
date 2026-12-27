@@ -23,3 +23,5 @@ This document presents a new framework for understanding musical harmony, based 
 **This document is a work in progress and offers a new perspective on musical harmony. It is hoped that this work will serve as a starting point for future research and developments in this field.**
 
 You can download `particle-music.pdf` (Spanish) and `particle-music-en.pdf` (English) from the latest release at https://github.com/antoniovazquezaraujo/particle-music/releases/latest
+
+The [research notebook](research/README.md) collects working hypotheses in Spanish, with [tables and methods in English](research/particle-orientation/README.md).
