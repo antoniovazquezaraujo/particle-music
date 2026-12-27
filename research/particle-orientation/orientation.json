@@ -1,0 +1,226 @@
+[
+  {
+    "family": "WHITE",
+    "pairs": [
+      "FB"
+    ],
+    "freeMaximum": 6,
+    "stacks": [
+      {
+        "triad": "DFA",
+        "shape": "34",
+        "freePrefix": "DFACEG"
+      },
+      {
+        "triad": "EGB",
+        "shape": "34",
+        "freePrefix": "EGBD"
+      },
+      {
+        "triad": "FAC",
+        "shape": "43",
+        "freePrefix": "FACEG"
+      },
+      {
+        "triad": "GBD",
+        "shape": "43",
+        "freePrefix": "GBD"
+      },
+      {
+        "triad": "ACE",
+        "shape": "34",
+        "freePrefix": "ACEGBD"
+      },
+      {
+        "triad": "BDF",
+        "shape": "33",
+        "freePrefix": "BD"
+      },
+      {
+        "triad": "CEG",
+        "shape": "43",
+        "freePrefix": "CEGBD"
+      }
+    ]
+  },
+  {
+    "family": "BLUE",
+    "pairs": [
+      "Eb",
+      "gC"
+    ],
+    "freeMaximum": 5,
+    "stacks": [
+      {
+        "triad": "DgA",
+        "shape": "43",
+        "freePrefix": "DgA"
+      },
+      {
+        "triad": "EGb",
+        "shape": "33",
+        "freePrefix": "EG"
+      },
+      {
+        "triad": "gAC",
+        "shape": "33",
+        "freePrefix": "gA"
+      },
+      {
+        "triad": "GbD",
+        "shape": "34",
+        "freePrefix": "GbDgA"
+      },
+      {
+        "triad": "ACE",
+        "shape": "34",
+        "freePrefix": "ACEG"
+      },
+      {
+        "triad": "bDg",
+        "shape": "44",
+        "freePrefix": "bDgA"
+      },
+      {
+        "triad": "CEG",
+        "shape": "43",
+        "freePrefix": "CEG"
+      }
+    ]
+  },
+  {
+    "family": "RED",
+    "pairs": [
+      "eA",
+      "Gd"
+    ],
+    "freeMaximum": 5,
+    "stacks": [
+      {
+        "triad": "DgA",
+        "shape": "43",
+        "freePrefix": "DgAd"
+      },
+      {
+        "triad": "eGb",
+        "shape": "43",
+        "freePrefix": "eGbDg"
+      },
+      {
+        "triad": "gAd",
+        "shape": "34",
+        "freePrefix": "gAd"
+      },
+      {
+        "triad": "GbD",
+        "shape": "34",
+        "freePrefix": "GbDgA"
+      },
+      {
+        "triad": "Ade",
+        "shape": "42",
+        "freePrefix": "Ad"
+      },
+      {
+        "triad": "bDg",
+        "shape": "44",
+        "freePrefix": "bDgAd"
+      },
+      {
+        "triad": "deG",
+        "shape": "24",
+        "freePrefix": "de"
+      }
+    ]
+  },
+  {
+    "family": "GREEN",
+    "pairs": [
+      "Da",
+      "FB"
+    ],
+    "freeMaximum": 5,
+    "stacks": [
+      {
+        "triad": "DFA",
+        "shape": "34",
+        "freePrefix": "DFACE"
+      },
+      {
+        "triad": "EaB",
+        "shape": "43",
+        "freePrefix": "EaB"
+      },
+      {
+        "triad": "FAC",
+        "shape": "43",
+        "freePrefix": "FACEa"
+      },
+      {
+        "triad": "aBD",
+        "shape": "33",
+        "freePrefix": "aB"
+      },
+      {
+        "triad": "ACE",
+        "shape": "34",
+        "freePrefix": "ACEaB"
+      },
+      {
+        "triad": "BDF",
+        "shape": "33",
+        "freePrefix": "BD"
+      },
+      {
+        "triad": "CEa",
+        "shape": "44",
+        "freePrefix": "CEaB"
+      }
+    ]
+  },
+  {
+    "family": "PINK",
+    "pairs": [
+      "Da",
+      "FB"
+    ],
+    "freeMaximum": 5,
+    "stacks": [
+      {
+        "triad": "DFa",
+        "shape": "33",
+        "freePrefix": "DF"
+      },
+      {
+        "triad": "EGB",
+        "shape": "34",
+        "freePrefix": "EGBD"
+      },
+      {
+        "triad": "FaC",
+        "shape": "34",
+        "freePrefix": "FaCEG"
+      },
+      {
+        "triad": "GBD",
+        "shape": "43",
+        "freePrefix": "GBD"
+      },
+      {
+        "triad": "aCE",
+        "shape": "44",
+        "freePrefix": "aCEGB"
+      },
+      {
+        "triad": "BDF",
+        "shape": "33",
+        "freePrefix": "BD"
+      },
+      {
+        "triad": "CEG",
+        "shape": "43",
+        "freePrefix": "CEGBD"
+      }
+    ]
+  }
+]

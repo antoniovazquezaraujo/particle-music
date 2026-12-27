@@ -23,3 +23,5 @@ Este documento presenta un nuevo marco para entender la armonía musical, basado
 **Este documento es un trabajo en progreso y ofrece una nueva perspectiva sobre la armonía musical. Se espera que este trabajo sirva como punto de partida para futuras investigaciones y desarrollos en este campo.** 
 
 Se pueden descargar los ficheros `particle-music.pdf` (español) y `particle-music-en.pdf` (inglés) de la última versión en https://github.com/antoniovazquezaraujo/particle-music/releases/latest
+
+Consulta el [cuaderno de investigación](research/README.md) para seguir las hipótesis y preguntas abiertas antes de su incorporación al libro.
