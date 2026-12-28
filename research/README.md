@@ -14,3 +14,12 @@ cambia al introducir un segundo tritono.
 [Tablas por grado](particle-orientation/orientation.md) ·
 [Método y reproducción](particle-orientation/README.md) ·
 [Datos](particle-orientation/orientation.json)
+
+## Anticipación y atención entre planos
+
+1. [¿Se oye el Mi que falta?](particle-orientation/grados.md) estudia qué
+   permite deducir una pareja de notas en WHITE y qué podría anticipar
+   el oyente en tiempos fuertes y débiles.
+2. [El truco del mago](particle-orientation/planos.md) explora las pistas
+   falsas, la atención al bajo, la melodía, la armonía y la percusión, y
+   cómo distinguir los aciertos de la sorpresa y la revisión del mapa.
