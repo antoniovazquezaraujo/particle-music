@@ -219,9 +219,12 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if self.path != '/':
-            return self.send_error(404)
-        self.reply(Path(__file__).with_name('index.html').read_bytes(), 'text/html')
+        if self.path == '/':
+            self.reply(Path(__file__).with_name('index.html').read_bytes(), 'text/html')
+        elif self.path == '/staff.mjs':
+            self.reply(Path(__file__).with_name('staff.mjs').read_bytes(), 'text/javascript')
+        else:
+            self.send_error(404)
 
     def do_POST(self):
         if (self.path not in ('/audio', '/preview') or self.headers.get_content_type() != 'application/json'

@@ -19,6 +19,29 @@ Abre [el simulador local](http://127.0.0.1:4402/) y usa Ctrl+C para terminar.
 La síntesis se ejecuta en el equipo. Las cuatro últimas combinaciones de
 texto e idioma se conservan en memoria para reutilizar la misma grabación.
 
+## Escribir en los renglones
+
+Cada renglón sube un semitono respecto al de abajo. Cada columna contiene
+una sílaba o un fragmento, en orden de lectura. El ancho de la columna es
+fijo. La duración real depende de la pronunciación.
+
+1. Pulsa **Nueva frase**. En la primera columna, pulsa el renglón de Do 4
+   y escribe `Ma-`. Pulsa Enter, sube dos renglones con ↑ y escribe `ña-`.
+   Pulsa Enter, baja dos renglones y escribe `na`. Al escuchar oirás «Mañana».
+2. Un guion al final une la celda con la siguiente. Sin guion se separan
+   las palabras. Enter o la barra espaciadora avanzan a la siguiente celda.
+   Pulsa otro renglón en la misma columna para mover la sílaba.
+3. **+ Sílaba** añade una columna al final. **Insertar después** o Mayús+Enter
+   abren sitio después de la sílaba seleccionada. Puedes quitarla con
+   **Quitar sílaba**. Las celdas vacías no se pronuncian.
+4. En la columna **Fin**, pulsa el renglón de destino del último glissando.
+   **Quitar final** mantiene la altura de la última sílaba hasta el cierre.
+
+El texto con marcas se actualiza al escribir. En sentido inverso, cada marca
+abre una columna. Se conserva el comienzo sin marcas en el cuadro de texto.
+Tú eliges dónde separar las sílabas. Al escuchar se ilumina la celda activa. La voz lee la frase entera y enlaza
+las alturas. Reduce **Glissando** para sostener cada tono durante más tiempo.
+
 ## Elegir la última nota
 
 ```text
@@ -103,7 +126,10 @@ que terminar cerca de un tritono convierta una frase en pregunta.
 
 ## Comprobar el resultado
 
+Con Node 22 para las pruebas de edición y el entorno de Python para la síntesis.
+
 ```sh
+node --test research/prosodic-simulator/staff.test.mjs
 .venv-prosody/bin/python -m unittest discover -s research/prosodic-simulator -v
 ```
 

@@ -93,6 +93,20 @@ class AnnotatedPhraseTests(unittest.TestCase):
             for point in points:
                 self.assertIn(point, samples)
 
+    def test_staff_syllables_keep_their_pitch_before_each_glide(self):
+        text, marks = parse_phrase('(c4)Ma(d4)ña(c4)na (e4)vie(d4)ne (e4)Ma(g4)rí(e4)a(c4)')
+        self.assertEqual(text, 'Mañana viene María')
+        source, m, tier, points, curve = marked_curve(text, marks, 'es', 0, 35)
+        result = resynthesize(source, m, tier, curve)
+        pitch = result.to_pitch(.005, 100, 900)
+        times = pitch.xs()
+        for (start, midi), (end, _) in zip(points, points[1:]):
+            sustained = (times >= start) & (times < start + .65 * (end - start))
+            frequencies = pitch.selected_array['frequency'][sustained]
+            voiced = frequencies[frequencies > 0]
+            self.assertGreater(len(voiced), 0)
+            self.assertAlmostEqual(np.median(voiced), hz(midi), delta=hz(midi)*.025)
+
     def test_terminal_note_ends_the_glide_without_extra_audio(self):
         text, marks = parse_phrase(self.example + '(c4)')
         source, m, tier, points, curve = marked_curve(text, marks, 'es', 0, 80)
