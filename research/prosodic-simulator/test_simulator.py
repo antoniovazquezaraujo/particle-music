@@ -93,8 +93,36 @@ class AnnotatedPhraseTests(unittest.TestCase):
             for point in points:
                 self.assertIn(point, samples)
 
+    def test_terminal_note_ends_the_glide_without_extra_audio(self):
+        text, marks = parse_phrase(self.example + '(c4)')
+        source, m, tier, points, curve = marked_curve(text, marks, 'es', 0, 80)
+        self.assertEqual(points[:-1], preview(self.example, 'es', 0, 80)['points'])
+        self.assertEqual(points[-1], curve[-1])
+        self.assertEqual(points[-1][1], 60)
+        self.assertEqual(points[-1][0], preview(self.example, 'es', 0, 80)['curve'][-1][0])
+        self.assertTrue(all(b[0] > a[0] for a, b in zip(curve, curve[1:])))
+        result = resynthesize(source, m, tier, curve)
+        self.assertEqual(result.n_samples, source.n_samples)
+        pitch = result.to_pitch(.005, 100, 1100)
+        final = points[-1][0]
+        window = (pitch.xs() >= final-.012) & (pitch.xs() <= final+.005)
+        actual = np.median(pitch.selected_array['frequency'][window])
+        self.assertAlmostEqual(actual, hz(60), delta=hz(60)*.035)
+
+    def test_terminal_only_and_punctuation(self):
+        for phrase in ('¿Vienes?(e4)', '¿Vienes(e4)?', '¿Vienes? (e4) '):
+            with self.subTest(phrase=phrase):
+                data = preview(phrase, 'es', 0, 100, 180)
+                self.assertEqual(len(data['points']), 1)
+                self.assertEqual(data['points'][0], data['curve'][-1])
+                self.assertAlmostEqual(data['curve'][-1][0]-data['curve'][0][0], .18)
+                audio = render(phrase, 'es', 48, 55, 180, 0, 100)
+                self.assertEqual(audio['curve'], data['curve'])
+                self.assertEqual(audio['target'], round(hz(64), 1))
+                self.assertLess(data['points'][0][0], speak('¿Vienes?', 'es').duration)
+
     def test_bad_marks(self):
-        for text in ['(c4)(d4)Hola', '(c4) (g4)Hola', 'Hola (e4)', '(c7)Sí',
+        for text in ['(c4)(d4)Hola', '(c4) (g4)Hola', 'Hola (e4)(f4)', '(c7)Sí',
                      '(h5)Sí', '(g)Sí', '()Sí', '(c4Sí', 'Hola)']:
             with self.subTest(text=text), self.assertRaises(ValueError):
                 preview(text, 'es', 0, 80)

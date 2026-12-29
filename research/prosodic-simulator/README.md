@@ -19,6 +19,22 @@ Abre [el simulador local](http://127.0.0.1:4402/) y usa Ctrl+C para terminar.
 La síntesis se ejecuta en el equipo. Las cuatro últimas combinaciones de
 texto e idioma se conservan en memoria para reutilizar la misma grabación.
 
+## Elegir la última nota
+
+```text
+(c4)Mañana vi(e4)ene Ma(g4)ría(c4)
+(c4)Mañana vi(e4)ene Ma(g4)ría(b4)
+```
+
+En ambos casos la voz llega a Sol 4 al comenzar «ría». En la primera frase
+baja a Do 4 y en la segunda sube a Si 4. La marca final indica el destino
+en el último instante con altura detectable. No añade una sílaba ni alarga
+la frase. Sin esa marca se mantiene la altura de la última marca interior.
+
+También puedes escribir solo el destino, por ejemplo `¿Vienes? (e4)` o
+`¿Vienes(e4)?`. En ese caso el glissando parte de la altura natural de la
+voz al inicio del **Tramo final**. Se admite una sola marca de destino.
+
 ## Marcar notas a lo largo de la frase
 
 ```text
@@ -33,7 +49,7 @@ para esta voz. Prueba (g4) para una comparación más cercana al habla.
 - Escribe cada nota justo antes de su texto. Acepta mayúsculas, minúsculas,
   sostenidos y bemoles, por ejemplo (C4), (f#4) y (Bb3), entre C2 y C6.
 - Puedes dejar texto sin marcar al comienzo para conservar su entonación
-  original. Una sola marca fija la altura de ahí en adelante. Se admiten
+  original. Una sola marca interior fija la altura de ahí en adelante. Se admiten
   hasta 160 caracteres de frase, sin contar las marcas.
 - **Glissando** controla cuánto dura el movimiento entre cada pareja de
   marcas. Al 80 % se sostiene la primera nota durante el primer 20 % del
@@ -94,5 +110,6 @@ que terminar cerca de un tritono convierta una frase en pregunta.
 La prueba del tramo final estima la frecuencia de la señal resultante durante
 una ventana de 50 ms cerca del final sonoro y admite una desviación del
 2 % en los ejemplos de referencia. También se verifican las tres alturas
-del ejemplo marcado con un margen del 2,5 %. Los demás controles comprueban la
+del ejemplo marcado con un margen del 2,5 % y el destino del glissando
+final con un margen del 3,5 %. Los demás controles comprueban la
 duración, la reutilización del original, el arco, las voces y la entrada.
