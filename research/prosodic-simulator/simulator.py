@@ -3,6 +3,8 @@ import base64
 import io
 import json
 import math
+import re
+import unicodedata
 import wave
 from functools import lru_cache
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -15,7 +17,7 @@ LANGUAGES = ('es', 'es-419', 'ca', 'eu', 'pt', 'en', 'fr', 'it', 'de')
 
 
 @lru_cache(maxsize=4)
-def speak(text, language):
+def utterance(text, language):
     # Reuse the very same waveform across trials, including unvoiced sounds.
     if language not in LANGUAGES or not 1 <= len(text.strip()) <= 160:
         raise ValueError('Revisa el idioma y escribe entre 1 y 160 caracteres.')
@@ -23,18 +25,117 @@ def speak(text, language):
         raise ValueError('Usa palabras y evita etiquetas o corchetes.')
     voice = call('Create SpeechSynthesizer', language, 'default')
     call(voice, 'Speech output settings', 22050, 0.01, 1, 1, 145, 'IPA')
-    return call(voice, 'To Sound', text, False)[0]
+    grid, source = call(voice, 'To Sound', text, True)
+    return source, grid
+
+
+def speak(text, language):
+    return utterance(text, language)[0]
 
 
 def hz(note):
     return 440 * 2 ** ((note - 69) / 12)
 
 
-def bend(sound, start, end, duration, arc=0):
-    """Replace the last part of the pitch tier. Times are anchored to voicing."""
-    if not (41 <= start <= 64 and 41 <= end <= 64 and 100 <= duration <= 900
-            and -5 <= arc <= 5):
-        raise ValueError('Parámetros fuera de rango.')
+NOTE = re.compile(r'([A-Ga-g])([#♯b♭]?)(\d)')
+OFFSETS = dict(C=0, D=2, E=4, F=5, G=7, A=9, B=11)
+
+
+def parse_phrase(phrase):
+    """Strip marks before speech synthesis, retaining offsets in the plain text."""
+    text = ''
+    marks = []
+    for part in re.split(r'(\([^()]*\))', unicodedata.normalize('NFC', phrase)):
+        if '(' not in part and ')' not in part:
+            text += part
+            continue
+        match = NOTE.fullmatch(part[1:-1]) if part.startswith('(') and part.endswith(')') else None
+        if not match:
+            raise ValueError('Revisa las marcas. Usa (c4), (F#3) o (Bb4).')
+        letter, accidental, octave = match.groups()
+        shift = {'#': 1, '♯': 1, 'b': -1, '♭': -1, '': 0}[accidental]
+        note = 12 * (int(octave) + 1) + OFFSETS[letter.upper()] + shift
+        if not 36 <= note <= 84:
+            raise ValueError('Elige una nota entre C2 y C6.')
+        marks.append((len(text), note))
+    return text, marks
+
+
+def intervals(grid, tier):
+    for i in range(1, call(grid, 'Get number of intervals', tier) + 1):
+        label = call(grid, 'Get label of interval', tier, i)
+        if label.strip():
+            yield (label, call(grid, 'Get start time of interval', tier, i),
+                   call(grid, 'Get end time of interval', tier, i))
+
+
+def align(text, marks, grid):
+    """Map word offsets to phoneme boundaries, interpolating unmatched spellings."""
+    words = []
+    cursor = 0
+    # The eSpeak TextGrid has sentence, clause, word and phoneme tiers.
+    for label, start, _ in intervals(grid, 3):
+        at = text.find(label, cursor)
+        if at < 0:
+            raise ValueError('No se pudo alinear la frase. Prueba a escribir los números con letras.')
+        words.append((at, len(label.rstrip('.,;:!?…')), start))
+        cursor = at + len(label)
+
+    sounds = list(intervals(grid, 4))
+    targets = []
+    for offset, note in marks:
+        while offset < len(text) and not text[offset].isalnum():
+            offset += 1
+        word = next((i for i, (at, size, _) in enumerate(words) if at <= offset < at + size), None)
+        if word is None:
+            raise ValueError('Pon cada nota delante del texto que debe sonar.')
+        at, size, start = words[word]
+        stop = words[word + 1][2] if word + 1 < len(words) else math.inf
+        # A word tier can end before the last vowel after a glottal pause.
+        phones = [(a, b) for _, a, b in sounds if start <= (a + b) / 2 < stop]
+        if not phones:
+            raise ValueError('No se han encontrado sonidos en la palabra marcada.')
+        index, fraction = divmod((offset - at) * len(phones), size)
+        a, b = phones[index]
+        time = a + (b - a) * fraction / size
+        if targets and time <= targets[-1][0]:
+            raise ValueError('Deja texto entre dos marcas consecutivas.')
+        targets.append((time, note))
+    return targets
+
+
+def contour(points, arc, glide):
+    """Glide to the next target over the last fraction of each interval."""
+    samples = [points[0]]
+    for (begin, start), (finish, end) in zip(points, points[1:]):
+        length = (finish - begin) * glide / 100
+        if glide < 100:
+            samples.append((finish - length, start))
+        steps = max(4, math.ceil(length / 0.005))
+        for i in range(1, steps):
+            x = i / steps
+            ease = x * x * (3 - 2 * x)
+            note = start + (end - start) * ease + arc * math.sin(math.pi * x) ** 2
+            samples.append((finish - length * (1 - x), note))
+        samples.append((finish, end))
+    return samples
+
+
+def marked_curve(text, marks, language, arc, glide):
+    if not marks or not (-5 <= arc <= 5 and 10 <= glide <= 100):
+        raise ValueError('Revisa las notas, el arco y la duración del glissando.')
+    source, grid = utterance(text, language)
+    points = align(text, marks, grid)
+    m, tier, first, last = manipulation(source)
+    points = [(max(first, time), midi) for time, midi in points]
+    if points[-1][0] >= last or any(b[0] <= a[0] for a, b in zip(points, points[1:])):
+        raise ValueError('Separa las marcas y deja una vocal después de la última.')
+    samples = contour(points, arc, glide)
+    samples.append((last, points[-1][1]))
+    return source, m, tier, points, samples
+
+
+def manipulation(sound):
     m = call(sound, 'To Manipulation', 0.005, 60, 350)
     tier = call(m, 'Extract pitch tier')
     count = call(tier, 'Get number of points')
@@ -42,17 +143,27 @@ def bend(sound, start, end, duration, arc=0):
         raise ValueError('No hay suficiente voz. Prueba una frase más larga.')
     first = call(tier, 'Get time from index', 1)
     last = call(tier, 'Get time from index', count)
-    begin = max(first, last - duration / 1000)
-    # Blend in from the original voice, then hold the target for the final 20%.
-    call(tier, 'Remove points between', max(0, begin - 0.065), sound.duration)
-    grid = np.linspace(begin, last, math.ceil((last - begin) / 0.005) + 1)
-    for time in grid:
-        x = min(1.0, (time - begin) / (0.8 * (last - begin)))
-        ease = x * x * (3 - 2 * x)
-        note = start + (end - start) * ease + arc * math.sin(math.pi * x) ** 2
-        call(tier, 'Add point', float(time), hz(note))
+    return m, tier, first, last
+
+
+def resynthesize(sound, m, tier, samples):
+    call(tier, 'Remove points between', max(0, samples[0][0] - 0.065), sound.duration)
+    for time, note in samples:
+        call(tier, 'Add point', time, hz(note))
     call([tier, m], 'Replace pitch tier')
-    return call(m, 'Get resynthesis (overlap-add)'), begin, last
+    return call(m, 'Get resynthesis (overlap-add)')
+
+
+def bend(sound, start, end, duration, arc=0):
+    """Replace the last part of the pitch tier. Times are anchored to voicing."""
+    if not (41 <= start <= 64 and 41 <= end <= 64 and 100 <= duration <= 900
+            and -5 <= arc <= 5):
+        raise ValueError('Parámetros fuera de rango.')
+    m, tier, first, last = manipulation(sound)
+    begin = max(first, last - duration / 1000)
+    samples = contour([(begin, start), (begin + 0.8 * (last - begin), end)], arc, 100)
+    samples.append((last, end))
+    return resynthesize(sound, m, tier, samples), begin, last
 
 
 def wav(sound):
@@ -63,7 +174,19 @@ def wav(sound):
     return base64.b64encode(output.getvalue()).decode('ascii')
 
 
-def render(text, language, start, end, duration, arc):
+def preview(text, language, arc, glide):
+    text, marks = parse_phrase(text)
+    _, _, _, points, samples = marked_curve(text, marks, language, arc, glide)
+    return dict(points=points, curve=samples)
+
+
+def render(text, language, start, end, duration, arc, glide=80):
+    text, marks = parse_phrase(text)
+    if marks:
+        source, m, tier, points, samples = marked_curve(text, marks, language, arc, glide)
+        result = resynthesize(source, m, tier, samples)
+        return dict(original=wav(source), modified=wav(result),
+                    points=points, curve=samples, target=round(hz(points[-1][1]), 1))
     source = speak(text, language)
     result, begin, last = bend(source, start, end, duration, arc)
     return dict(original=wav(source), modified=wav(result),
@@ -85,7 +208,7 @@ class Handler(BaseHTTPRequestHandler):
         self.reply(Path(__file__).with_name('index.html').read_bytes(), 'text/html')
 
     def do_POST(self):
-        if (self.path != '/audio' or self.headers.get_content_type() != 'application/json'
+        if (self.path not in ('/audio', '/preview') or self.headers.get_content_type() != 'application/json'
                 or self.headers.get('Host') != f'127.0.0.1:{self.server.server_port}'):
             return self.send_error(403)
         try:
@@ -95,7 +218,7 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(size))
             if not isinstance(data['text'], str):
                 raise TypeError
-            result = render(**data)
+            result = preview(**data) if self.path == '/preview' else render(**data)
         except (ValueError, KeyError, TypeError, RuntimeError, OverflowError) as error:
             message = str(error) if type(error) is ValueError else 'Prueba otra frase.'
             return self.reply(json.dumps(dict(error=message)).encode(), 'application/json', 400)

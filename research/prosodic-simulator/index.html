@@ -13,8 +13,14 @@ header{letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:
 section{padding:clamp(16px,4vw,30px);background:#fffefa;border:1px solid #d5dad3;border-radius:20px;margin-top:22px}
 .row{display:flex;gap:14px;flex-wrap:wrap}
 label{flex:1 1 155px;font-size:14px;font-weight:600}
-input,select,button,a{font:inherit;color:inherit}
-input,select{width:100%;margin-top:5px;border:1px solid #c6d0ca;background:white;border-radius:9px;padding:10px;font-size:16px;font-weight:400}
+input,textarea,select,button,a{font:inherit;color:inherit}
+input,textarea,select{width:100%;margin-top:5px;border:1px solid #c6d0ca;background:white;border-radius:9px;padding:10px;font-size:16px;font-weight:400}
+textarea{resize:vertical;min-height:80px}
+[hidden]{display:none!important}
+#example{font-size:14px;padding:4px 12px}
+#help{display:block;margin:6px 0 0}
+#anchors{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}
+#anchors span{background:#e6f2ec;border-radius:6px;padding:3px 8px;font-size:14px}
 input[type=range]{accent-color:#11675c;padding:0}
 output{float:right;font-weight:400}
 svg{display:block;width:100%;margin:16px 0;background:#e6f2ec;border-radius:12px}
@@ -31,32 +37,39 @@ footer{padding:15px 2px}
 <main>
 <header>Música de Partículas · Cuaderno de escucha</header>
 <h1>Prosodic Simulator</h1>
-<small>¿Cambia la pregunta si la voz llega a la misma nota por otro camino?</small>
+<small>Escribe una frase y elige por qué notas pasa la voz.</small>
 <section>
 <div class="row">
-<label style="flex:3 1 250px">Frase<input id="phrase" value="Mañana viene María." maxlength="160"></label>
+<label style="flex:3 1 285px">Frase con notas opcionales<textarea id="phrase" rows="2" maxlength="800" aria-describedby="help" spellcheck="false">(c4)Mañana vi(e4)ene Ma(g5)ría</textarea></label>
 <label>Pronunciación<select id="lang">
 <option value="es">Español · España</option><option value="es-419">Español · Latinoamérica</option>
 <option value="ca">Catalán</option><option value="eu">Euskera</option><option value="pt">Portugués</option>
 <option value="en">Inglés</option><option value="fr">Francés</option><option value="it">Italiano</option><option value="de">Alemán</option>
 </select></label>
 </div>
-<svg viewBox="0 0 640 168" role="img" aria-label="Altura programada en el tramo final, de izquierda a derecha">
+<small id="help">Coloca una nota antes de una palabra o dentro de ella. Admite (c4), (F#3) y (Bb4), de C2 a C6. Sin marcas se modifica solo el final.</small>
+<button id="example">Cargar ejemplo</button> <button id="plain" style="font-size:14px;padding:4px 12px">Quitar marcas</button>
+<svg viewBox="0 0 640 168" role="img" aria-label="Altura programada, de izquierda a derecha">
 <path stroke="#b8d5ca" stroke-dasharray="4 5" d="M24 42H616 M24 84H616 M24 126H616"/>
 <path id="curve" fill="none" stroke="#12685c" stroke-width="4" stroke-linecap="round"/>
 <circle id="destination" cx="616" r="6" fill="#c05c25"/>
 <text id="caption" x="22" y="156" font-size="16" fill="#285951"></text>
+<g id="dots"></g>
 </svg>
+<div id="anchors"></div>
+<div id="simple">
 <div class="row">
 <label>Partida del glissando<select id="start"></select></label>
 <label>Nota final<select id="end"></select></label>
 </div>
 <div id="choices" aria-label="Finales frecuentes"></div>
+</div>
 <div class="row">
-<label>Tramo final <output id="ms"></output><input type="range" min="100" max="900" step="10" value="380" id="duration"></label>
+<label id="slide">Glissando <output id="percent"></output><input type="range" min="10" max="100" step="5" value="80" id="glide"></label>
+<label id="tail">Tramo final <output id="ms"></output><input type="range" min="100" max="900" step="10" value="380" id="duration"></label>
 <label>Arco <output id="height"></output><input type="range" min="-5" max="5" step=".5" value="0" id="arc"></label>
 </div>
-<p><small>El arco eleva o hunde el centro de la curva en semitonos. La línea indica la trayectoria solicitada. Solo cambia la altura donde hay voz.</small></p>
+<p><small>El glissando ocupa la parte final de cada intervalo. El arco eleva o hunde su centro en semitonos. La línea indica la trayectoria solicitada. Solo cambia la altura donde hay voz.</small></p>
 <div class="row">
 <button id="play" class="primary">▶ Escuchar</button>
 <button id="original">Voz original</button>
@@ -66,7 +79,7 @@ footer{padding:15px 2px}
 <small id="status" role="status"></small>
 <audio id="audio"></audio>
 </section>
-<footer>Prueba a cambiar solo la partida de Do 3 a Si 3, con final en Sol 3. La voz sintética lee el texto en el idioma seleccionado. No lo traduce. El procesamiento es local.</footer>
+<footer>Los cambios grandes de registro pueden sonar artificiales. La voz sintética lee el texto en el idioma seleccionado. No lo traduce. El procesamiento es local.</footer>
 </main>
 <script>
 const $ = id => document.getElementById(id);
@@ -75,7 +88,7 @@ for(let n=41;n<=64;n++) for(const id of ['start','end']) $(id).add(new Option(no
 $('start').value=48;
 $('end').value=55;
 const settings=()=>({text:$('phrase').value.trim(),language:$('lang').value,
-  start:+$('start').value,end:+$('end').value,duration:+$('duration').value,arc:+$('arc').value});
+  start:+$('start').value,end:+$('end').value,duration:+$('duration').value,arc:+$('arc').value,glide:+$('glide').value});
 for(const n of [48,53,54,55,58,59,60]){
   const button=document.createElement('button');
   button.textContent=note(n);
@@ -84,9 +97,47 @@ for(const n of [48,53,54,55,58,59,60]){
   $('choices').append(button);
 }
 const player=$('audio');
-let revision=0;
+let revision=0, timer;
+const example=$('phrase').value;
+$('example').onclick=()=>{$('phrase').value=example;update()};
+$('plain').onclick=()=>{$('phrase').value=$('phrase').value.replace(/\([^()]*\)/g,'');update()};
+function draw({curve,points}) {
+  const values=curve.map(pair=>pair[1]);
+  const low=Math.min(...values)-2;
+  const high=Math.max(...values)+2;
+  const scale=Math.max(12,high-low);
+  const x=t=>24+592*t/curve.at(-1)[0];
+  const y=p=>74-110*(p-(low+high)/2)/scale;
+  $('curve').setAttribute('d',curve.map(([t,p],i)=>(i?'L':'M')+x(t)+' '+y(p)).join(' '));
+  $('dots').replaceChildren();
+  $('anchors').replaceChildren();
+  for(const [t,p] of points){
+    const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    dot.setAttribute('cx',x(t));
+    dot.setAttribute('cy',y(p));
+    dot.setAttribute('r',5);
+    dot.setAttribute('fill','#c05c25');
+    $('dots').append(dot);
+    const label=document.createElement('span');
+    label.textContent=note(p)+' · '+Math.round(t*1000)+' ms';
+    $('anchors').append(label);
+  }
+  $('caption').textContent=points.length+' marca'+(points.length===1?'':'s')+' · Final en '+note(points.at(-1)[1]);
+}
+async function preview(version){
+  const {text,language,arc,glide}=settings();
+  try{
+    const response=await fetch('/preview',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({text,language,arc,glide})});
+    const result=await response.json();
+    if(version!==revision)return;
+    if(!response.ok)throw Error(result.error);
+    draw(result);
+  }catch(error){if(version===revision)$('caption').textContent=error.message}
+}
 function update(){
   revision++;
+  clearTimeout(timer);
   player.pause();
   player.onended=null;
   $('save').hidden=true;
@@ -94,6 +145,20 @@ function update(){
   const {start,end,duration,arc}=settings();
   $('ms').textContent=duration+' ms';
   $('height').textContent=arc+' st';
+  const marked=/[()]/.test($('phrase').value);
+  $('percent').textContent=$('glide').value+' %';
+  $('simple').hidden=$('tail').hidden=marked;
+  $('slide').hidden=!marked;
+  $('plain').disabled=!marked;
+  $('dots').replaceChildren();
+  $('anchors').replaceChildren();
+  $('destination').style.display=marked?'none':'';
+  if(marked){
+    $('curve').removeAttribute('d');
+    $('caption').textContent='Ajustando las notas a la voz…';
+    timer=setTimeout(preview,260,revision);
+    return;
+  }
   for(const b of $('choices').children)b.setAttribute('aria-pressed',+b.value===end);
   const y=p=>130-(p-36)*3.5;
   let path='';
@@ -109,20 +174,23 @@ function update(){
 document.addEventListener('input',update);
 update();
 async function listen(mode){
-  update();
-  const version=revision;
+  clearTimeout(timer);
+  player.pause();
+  player.onended=null;
+  const version=++revision;
   $('status').textContent='Preparando la voz…';
   try{
     const response=await fetch('/audio',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(settings())});
     const result=await response.json();
     if(version!==revision)return;
     if(!response.ok)throw Error(result.error);
+    if(result.points)draw(result);
     const uri=data=>'data:audio/wav;base64,'+data;
     $('save').href=uri(result.modified);
     $('save').hidden=false;
     const play=async original=>{
       player.src=uri(original?result.original:result.modified);
-      $('status').textContent=original?'A · Voz original':'B · Tramo de '+result.duration+' ms · Objetivo '+result.target+' Hz';
+      $('status').textContent=original?'A · Voz original':result.points?'B · '+result.points.length+' marcas · Final en '+result.target+' Hz':'B · Tramo de '+result.duration+' ms · Objetivo '+result.target+' Hz';
       await player.play();
     };
     if(mode==='both')player.onended=()=>{player.onended=null;play(false).catch(fail)};

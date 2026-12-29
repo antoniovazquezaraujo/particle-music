@@ -19,9 +19,38 @@ Abre [el simulador local](http://127.0.0.1:4402/) y usa Ctrl+C para terminar.
 La síntesis se ejecuta en el equipo. Las cuatro últimas combinaciones de
 texto e idioma se conservan en memoria para reutilizar la misma grabación.
 
-## Dos comparaciones
+## Marcar notas a lo largo de la frase
 
-Conserva el texto, la puntuación y la pronunciación. Usa un tramo de
+```text
+(c4)Mañana vi(e4)ene Ma(g5)ría
+```
+
+La voz pronuncia «Mañana viene María» de una vez. Arranca en Do 4, llega
+a Mi 4 en la primera «e» de «viene» y a Sol 5 al comenzar «ría». La última
+nota se mantiene hasta el final sonoro. Sol 5 son unos 784 Hz, muy arriba
+para esta voz. Prueba (g4) para una comparación más cercana al habla.
+
+- Escribe cada nota justo antes de su texto. Acepta mayúsculas, minúsculas,
+  sostenidos y bemoles, por ejemplo (C4), (f#4) y (Bb3), entre C2 y C6.
+- Puedes dejar texto sin marcar al comienzo para conservar su entonación
+  original. Una sola marca fija la altura de ahí en adelante. Se admiten
+  hasta 160 caracteres de frase, sin contar las marcas.
+- **Glissando** controla cuánto dura el movimiento entre cada pareja de
+  marcas. Al 80 % se sostiene la primera nota durante el primer 20 % del
+  intervalo y se llega a la siguiente justo en su marca. Al 100 % el
+  movimiento comienza de inmediato. **Arco** modifica cada transición.
+- Los puntos de la gráfica muestran las notas y debajo aparecen sus tiempos
+  desde el inicio. Praat indica los límites de palabras y fonemas. Dentro
+  de cada palabra se estima el punto por la proporción entre letras y
+  fonemas. Las letras mudas, los dígrafos y las contracciones pueden
+  desplazarlo. Una consonante sorda no adquiere altura aunque lleve marca.
+
+**Quitar marcas** devuelve los controles de dos notas para el final de la
+frase. **Cargar ejemplo** recupera el ejemplo de arriba.
+
+## Dos comparaciones sin marcas
+
+Pulsa **Quitar marcas**. Conserva el texto, la puntuación y la pronunciación. Usa un tramo de
 380 ms y un arco de cero semitonos. Pulsa **Escuchar** en cada ensayo.
 
 1. Deja el destino en Sol 3. Compara una subida desde Do 3 con una bajada
@@ -42,7 +71,7 @@ una voz sintética con eSpeak NG. La selección de idioma cambia la lectura
 del texto. El usuario elige la curva que quiere explorar. Una voz de
 referencia por idioma no reproduce la diversidad prosódica de sus dialectos.
 
-Praat identifica el último instante con altura estimable. Desde ahí se
+Sin marcas, Praat identifica el último instante con altura estimable. Desde ahí se
 cuenta hacia atrás el tramo pedido, limitado por la voz disponible. La
 curva se enlaza con la entonación previa mediante una transición de unos
 65 ms cuando hay margen. Recorre el intervalo en semitonos con entrada y
@@ -62,7 +91,8 @@ que terminar cerca de un tritono convierta una frase en pregunta.
 .venv-prosody/bin/python -m unittest discover -s research/prosodic-simulator -v
 ```
 
-La prueba de altura estima la frecuencia de la señal resultante durante
+La prueba del tramo final estima la frecuencia de la señal resultante durante
 una ventana de 50 ms cerca del final sonoro y admite una desviación del
-2 % en los ejemplos de referencia. Los demás controles comprueban la
+2 % en los ejemplos de referencia. También se verifican las tres alturas
+del ejemplo marcado con un margen del 2,5 %. Los demás controles comprueban la
 duración, la reutilización del original, el arco, las voces y la entrada.
