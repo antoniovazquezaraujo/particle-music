@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prosodic Simulator · Música de Partículas</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f3eb;color:#192f31;font:16px/1.5 system-ui,sans-serif}
+main{width:min(760px,92%);margin:4vh auto}
+h1{font:normal clamp(32px,6vw,54px)/1.1 Georgia,serif;margin:10px 0}
+small,footer{color:#546568;font-size:14px}
+header{letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:700;color:#11675c}
+section{padding:clamp(16px,4vw,30px);background:#fffefa;border:1px solid #d5dad3;border-radius:20px;margin-top:22px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+label{flex:1 1 155px;font-size:14px;font-weight:600}
+input,select,button,a{font:inherit;color:inherit}
+input,select{width:100%;margin-top:5px;border:1px solid #c6d0ca;background:white;border-radius:9px;padding:10px;font-size:16px;font-weight:400}
+input[type=range]{accent-color:#11675c;padding:0}
+output{float:right;font-weight:400}
+svg{display:block;width:100%;margin:16px 0;background:#e6f2ec;border-radius:12px}
+button,a{border-radius:24px;padding:9px 16px;cursor:pointer;border:1px solid #bccbc5;background:transparent;text-decoration:none}
+button:hover,a:hover{background:#edf4ee}
+button.primary{background:#125b53;color:white;border-color:#125b53}
+button:disabled{opacity:.6}
+#choices{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+#choices button{font-size:14px;padding:6px 12px}
+#choices button[aria-pressed=true]{background:#fce0c7;border-color:#c96c32}
+#status{display:block;min-height:1.5em;margin-top:12px}
+footer{padding:15px 2px}
+</style>
+<main>
+<header>Música de Partículas · Cuaderno de escucha</header>
+<h1>Prosodic Simulator</h1>
+<small>¿Cambia la pregunta si la voz llega a la misma nota por otro camino?</small>
+<section>
+<div class="row">
+<label style="flex:3 1 250px">Frase<input id="phrase" value="Mañana viene María." maxlength="160"></label>
+<label>Pronunciación<select id="lang">
+<option value="es">Español · España</option><option value="es-419">Español · Latinoamérica</option>
+<option value="ca">Catalán</option><option value="eu">Euskera</option><option value="pt">Portugués</option>
+<option value="en">Inglés</option><option value="fr">Francés</option><option value="it">Italiano</option><option value="de">Alemán</option>
+</select></label>
+</div>
+<svg viewBox="0 0 640 168" role="img" aria-label="Altura programada en el tramo final, de izquierda a derecha">
+<path stroke="#b8d5ca" stroke-dasharray="4 5" d="M24 42H616 M24 84H616 M24 126H616"/>
+<path id="curve" fill="none" stroke="#12685c" stroke-width="4" stroke-linecap="round"/>
+<circle id="destination" cx="616" r="6" fill="#c05c25"/>
+<text id="caption" x="22" y="156" font-size="16" fill="#285951"></text>
+</svg>
+<div class="row">
+<label>Partida del glissando<select id="start"></select></label>
+<label>Nota final<select id="end"></select></label>
+</div>
+<div id="choices" aria-label="Finales frecuentes"></div>
+<div class="row">
+<label>Tramo final <output id="ms"></output><input type="range" min="100" max="900" step="10" value="380" id="duration"></label>
+<label>Arco <output id="height"></output><input type="range" min="-5" max="5" step=".5" value="0" id="arc"></label>
+</div>
+<p><small>El arco eleva o hunde el centro de la curva en semitonos. La línea indica la trayectoria solicitada. Solo cambia la altura donde hay voz.</small></p>
+<div class="row">
+<button id="play" class="primary">▶ Escuchar</button>
+<button id="original">Voz original</button>
+<button id="compare">Comparar A / B</button>
+<a id="save" download="prosodia.wav" hidden>WAV de B</a>
+</div>
+<small id="status" role="status"></small>
+<audio id="audio"></audio>
+</section>
+<footer>Prueba a cambiar solo la partida de Do 3 a Si 3, con final en Sol 3. La voz sintética lee el texto en el idioma seleccionado. No lo traduce. El procesamiento es local.</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const note = n => ['Do','Re♭','Re','Mi♭','Mi','Fa','Sol♭','Sol','La♭','La','Si♭','Si'][n%12]+' '+(Math.floor(n/12)-1);
+for(let n=41;n<=64;n++) for(const id of ['start','end']) $(id).add(new Option(note(n),n));
+$('start').value=48;
+$('end').value=55;
+const settings=()=>({text:$('phrase').value.trim(),language:$('lang').value,
+  start:+$('start').value,end:+$('end').value,duration:+$('duration').value,arc:+$('arc').value});
+for(const n of [48,53,54,55,58,59,60]){
+  const button=document.createElement('button');
+  button.textContent=note(n);
+  button.value=n;
+  button.onclick=()=>{$('end').value=n; update()};
+  $('choices').append(button);
+}
+const player=$('audio');
+let revision=0;
+function update(){
+  revision++;
+  player.pause();
+  player.onended=null;
+  $('save').hidden=true;
+  $('status').textContent='';
+  const {start,end,duration,arc}=settings();
+  $('ms').textContent=duration+' ms';
+  $('height').textContent=arc+' st';
+  for(const b of $('choices').children)b.setAttribute('aria-pressed',+b.value===end);
+  const y=p=>130-(p-36)*3.5;
+  let path='';
+  for(let i=0;i<=100;i++){
+    const x=Math.min(1,i/80);
+    const p=start+(end-start)*x*x*(3-2*x)+arc*Math.sin(Math.PI*x)**2;
+    path+=(i?'L':'M')+(24+i*5.92)+' '+y(p);
+  }
+  $('curve').setAttribute('d',path);
+  $('destination').setAttribute('cy',y(end));
+  $('caption').textContent=note(start)+' → '+note(end)+'  ·  '+(end-start)+' st  ·  '+(440*2**((end-69)/12)).toFixed(1)+' Hz';
+}
+document.addEventListener('input',update);
+update();
+async function listen(mode){
+  update();
+  const version=revision;
+  $('status').textContent='Preparando la voz…';
+  try{
+    const response=await fetch('/audio',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(settings())});
+    const result=await response.json();
+    if(version!==revision)return;
+    if(!response.ok)throw Error(result.error);
+    const uri=data=>'data:audio/wav;base64,'+data;
+    $('save').href=uri(result.modified);
+    $('save').hidden=false;
+    const play=async original=>{
+      player.src=uri(original?result.original:result.modified);
+      $('status').textContent=original?'A · Voz original':'B · Tramo de '+result.duration+' ms · Objetivo '+result.target+' Hz';
+      await player.play();
+    };
+    if(mode==='both')player.onended=()=>{player.onended=null;play(false).catch(fail)};
+    await play(mode!=='new');
+  }catch(error){fail(error)}
+  function fail(error){if(version===revision)$('status').textContent=error.message}
+}
+$('play').onclick=()=>listen('new');
+$('original').onclick=()=>listen('original');
+$('compare').onclick=()=>listen('both');
+</script>
+</html>
