@@ -14,3 +14,9 @@ cambia al introducir un segundo tritono.
 [Tablas por grado](particle-orientation/orientation.md) ·
 [Método y reproducción](particle-orientation/README.md) ·
 [Datos](particle-orientation/orientation.json)
+
+## Prosodia y música
+
+[Prosodic Simulator](prosodic-simulator/README.md) permite conservar la frase
+y comparar llegadas a una nota desde abajo y desde arriba. ¿Cuánto cambia
+la sensación de pregunta al variar el recorrido o la altura final?

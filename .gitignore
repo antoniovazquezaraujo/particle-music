@@ -1,1 +1,4 @@
 latex/build/*
+
+.venv-prosody/
+__pycache__/

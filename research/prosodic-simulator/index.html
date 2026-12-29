@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prosodic Simulator · Música de Partículas</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f3eb;color:#192f31;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1040px,94%);margin:22px auto}
+h1{font:normal clamp(32px,6vw,54px)/1.1 Georgia,serif;margin:10px 0}
+small,footer{color:#546568;font-size:14px}
+header{letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:700;color:#11675c}
+section{padding:clamp(16px,4vw,30px);background:#fffefa;border:1px solid #d5dad3;border-radius:20px;margin-top:22px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+label{flex:1 1 155px;font-size:14px;font-weight:600}
+input,textarea,select,button,a{font:inherit;color:inherit}
+input,textarea,select{width:100%;margin-top:5px;border:1px solid #c6d0ca;background:white;border-radius:9px;padding:10px;font-size:16px;font-weight:400}
+textarea{resize:vertical;min-height:52px}
+[hidden]{display:none!important}
+#example{font-size:14px;padding:4px 12px}
+#help{display:block;margin:6px 0 0}
+#anchors{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}
+#anchors span{background:#e6f2ec;border-radius:6px;padding:3px 8px;font-size:14px}
+input[type=range]{accent-color:#11675c;padding:0}
+output{float:right;font-weight:400}
+svg{display:block;width:100%;max-height:175px;margin:12px 0;background:#e6f2ec;border-radius:12px}
+button,a{border-radius:24px;padding:9px 16px;cursor:pointer;border:1px solid #bccbc5;background:transparent;text-decoration:none}
+button:hover,a:hover{background:#edf4ee}
+button.primary{background:#125b53;color:white;border-color:#125b53}
+button:disabled{opacity:.6}
+#choices{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+#choices button{font-size:14px;padding:6px 12px}
+#choices button[aria-pressed=true]{background:#fce0c7;border-color:#c96c32}
+#status{display:block;min-height:1.5em;margin-top:12px}
+footer{padding:15px 2px}
+#staff{overflow:auto;max-height:364px;margin:12px 0;border:1px solid #b9cfc5;border-radius:12px;overscroll-behavior:contain}
+#board{display:flex;min-width:100%;width:max-content;background:repeating-linear-gradient(#fcfdf9 0 calc(var(--step) - 1px),#dae6de calc(var(--step) - 1px) var(--step))}
+#pitchNames{position:sticky;left:0;z-index:2;flex:0 0 62px;background:#edf3ec;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+#pitchNames div{height:var(--step);padding-right:10px;line-height:var(--step);border-bottom:1px solid #d5e0d9}
+#pitchNames .tonic{background:#c9e6d9;font-weight:700}
+.staffColumn{position:relative;cursor:cell;border-left:1px solid #dee7df;flex:1 0 74px}
+.staffColumn:nth-child(odd){background:#23574105}
+.staffColumn.selected{background:#d2ede17d}
+.staffColumn:hover:before{content:'';position:absolute;inset:var(--hover-top,-28px) 2px auto;height:var(--step);background:#abd7c8a8;pointer-events:none;border-radius:5px}
+.staffColumn input,.staffColumn button{position:absolute;left:3px;width:calc(100% - 6px);height:calc(var(--step) - 2px);margin:1px 0 0;padding:0 3px;border-radius:6px;border:0;text-align:center;background:#12675b;color:white;line-height:1;font-size:16px;scroll-margin:32px 12px 32px 68px}
+.staffColumn.sounding input{background:#ad491a;box-shadow:0 0 0 2px #f4cba3}
+.staffColumn input:placeholder-shown{background:#daf0e3}
+.staffColumn input::placeholder{color:#196f61}
+.staffColumn button{background:#ad491a}
+.staffColumn input:focus,.staffColumn button:focus{outline:2px solid #152f31;outline-offset:1px}
+.staffColumn.ending{background:#eeb38424}
+#staffTools,.staffTitle{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.staffTitle{justify-content:space-between}
+#staffTools button,.staffTitle button{padding:5px 12px;font-size:14px}
+#staffTools{margin-bottom:10px}
+#staffHint{display:block;margin-top:6px}
+#staffTools small{margin-left:auto}
+#staffView{margin-bottom:16px}
+#staffView strong{font:normal 25px Georgia,serif}
+@media(max-width:680px){#staff{max-height:308px}.staffColumn{flex-basis:64px}#staffTools small{margin-left:0}}
+</style>
+<main>
+<header>Música de Partículas · Cuaderno de escucha</header>
+<h1>Prosodic Simulator</h1>
+<small>Escribe una frase y elige por qué notas pasa la voz.</small>
+<section>
+<div id="staffView">
+<div class="staffTitle"><strong>Un semitono por renglón</strong><button id="newScore">Nueva frase</button></div>
+<small id="staffHint"></small>
+<div id="staff" role="group" aria-label="Pentagrama por semitonos" aria-describedby="staffHint">
+  <div id="board"><div id="pitchNames" aria-hidden="true"></div></div>
+</div>
+<div id="staffTools">
+  <button id="appendCell">+ Sílaba</button>
+  <button id="insertCell">Insertar después</button>
+  <button id="removeCell">Quitar sílaba</button>
+  <button id="clearFinal">Quitar final</button>
+  <small>Une sílabas con un guion al final de cada una, como <b>Ma-</b> <b>ña-</b> <b>na</b>.</small>
+</div>
+</div>
+<div class="row">
+<button id="play" class="primary">▶ Escuchar</button>
+<button id="original">Voz original</button>
+<button id="compare">Comparar A / B</button>
+<a id="save" download="prosodia.wav" hidden>WAV de B</a>
+</div>
+<small id="status" role="status"></small>
+<audio id="audio"></audio>
+<div class="row">
+<label style="flex:3 1 285px">Frase con notas opcionales<textarea id="phrase" rows="2" maxlength="800" aria-describedby="help" spellcheck="false">(c4)Ma(d4)ña(c4)na (e4)vie(d4)ne (e4)Ma(g4)rí(e4)a(c4)</textarea></label>
+<label>Pronunciación<select id="lang">
+<option value="es">Español · España</option><option value="es-419">Español · Latinoamérica</option>
+<option value="ca">Catalán</option><option value="eu">Euskera</option><option value="pt">Portugués</option>
+<option value="en">Inglés</option><option value="fr">Francés</option><option value="it">Italiano</option><option value="de">Alemán</option>
+</select></label>
+</div>
+<small id="help">Marca las notas antes de una palabra o dentro de ella. Añade una al final para indicar dónde termina el último glissando. Admite (c4), (F#3) y (Bb4), de C2 a C6. Sin marcas se modifica solo el final.</small>
+<button id="example">Cargar ejemplo</button> <button id="plain" style="font-size:14px;padding:4px 12px">Quitar marcas</button>
+<svg viewBox="0 0 640 168" role="img" aria-label="Altura programada, de izquierda a derecha">
+<path stroke="#b8d5ca" stroke-dasharray="4 5" d="M24 42H616 M24 84H616 M24 126H616"/>
+<path id="curve" fill="none" stroke="#12685c" stroke-width="4" stroke-linecap="round"/>
+<circle id="destination" cx="616" r="6" fill="#c05c25"/>
+<text id="caption" x="22" y="156" font-size="16" fill="#285951"></text>
+<g id="dots"></g>
+</svg>
+<div id="anchors"></div>
+<div id="simple">
+<div class="row">
+<label>Partida del glissando<select id="start"></select></label>
+<label>Nota final<select id="end"></select></label>
+</div>
+<div id="choices" aria-label="Finales frecuentes"></div>
+</div>
+<div class="row">
+<label id="slide">Glissando <output id="percent"></output><input type="range" min="10" max="100" step="5" value="35" id="glide"></label>
+<label id="tail">Tramo final <output id="ms"></output><input type="range" min="100" max="900" step="10" value="380" id="duration"></label>
+<label>Arco <output id="height"></output><input type="range" min="-5" max="5" step=".5" value="0" id="arc"></label>
+</div>
+<p><small>El glissando ocupa la parte final de cada intervalo. El arco eleva o hunde su centro en semitonos. La línea indica la trayectoria solicitada. Solo cambia la altura donde hay voz.</small></p>
+</section>
+<footer>Los cambios grandes de registro pueden sonar artificiales. La voz sintética lee el texto en el idioma seleccionado. No lo traduce. El procesamiento es local.</footer>
+</main>
+<script type="module">
+import { mountStaff } from "./staff.mjs";
+const $ = id => document.getElementById(id);
+const note = n => ['Do','Re♭','Re','Mi♭','Mi','Fa','Sol♭','Sol','La♭','La','Si♭','Si'][n%12]+' '+(Math.floor(n/12)-1);
+for(let n=41;n<=64;n++) for(const id of ['start','end']) $(id).add(new Option(note(n),n));
+$('start').value=48;
+$('end').value=55;
+const settings=()=>({text:$('phrase').value.trim(),language:$('lang').value,
+  start:+$('start').value,end:+$('end').value,duration:+$('duration').value,arc:+$('arc').value,glide:+$('glide').value});
+for(const n of [48,53,54,55,58,59,60]){
+  const button=document.createElement('button');
+  button.textContent=note(n);
+  button.value=n;
+  button.onclick=()=>{$('end').value=n; update()};
+  $('choices').append(button);
+}
+const player=$('audio');
+let revision=0, timer;
+const example=$('phrase').value;
+const staff=mountStaff($('phrase'),note,update);
+$('example').onclick=()=>{$('phrase').value=example;staff.load();update()};
+$('plain').onclick=()=>{$('phrase').value=$('phrase').value.replace(/\([^()]*\)/g,'');staff.load();update()};
+function draw({curve,points}) {
+  const values=curve.map(pair=>pair[1]);
+  const low=Math.min(...values)-2;
+  const high=Math.max(...values)+2;
+  const scale=Math.max(12,high-low);
+  const x=t=>24+592*t/curve.at(-1)[0];
+  const y=p=>74-110*(p-(low+high)/2)/scale;
+  $('curve').setAttribute('d',curve.map(([t,p],i)=>(i?'L':'M')+x(t)+' '+y(p)).join(' '));
+  $('dots').replaceChildren();
+  $('anchors').replaceChildren();
+  for(const [t,p] of points){
+    const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    dot.setAttribute('cx',x(t));
+    dot.setAttribute('cy',y(p));
+    dot.setAttribute('r',5);
+    dot.setAttribute('fill','#c05c25');
+    $('dots').append(dot);
+    const label=document.createElement('span');
+    label.textContent=(t===curve.at(-1)[0]?'Final · ':'')+note(p)+' · '+Math.round(t*1000)+' ms';
+    $('anchors').append(label);
+  }
+  $('caption').textContent=points.length+' marca'+(points.length===1?'':'s')+' · Final en '+note(points.at(-1)[1]);
+}
+async function preview(version){
+  const {text,language,arc,glide,duration}=settings();
+  try{
+    const response=await fetch('/preview',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({text,language,arc,glide,duration})});
+    const result=await response.json();
+    if(version!==revision)return;
+    if(!response.ok)throw Error(result.error);
+    draw(result);
+  }catch(error){if(version===revision)$('caption').textContent=error.message}
+}
+function update(){
+  revision++;
+  clearTimeout(timer);
+  player.pause();
+  player.onended=null;
+  $('save').hidden=true;
+  $('status').textContent='';
+  const {start,end,duration,arc}=settings();
+  $('ms').textContent=duration+' ms';
+  $('height').textContent=arc+' st';
+  const marked=/[()]/.test($('phrase').value);
+  for(const id of ['play','original','compare']) $(id).disabled=!$('phrase').value.trim();
+  $('percent').textContent=$('glide').value+' %';
+  const finalOnly=/^[^()]*\([^()]+\)[^\p{L}\p{N}()]*$/u.test($('phrase').value);
+  $('simple').hidden=marked;
+  $('tail').hidden=marked&&!finalOnly;
+  $('slide').hidden=!marked;
+  $('plain').disabled=!marked;
+  $('dots').replaceChildren();
+  $('anchors').replaceChildren();
+  $('destination').style.display=marked?'none':'';
+  if(marked){
+    $('curve').removeAttribute('d');
+    $('caption').textContent='Ajustando las notas a la voz…';
+    timer=setTimeout(preview,260,revision);
+    return;
+  }
+  for(const b of $('choices').children)b.setAttribute('aria-pressed',+b.value===end);
+  const y=p=>130-(p-36)*3.5;
+  let path='';
+  for(let i=0;i<=100;i++){
+    const x=Math.min(1,i/80);
+    const p=start+(end-start)*x*x*(3-2*x)+arc*Math.sin(Math.PI*x)**2;
+    path+=(i?'L':'M')+(24+i*5.92)+' '+y(p);
+  }
+  $('curve').setAttribute('d',path);
+  $('destination').setAttribute('cy',y(end));
+  $('caption').textContent=note(start)+' → '+note(end)+'  ·  '+(end-start)+' st  ·  '+(440*2**((end-69)/12)).toFixed(1)+' Hz';
+}
+document.addEventListener('input',update);
+update();
+async function listen(mode){
+  clearTimeout(timer);
+  player.pause();
+  player.onended=null;
+  const version=++revision;
+  $('status').textContent='Preparando la voz…';
+  try{
+    const response=await fetch('/audio',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(settings())});
+    const result=await response.json();
+    if(version!==revision)return;
+    if(!response.ok)throw Error(result.error);
+    if(result.points)draw(result);
+    staff.setTiming(result.points);
+    const uri=data=>'data:audio/wav;base64,'+data;
+    $('save').href=uri(result.modified);
+    $('save').hidden=false;
+    const play=async original=>{
+      player.src=uri(original?result.original:result.modified);
+      $('status').textContent=original?'A · Voz original':result.points?'B · '+result.points.length+' marcas · Final en '+result.target+' Hz':'B · Tramo de '+result.duration+' ms · Objetivo '+result.target+' Hz';
+      await player.play();
+    };
+    if(mode==='both')player.onended=()=>{player.onended=null;play(false).catch(fail)};
+    await play(mode!=='new');
+  }catch(error){fail(error)}
+  function fail(error){if(version===revision)$('status').textContent=error.message}
+}
+$('play').onclick=()=>listen('new');
+$('original').onclick=()=>listen('original');
+$('compare').onclick=()=>listen('both');
+</script>
+</html>
