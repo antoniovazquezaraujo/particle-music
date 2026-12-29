@@ -43,6 +43,7 @@ footer{padding:15px 2px}
 .staffColumn.selected{background:#d2ede17d}
 .staffColumn:hover:before{content:'';position:absolute;inset:var(--hover-top,-28px) 2px auto;height:var(--step);background:#abd7c8a8;pointer-events:none;border-radius:5px}
 .staffColumn input,.staffColumn button{position:absolute;left:3px;width:calc(100% - 6px);height:calc(var(--step) - 2px);margin:1px 0 0;padding:0 3px;border-radius:6px;border:0;text-align:center;background:#12675b;color:white;line-height:1;font-size:16px;scroll-margin:32px 12px 32px 68px}
+.staffColumn.sounding button{background:#71310d;box-shadow:0 0 0 3px #f4cba3}
 .staffColumn.sounding input{background:#ad491a;box-shadow:0 0 0 2px #f4cba3}
 .staffColumn input:placeholder-shown{background:#daf0e3}
 .staffColumn input::placeholder{color:#196f61}
@@ -142,7 +143,7 @@ const example=$('phrase').value;
 const staff=mountStaff($('phrase'),note,update);
 $('example').onclick=()=>{$('phrase').value=example;staff.load();update()};
 $('plain').onclick=()=>{$('phrase').value=$('phrase').value.replace(/\([^()]*\)/g,'');staff.load();update()};
-function draw({curve,points}) {
+function draw({curve,points,terminal}) {
   const values=curve.map(pair=>pair[1]);
   const low=Math.min(...values)-2;
   const high=Math.max(...values)+2;
@@ -160,7 +161,9 @@ function draw({curve,points}) {
     dot.setAttribute('fill','#c05c25');
     $('dots').append(dot);
     const label=document.createElement('span');
-    label.textContent=(t===curve.at(-1)[0]?'Final · ':'')+note(p)+' · '+Math.round(t*1000)+' ms';
+    const final = terminal && t===points.at(-1)[0];
+    const held = Math.round((curve.at(-1)[0]-t)*1000);
+    label.textContent=(final?'Fin · ':'')+note(p)+' · '+Math.round(t*1000)+' ms'+(final?' · sostiene '+held+' ms':'');
     $('anchors').append(label);
   }
   $('caption').textContent=points.length+' marca'+(points.length===1?'':'s')+' · Final en '+note(points.at(-1)[1]);
@@ -229,11 +232,11 @@ async function listen(mode){
     if(version!==revision)return;
     if(!response.ok)throw Error(result.error);
     if(result.points)draw(result);
-    staff.setTiming(result.points);
     const uri=data=>'data:audio/wav;base64,'+data;
     $('save').href=uri(result.modified);
     $('save').hidden=false;
     const play=async original=>{
+      staff.setTiming(result.points, result.curve?.at(-1)[0], !original && result.terminal);
       player.src=uri(original?result.original:result.modified);
       $('status').textContent=original?'A · Voz original':result.points?'B · '+result.points.length+' marcas · Final en '+result.target+' Hz':'B · Tramo de '+result.duration+' ms · Objetivo '+result.target+' Hz';
       await player.play();

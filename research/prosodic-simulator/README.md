@@ -50,9 +50,14 @@ las alturas. Reduce **Glissando** para sostener cada tono durante más tiempo.
 ```
 
 En ambos casos la voz llega a Sol 4 al comenzar «ría». En la primera frase
-baja a Do 4 y en la segunda sube a Si 4. La marca final indica el destino
-en el último instante con altura detectable. No añade una sílaba ni alarga
-la frase. Sin esa marca se mantiene la altura de la última marca interior.
+baja a Do 4 y en la segunda sube a Si 4. La voz alcanza **Fin** antes de
+apagarse y lo sostiene durante la mitad del tiempo que queda desde la última
+marca interior hasta el último instante sonoro, con un máximo de 90 ms.
+El porcentaje de glissando se aplica al tramo anterior a esa llegada.
+La gráfica indica cuándo se alcanza la nota y cuánto se sostiene. Si la
+vocal es muy breve, pon la marca anterior un poco antes para darle más
+tiempo. La duración de la frase se conserva. Sin **Fin** la voz mantiene
+la altura de la última marca interior.
 
 También puedes escribir solo el destino, por ejemplo `¿Vienes? (e4)` o
 `¿Vienes(e4)?`. En ese caso el glissando parte de la altura natural de la

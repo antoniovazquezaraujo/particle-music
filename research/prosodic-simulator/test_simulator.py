@@ -4,6 +4,7 @@ import unittest
 import wave
 
 import numpy as np
+from parselmouth import Sound
 
 from simulator import (LANGUAGES, bend, contour, hz, marked_curve, parse_phrase,
                        preview, render, resynthesize, speak)
@@ -111,15 +112,16 @@ class AnnotatedPhraseTests(unittest.TestCase):
         text, marks = parse_phrase(self.example + '(c4)')
         source, m, tier, points, curve = marked_curve(text, marks, 'es', 0, 80)
         self.assertEqual(points[:-1], preview(self.example, 'es', 0, 80)['points'])
-        self.assertEqual(points[-1], curve[-1])
+        self.assertEqual(points[-1], curve[-2])
+        self.assertAlmostEqual(curve[-1][0] - points[-1][0], .090)
         self.assertEqual(points[-1][1], 60)
-        self.assertEqual(points[-1][0], preview(self.example, 'es', 0, 80)['curve'][-1][0])
+        self.assertEqual(curve[-1][0], preview(self.example, 'es', 0, 80)['curve'][-1][0])
         self.assertTrue(all(b[0] > a[0] for a, b in zip(curve, curve[1:])))
         result = resynthesize(source, m, tier, curve)
         self.assertEqual(result.n_samples, source.n_samples)
         pitch = result.to_pitch(.005, 100, 1100)
         final = points[-1][0]
-        window = (pitch.xs() >= final-.012) & (pitch.xs() <= final+.005)
+        window = (pitch.xs() >= final+.015) & (pitch.xs() <= final+.065)
         actual = np.median(pitch.selected_array['frequency'][window])
         self.assertAlmostEqual(actual, hz(60), delta=hz(60)*.035)
 
@@ -128,12 +130,35 @@ class AnnotatedPhraseTests(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 data = preview(phrase, 'es', 0, 100, 180)
                 self.assertEqual(len(data['points']), 1)
-                self.assertEqual(data['points'][0], data['curve'][-1])
+                self.assertEqual(data['points'][0], data['curve'][-2])
+                self.assertTrue(data['terminal'])
                 self.assertAlmostEqual(data['curve'][-1][0]-data['curve'][0][0], .18)
                 audio = render(phrase, 'es', 48, 55, 180, 0, 100)
                 self.assertEqual(audio['curve'], data['curve'])
                 self.assertEqual(audio['target'], round(hz(64), 1))
                 self.assertLess(data['points'][0][0], speak('¿Vienes?', 'es').duration)
+
+    def test_staff_final_is_audible_in_the_rendered_wav(self):
+        phrase = '(c4)Ma(d4)ña(c4)na (e4)vie(d4)ne (e4)Ma(g4)rí(e4)a'
+        plain = render(phrase, 'es', 48, 55, 380, 0, 35)
+        self.assertFalse(plain['terminal'])
+        for suffix, midi in [('(c4)', 60), ('(b4)', 71)]:
+            with self.subTest(suffix=suffix):
+                data = render(phrase + suffix, 'es', 48, 55, 380, 0, 35)
+                self.assertTrue(data['terminal'])
+                self.assertEqual(data['original'], plain['original'])
+                self.assertEqual(data['points'][:-1], plain['points'])
+                arrival = data['points'][-1][0]
+                end = data['curve'][-1][0]
+                self.assertGreater(end - arrival, .025)
+                with wave.open(io.BytesIO(base64.b64decode(data['modified']))) as audio:
+                    samples = np.frombuffer(audio.readframes(audio.getnframes()), dtype='<i2')
+                    sound = Sound(samples / 32768, audio.getframerate())
+                pitch = sound.to_pitch(.002, 100, 900)
+                inside = (pitch.xs() > arrival + .005) & (pitch.xs() < end - .005)
+                f0 = pitch.selected_array['frequency'][inside]
+                self.assertGreater(len(f0), 5)
+                self.assertGreater(np.mean(np.abs(f0 - hz(midi)) < hz(midi)*.035), .75)
 
     def test_bad_marks(self):
         for text in ['(c4)(d4)Hola', '(c4) (g4)Hola', 'Hola (e4)(f4)', '(c7)Sí',

@@ -121,33 +121,40 @@ def contour(points, arc, glide):
     return samples
 
 
+def has_terminal(text, marks):
+    return bool(marks) and not any(c.isalnum() for c in text[marks[-1][0]:])
+
+
 def marked_curve(text, marks, language, arc, glide, duration=380):
     if not marks or not (-5 <= arc <= 5 and 10 <= glide <= 100):
         raise ValueError('Revisa las notas, el arco y la duración del glissando.')
     source, grid = utterance(text, language)
     m, tier, first, last = manipulation(source)
     # Punctuation and trailing silence cannot carry the terminal pitch.
-    terminal = not any(c.isalnum() for c in text[marks[-1][0]:])
+    terminal = has_terminal(text, marks)
     inline = marks[:-1] if terminal else marks
-    if inline and not any(c.isalnum() for c in text[inline[-1][0]:]):
+    if has_terminal(text, inline):
         raise ValueError('Solo se admite una nota al final de la frase.')
     points = [(max(first, t), note) for t, note in align(text, inline, grid)] if inline else []
     if points and (points[-1][0] >= last or any(b[0] <= a[0] for a, b in zip(points, points[1:]))):
         raise ValueError('Separa las marcas y deja voz antes de la nota final.')
-    if terminal:
-        points.append((last, marks[-1][1]))
-
-    anchors = points
-    if not inline:
+    if inline:
+        begin = points[-1][0]
+    else:
         # A lone final mark starts the glide at the speaker's own pitch.
         if not 100 <= duration <= 900:
             raise ValueError('El tramo final debe durar entre 100 y 900 ms.')
         begin = max(first, last - duration / 1000)
         pitch = call(tier, 'Get value at time', begin)
-        anchors = [(begin, 69 + 12 * math.log2(pitch / 440)), *points]
+    if terminal:
+        # A target at the last pitch sample is lost in the release. Reserve
+        # up to half of the last syllable so both pitches have voiced time.
+        hold = min(0.090, (last - begin) / 2)
+        points.append((last - hold, marks[-1][1]))
+
+    anchors = points if inline else [(begin, 69 + 12 * math.log2(pitch / 440)), *points]
     samples = contour(anchors, arc, glide)
-    if not terminal:
-        samples.append((last, points[-1][1]))
+    samples.append((last, points[-1][1]))
     return source, m, tier, points, samples
 
 
@@ -193,7 +200,7 @@ def wav(sound):
 def preview(text, language, arc, glide, duration=380):
     text, marks = parse_phrase(text)
     _, _, _, points, samples = marked_curve(text, marks, language, arc, glide, duration)
-    return dict(points=points, curve=samples)
+    return dict(points=points, curve=samples, terminal=has_terminal(text, marks))
 
 
 def render(text, language, start, end, duration, arc, glide=80):
@@ -202,7 +209,8 @@ def render(text, language, start, end, duration, arc, glide=80):
         source, m, tier, points, samples = marked_curve(text, marks, language, arc, glide, duration)
         result = resynthesize(source, m, tier, samples)
         return dict(original=wav(source), modified=wav(result),
-                    points=points, curve=samples, target=round(hz(points[-1][1]), 1))
+                    points=points, curve=samples, terminal=has_terminal(text, marks),
+                    target=round(hz(points[-1][1]), 1))
     source = speak(text, language)
     result, begin, last = bend(source, start, end, duration, arc)
     return dict(original=wav(source), modified=wav(result),

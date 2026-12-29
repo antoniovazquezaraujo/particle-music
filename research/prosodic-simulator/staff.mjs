@@ -237,13 +237,22 @@ export function mountStaff(phrase, note, update) {
   player.addEventListener('pause', highlight);
   phrase.addEventListener('input', load);
   load();
-  function setTiming(points = []) {
+  function setTiming(points = [], end = Infinity, terminal = false) {
     let i = 0;
     for (const col of columns) {
       col.from = col.to = 0;
-      if (col.final || !col.cell.text.trim() || col.cell.text.trim() === '-') continue;
+      if (col.final) {
+        if (terminal) {
+          col.from = points.at(-1)[0];
+          col.to = end;
+        }
+        continue;
+      }
+      if (!col.cell.text.trim() || col.cell.text.trim() === '-') continue;
       col.from = points[i]?.[0] ?? 0;
-      col.to = points[++i]?.[0] ?? Infinity;
+      i++;
+      col.to = !terminal && score.final !== null && i === points.length - 1
+        ? end : points[i]?.[0] ?? end;
     }
   }
   return {load, setTiming};
