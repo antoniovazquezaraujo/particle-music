@@ -158,7 +158,7 @@ export function mountStaff(phrase, note, update) {
   function paint() {
     columns = score.cells.map((cell, i) => makeColumn(cell, i));
     columns.push(makeColumn({midi:score.final ?? score.cells.at(-1).midi}, columns.length, true));
-    board.style.minWidth = "max(100%, " + (62 + columns.length * 74) + "px)";
+    board.style.setProperty('--columns', columns.length);
     board.replaceChildren(labels, ...columns);
     select(selected);
     get('clearFinal').disabled = score.final === null;
