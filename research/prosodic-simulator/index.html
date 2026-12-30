@@ -117,7 +117,7 @@ footer{padding:15px 2px}
 <label id="tail">Tramo final <output id="ms"></output><input type="range" min="100" max="900" step="10" value="380" id="duration"></label>
 <label>Arco <output id="height"></output><input type="range" min="-5" max="5" step=".5" value="0" id="arc"></label>
 </div>
-<p><small>El glissando ocupa la parte final de cada intervalo. El arco eleva o hunde su centro en semitonos. La línea indica la trayectoria solicitada. Solo cambia la altura donde hay voz.</small></p>
+<p><small>El glissando hacia Fin dura lo mismo que el anterior. La voz se prolonga si hace falta. El arco eleva o hunde su centro en semitonos. La línea indica la trayectoria solicitada. Solo cambia la altura donde hay voz.</small></p>
 </section>
 <footer>Los cambios grandes de registro pueden sonar artificiales. La voz sintética lee el texto en el idioma seleccionado. No lo traduce. El procesamiento es local.</footer>
 </main>
@@ -163,7 +163,11 @@ function draw({curve,points,terminal}) {
     const label=document.createElement('span');
     const final = terminal && t===points.at(-1)[0];
     const held = Math.round((curve.at(-1)[0]-t)*1000);
-    label.textContent=(final?'Fin · ':'')+note(p)+' · '+Math.round(t*1000)+' ms'+(final?' · sostiene '+held+' ms':'');
+    const arcMs = final && points.length >= 3
+      ? Math.round((points.at(-2)[0] - points.at(-3)[0]) * 10 * Number($('glide').value)) : null;
+    label.textContent=(final?'Fin · ':'')+note(p)+' · '+Math.round(t*1000)+' ms';
+    if(arcMs!==null) label.textContent+=' · arco '+arcMs+' ms';
+    if(final) label.textContent+=' · sostiene '+held+' ms';
     $('anchors').append(label);
   }
   $('caption').textContent=points.length+' marca'+(points.length===1?'':'s')+' · Final en '+note(points.at(-1)[1]);
@@ -236,7 +240,7 @@ async function listen(mode){
     $('save').href=uri(result.modified);
     $('save').hidden=false;
     const play=async original=>{
-      staff.setTiming(result.points, result.curve?.at(-1)[0], !original && result.terminal);
+      staff.setTiming(result.points, original ? result.originalEnd : result.curve?.at(-1)[0], !original && result.terminal);
       player.src=uri(original?result.original:result.modified);
       $('status').textContent=original?'A · Voz original':result.points?'B · '+result.points.length+' marcas · Final en '+result.target+' Hz':'B · Tramo de '+result.duration+' ms · Objetivo '+result.target+' Hz';
       await player.play();

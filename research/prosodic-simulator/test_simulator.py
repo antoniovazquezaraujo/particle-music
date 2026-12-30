@@ -69,7 +69,7 @@ class AnnotatedPhraseTests(unittest.TestCase):
     def test_frequency_at_all_three_targets(self):
         text, marks = parse_phrase(self.example)
         source, m, tier, points, samples = marked_curve(text, marks, 'es', 0, 80)
-        result = resynthesize(source, m, tier, samples)
+        result = resynthesize(source, m, tier, samples, points)
         self.assertEqual(source.n_samples, result.n_samples)
         pitch = result.to_pitch(.005, 100, 1100)
         for (start, midi), delay in zip(points, [0, .005, .075]):
@@ -98,7 +98,7 @@ class AnnotatedPhraseTests(unittest.TestCase):
         text, marks = parse_phrase('(c4)Ma(d4)ña(c4)na (e4)vie(d4)ne (e4)Ma(g4)rí(e4)a(c4)')
         self.assertEqual(text, 'Mañana viene María')
         source, m, tier, points, curve = marked_curve(text, marks, 'es', 0, 35)
-        result = resynthesize(source, m, tier, curve)
+        result = resynthesize(source, m, tier, curve, points)
         pitch = result.to_pitch(.005, 100, 900)
         times = pitch.xs()
         for (start, midi), (end, _) in zip(points, points[1:]):
@@ -108,22 +108,44 @@ class AnnotatedPhraseTests(unittest.TestCase):
             self.assertGreater(len(voiced), 0)
             self.assertAlmostEqual(np.median(voiced), hz(midi), delta=hz(midi)*.025)
 
-    def test_terminal_note_ends_the_glide_without_extra_audio(self):
+    def test_short_ending_extends_only_as_needed(self):
         text, marks = parse_phrase(self.example + '(c4)')
         source, m, tier, points, curve = marked_curve(text, marks, 'es', 0, 80)
         self.assertEqual(points[:-1], preview(self.example, 'es', 0, 80)['points'])
         self.assertEqual(points[-1], curve[-2])
         self.assertAlmostEqual(curve[-1][0] - points[-1][0], .090)
         self.assertEqual(points[-1][1], 60)
-        self.assertEqual(curve[-1][0], preview(self.example, 'es', 0, 80)['curve'][-1][0])
+        self.assertGreater(curve[-1][0], preview(self.example, 'es', 0, 80)['curve'][-1][0])
         self.assertTrue(all(b[0] > a[0] for a, b in zip(curve, curve[1:])))
-        result = resynthesize(source, m, tier, curve)
-        self.assertEqual(result.n_samples, source.n_samples)
+        result = resynthesize(source, m, tier, curve, points)
+        original_end = preview(self.example, 'es', 0, 80)['curve'][-1][0]
+        self.assertAlmostEqual(result.duration - source.duration, curve[-1][0] - original_end, delta=.001)
         pitch = result.to_pitch(.005, 100, 1100)
         final = points[-1][0]
         window = (pitch.xs() >= final+.015) & (pitch.xs() <= final+.065)
         actual = np.median(pitch.selected_array['frequency'][window])
         self.assertAlmostEqual(actual, hz(60), delta=hz(60)*.035)
+
+    def test_equal_final_arcs_with_different_glide_settings(self):
+        phrase = '(c4)Ma(d4)ña(c4)na (e4)vie(d4)ne (e4)Ma(g4)rí(e4)a(c4)'
+        for glide in (10, 35, 80, 100):
+            with self.subTest(glide=glide):
+                data = preview(phrase, 'es', 2, glide)
+                points, samples = data['points'], data['curve']
+                lengths = []
+                for start, finish in zip(points[-3:], points[-2:]):
+                    i = samples.index(start)
+                    if glide < 100:
+                        i += 1
+                        self.assertEqual(samples[i][1], start[1])
+                    lengths.append(finish[0] - samples[i][0])
+                self.assertAlmostEqual(lengths[0], lengths[1])
+                self.assertGreater(samples[-1][0] - points[-1][0], .025)
+
+    def test_long_last_syllable_needs_no_extension(self):
+        data = render(self.example + '(c4)', 'es', 48, 55, 380, 0, 35)
+        self.assertAlmostEqual(data['curve'][-1][0], data['originalEnd'])
+        self.assertEqual(len(data['modified']), len(data['original']))
 
     def test_terminal_only_and_punctuation(self):
         for phrase in ('¿Vienes?(e4)', '¿Vienes(e4)?', '¿Vienes? (e4) '):
@@ -151,10 +173,17 @@ class AnnotatedPhraseTests(unittest.TestCase):
                 arrival = data['points'][-1][0]
                 end = data['curve'][-1][0]
                 self.assertGreater(end - arrival, .025)
+                length = (data['points'][-2][0] - data['points'][-3][0]) * .35
                 with wave.open(io.BytesIO(base64.b64decode(data['modified']))) as audio:
                     samples = np.frombuffer(audio.readframes(audio.getnframes()), dtype='<i2')
                     sound = Sound(samples / 32768, audio.getframerate())
                 pitch = sound.to_pitch(.002, 100, 900)
+                # Check that the *audio* is halfway through the glide at
+                # the expected time, not merely that the graph has moved.
+                halfway = np.abs(pitch.xs() - (arrival - length / 2)) < .004
+                mid_hz = np.median(pitch.selected_array['frequency'][halfway])
+                expected = hz((64 + midi) / 2)
+                self.assertAlmostEqual(mid_hz, expected, delta=expected * .05)
                 inside = (pitch.xs() > arrival + .005) & (pitch.xs() < end - .005)
                 f0 = pitch.selected_array['frequency'][inside]
                 self.assertGreater(len(f0), 5)

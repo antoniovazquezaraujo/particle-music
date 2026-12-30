@@ -140,20 +140,31 @@ def marked_curve(text, marks, language, arc, glide, duration=380):
         raise ValueError('Separa las marcas y deja voz antes de la nota final.')
     if inline:
         begin = points[-1][0]
+        anchors = points
     else:
         # A lone final mark starts the glide at the speaker's own pitch.
         if not 100 <= duration <= 900:
             raise ValueError('El tramo final debe durar entre 100 y 900 ms.')
         begin = max(first, last - duration / 1000)
         pitch = call(tier, 'Get value at time', begin)
-    if terminal:
-        # A target at the last pitch sample is lost in the release. Reserve
-        # up to half of the last syllable so both pitches have voiced time.
-        hold = min(0.090, (last - begin) / 2)
-        points.append((last - hold, marks[-1][1]))
+        anchors = [(begin, 69 + 12 * math.log2(pitch / 440))]
 
-    anchors = points if inline else [(begin, 69 + 12 * math.log2(pitch / 440)), *points]
     samples = contour(anchors, arc, glide)
+    if terminal:
+        # Match the preceding glide in milliseconds. Reserve the landing
+        # separately so it never consumes part of the transition.
+        hold = min(0.090, (last - begin) / 2)
+        interval = begin - points[-2][0] if len(points) >= 2 else last - begin - hold
+        length = interval * glide / 100
+        lead = min(0.030, interval - length)
+        arrival = max(last - hold, begin + lead + length)
+        final = (arrival, marks[-1][1])
+        departure = (arrival - length, anchors[-1][1])
+        if departure[0] > begin + 1e-9:
+            samples.append(departure)
+        samples.extend(contour([departure, final], arc, 100)[1:])
+        points.append(final)
+        last = arrival + hold
     samples.append((last, points[-1][1]))
     return source, m, tier, points, samples
 
@@ -169,7 +180,23 @@ def manipulation(sound):
     return m, tier, first, last
 
 
-def resynthesize(sound, m, tier, samples):
+def resynthesize(sound, m, tier, samples, points):
+    if len(points) >= 3:
+        last = call(tier, 'Get time from index', call(tier, 'Get number of points'))
+        extra = samples[-1][0] - last
+        if extra > 1e-9:
+            # Stretch only the voiced tail. Praat takes both tiers in source
+            # time, whereas the plotted contour uses playback time.
+            start = max(points[-2][0], last - .080)
+            factor = 1 + extra / (last - start)
+            durations = call(m, 'Extract duration tier')
+            tick = 1 / sound.sampling_frequency
+            for time, rate in [(start - tick, 1), (start, factor), (last, factor), (last + tick, 1)]:
+                call(durations, 'Add point', time, rate)
+            call([durations, m], 'Replace duration tier')
+            samples = [(t if t <= start else start + (t - start) / factor, note)
+                       for t, note in samples]
+
     call(tier, 'Remove points between', max(0, samples[0][0] - 0.065), sound.duration)
     for time, note in samples:
         call(tier, 'Add point', time, hz(note))
@@ -186,7 +213,7 @@ def bend(sound, start, end, duration, arc=0):
     begin = max(first, last - duration / 1000)
     samples = contour([(begin, start), (begin + 0.8 * (last - begin), end)], arc, 100)
     samples.append((last, end))
-    return resynthesize(sound, m, tier, samples), begin, last
+    return resynthesize(sound, m, tier, samples, []), begin, last
 
 
 def wav(sound):
@@ -207,8 +234,9 @@ def render(text, language, start, end, duration, arc, glide=80):
     text, marks = parse_phrase(text)
     if marks:
         source, m, tier, points, samples = marked_curve(text, marks, language, arc, glide, duration)
-        result = resynthesize(source, m, tier, samples)
-        return dict(original=wav(source), modified=wav(result),
+        original_end = call(tier, 'Get time from index', call(tier, 'Get number of points'))
+        result = resynthesize(source, m, tier, samples, points)
+        return dict(original=wav(source), modified=wav(result), originalEnd=original_end,
                     points=points, curve=samples, terminal=has_terminal(text, marks),
                     target=round(hz(points[-1][1]), 1))
     source = speak(text, language)

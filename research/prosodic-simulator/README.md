@@ -50,14 +50,19 @@ las alturas. Reduce **Glissando** para sostener cada tono durante más tiempo.
 ```
 
 En ambos casos la voz llega a Sol 4 al comenzar «ría». En la primera frase
-baja a Do 4 y en la segunda sube a Si 4. La voz alcanza **Fin** antes de
-apagarse y lo sostiene durante la mitad del tiempo que queda desde la última
-marca interior hasta el último instante sonoro, con un máximo de 90 ms.
-El porcentaje de glissando se aplica al tramo anterior a esa llegada.
-La gráfica indica cuándo se alcanza la nota y cuánto se sostiene. Si la
-vocal es muy breve, pon la marca anterior un poco antes para darle más
-tiempo. La duración de la frase se conserva. Sin **Fin** la voz mantiene
-la altura de la última marca interior.
+baja a Do 4 y en la segunda sube a Si 4. Con dos o más marcas interiores,
+el arco hacia **Fin** dura los mismos milisegundos que el arco anterior,
+con el mismo ajuste de curvatura. Por ejemplo, si las dos últimas sílabas
+empiezan con 209 ms de diferencia y **Glissando** vale el 35 %, los dos
+últimos arcos duran unos 73 ms cada uno.
+
+Se reserva aparte un tiempo de llegada para sostener **Fin**. Es la mitad
+del tramo sonoro original desde la última marca, hasta 90 ms. Si el arco y
+el cierre no caben, se prolonga la voz al final sin mover el comienzo de
+las sílabas. La versión A conserva su duración original. La gráfica muestra
+los tiempos de la versión B. Sin **Fin** la voz mantiene la última altura.
+Si falta un arco anterior, se usa el porcentaje del tramo disponible antes
+del cierre.
 
 También puedes escribir solo el destino, por ejemplo `¿Vienes? (e4)` o
 `¿Vienes(e4)?`. En ese caso el glissando parte de la altura natural de la
@@ -121,7 +126,7 @@ curva se enlaza con la entonación previa mediante una transición de unos
 65 ms cuando hay margen. Recorre el intervalo en semitonos con entrada y
 salida suaves durante el 80 % del tramo y mantiene el destino el 20 %
 restante. La referencia es La 4 a 440 Hz. La resíntesis por solapamiento
-conserva la duración de la señal y respeta los segmentos sordos.
+respeta los segmentos sordos. El modo sin marcas conserva la duración.
 
 La gráfica dibuja el objetivo, no una medición. Conviene empezar con
 frases terminadas en vocal. Si hay pausas, pocas muestras sonoras o saltos
